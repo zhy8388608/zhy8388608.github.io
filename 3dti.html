@@ -36,7 +36,7 @@
             background: var(--card-bg);
             padding: 50px;
             border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.5);
         }
@@ -66,14 +66,14 @@
             padding: 30px;
             background: #ffffff;
             border-radius: 16px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
             border: 1px solid var(--border-color);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .question-block:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
         }
 
         .question-text {
@@ -122,7 +122,7 @@
             text-align: center;
         }
 
-        .option-label input:checked + .radio-text {
+        .option-label input:checked+.radio-text {
             background: var(--accent-color);
             color: white;
             border-color: var(--accent-color);
@@ -136,7 +136,7 @@
             color: var(--accent-hover);
         }
 
-        .option-label input:checked + .radio-text:hover {
+        .option-label input:checked+.radio-text:hover {
             background: var(--accent-color);
             color: white;
         }
@@ -174,13 +174,20 @@
             background: linear-gradient(to right bottom, #ffffff, #f8fafc);
             border-radius: 20px;
             border: 1px solid #e0e7ff;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
             animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .result-title {
@@ -227,24 +234,36 @@
             transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        #bar-s { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
-        #bar-w { background: linear-gradient(90deg, #f43f5e, #fb7185); }
-        #bar-p { background: linear-gradient(90deg, #10b981, #34d399); }
+        #bar-s {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        }
+
+        #bar-w {
+            background: linear-gradient(90deg, #f43f5e, #fb7185);
+        }
+
+        #bar-p {
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
 
         @media (max-width: 768px) {
             .container {
                 padding: 30px 20px;
             }
+
             .options {
                 flex-direction: column;
                 gap: 10px;
             }
+
             .option-label {
                 width: 100%;
             }
-            .option-label input:checked + .radio-text {
+
+            .option-label input:checked+.radio-text {
                 transform: scale(1.02);
             }
+
             h1 {
                 font-size: 2em;
             }
@@ -258,7 +277,6 @@
         <h1>SWPTI 测试</h1>
         <div class="intro">
             <p>评估你的内在探索（Singer-歌者）、成就驱使（Walker-行者）与安定防御（Parker-驻者）指数。</p>
-            <p>0=完全不符合，1.5=较不符合，2.5=中立，3.5=较符合，5=完全符合</p>
         </div>
 
         <form id="quiz-form">
