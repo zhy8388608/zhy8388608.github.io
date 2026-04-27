@@ -117,6 +117,25 @@
             background: var(--accent-color);
             transition: width 1s ease-out;
         }
+        .theory-section { margin: 30px 0; text-align: left; }
+        .role-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .role-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid #eaeaea; transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; }
+        .role-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+        .card-icon { font-size: 2.5em; margin-bottom: 10px; }
+        .role-card h3 { margin: 0 0 15px 0; font-size: 1.2em; text-align: left; }
+        .singer h3 { color: #8e44ad; }
+        .walker h3 { color: #e74c3c; }
+        .stayer h3 { color: #27ae60; }
+        .role-card p { font-size: 0.9em; color: #555; flex-grow: 1; margin-bottom: 20px; line-height: 1.6; }
+        .card-footer { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag { font-size: 0.75em; padding: 4px 8px; border-radius: 4px; background: #f0f2f5; color: #666; font-weight: 500; }
+        .philosophy-details { background: #f8f9fa; border-radius: 8px; border: 1px solid #e1e4e8; overflow: hidden; }
+        .philosophy-details summary { padding: 15px 20px; font-weight: bold; cursor: pointer; background: #edf2f7; user-select: none; color: #2c3e50; transition: background 0.2s; }
+        .philosophy-details summary:hover { background: #e2e8f0; }
+        .philosophy-content { padding: 20px; font-size: 0.95em; color: #4a5568; border-top: 1px solid #e1e4e8; line-height: 1.6; }
+        .philosophy-content p { margin-top: 0; margin-bottom: 15px; }
+        .philosophy-content p:last-child { margin-bottom: 0; }
+        .instruction { font-weight: bold; color: var(--accent-color); margin-top: 40px; padding: 15px; background: #eaf2f8; border-radius: 8px; text-align: center; border-left: 5px solid var(--accent-color); }
         @media (max-width: 600px) {
             .options { flex-direction: column; gap: 10px; background: transparent; padding: 0; }
             .option-label { flex-direction: row; gap: 15px; justify-content: flex-start; padding: 10px; background: #f1f3f5; border-radius: 8px; }
@@ -130,7 +149,56 @@
     <h1>SWP三元动力学内隐状态测量表</h1>
     <div class="intro">
         <p>评估你的内在探索（S-歌者）、成就驱使（W-行者）与安定防御（P-驻者）指数。</p>
-        <p>1=完全不符合，2=较不符合，3=中立，4=较符合，5=完全符合</p>
+        
+        <div class="theory-section">
+            <div class="role-cards">
+                <div class="role-card singer">
+                    <div class="card-icon">🎵</div>
+                    <h3>歌者 (Singer)</h3>
+                    <p>他的歌最初只为自己而唱。日复一日，余音袅袅引来了林间鸟雀。他享受歌唱世间万物的生生不息，那是一种无忧无虑、无我无他的悠扬。他从不是为了到达歌的结局而唱，也就不必为唱什么、怎么唱而发愁。</p>
+                    <div class="card-footer">
+                        <span class="tag">探索欲</span>
+                        <span class="tag">过程导向</span>
+                        <span class="tag">心流体验</span>
+                    </div>
+                </div>
+                <div class="role-card walker">
+                    <div class="card-icon">⛰️</div>
+                    <h3>行者 (Walker)</h3>
+                    <p>他拼尽全力，只为攀登群山之巅。他不能停下，因为在他身后，背负着无数的目光与期望。为了自己，也为了别人，无论艰难坎坷，他都必须跨过。前进，便是他唯一的意义。</p>
+                    <div class="card-footer">
+                        <span class="tag">自制力</span>
+                        <span class="tag">目标导向</span>
+                        <span class="tag">成功体验</span>
+                    </div>
+                </div>
+                <div class="role-card stayer">
+                    <div class="card-icon">🏡</div>
+                    <h3>驻者 (Stayer)</h3>
+                    <p>在世俗喧嚣之中，他唯独享受安定和宁静。他活在当下，在平凡中见证岁月的变迁。他更像是一个体验者，在世界的推动下运行。他驻足于时光，观望浮沉聚散。</p>
+                    <div class="card-footer">
+                        <span class="tag">避害性</span>
+                        <span class="tag">稳定导向</span>
+                        <span class="tag">安定体验</span>
+                    </div>
+                </div>
+            </div>
+
+            <details class="philosophy-details">
+                <summary>📖 深入了解：核心理念与社会反思</summary>
+                <div class="philosophy-content">
+                    <p>每个人既是歌者，也是行者，亦是驻者。只不过，有的人更享受“歌”，有的人更享受“行”，有的人更享受“驻”。</p>
+                    <p>从动机方面来看，歌者追求过程，行者追求目的，驻者追求稳定。三者是相辅相成的。倘若缺乏其一或独善其一，皆是难以长久的。<strong>歌而不行，是空中楼阁；行而不驻，是走马观花；驻而不歌，是索然无味。</strong></p>
+                    <p>然而，在当今社会压力下，更多的人被迫成为行者，而其作为人的体验被漠视。这与资源有限脱不了关系，但更多是评价体系强行介入导致了人的异化。</p>
+                    <p>原本的歌者、驻者被压抑，取而代之的是人性的工具化。当弹钢琴是为了考级，而不是为了音乐时，歌就不存在了；当享受被贴上懒惰、贪婪的标签，而不是体验与感悟时，驻就不存在了。</p>
+                    <p>当下社会最需要的，不只是技术的更迭，更是人性的觉醒。只有跳出既定的评价框架，我们才能真正看见人性的光辉——而那才是我们真正该穷极一生所追求的。</p>
+                </div>
+            </details>
+        </div>
+
+        <div class="instruction">
+            👇 请根据您的真实感受，为以下描述打分（1=完全不符合，5=完全符合）
+        </div>
     </div>
 
     <form id="quiz-form">
