@@ -117,25 +117,6 @@
             background: var(--accent-color);
             transition: width 1s ease-out;
         }
-        .theory-section { margin: 30px 0; text-align: left; }
-        .role-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
-        .role-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid #eaeaea; transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; }
-        .role-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
-        .card-icon { font-size: 2.5em; margin-bottom: 10px; }
-        .role-card h3 { margin: 0 0 15px 0; font-size: 1.2em; text-align: left; }
-        .singer h3 { color: #8e44ad; }
-        .walker h3 { color: #e74c3c; }
-        .stayer h3 { color: #27ae60; }
-        .role-card p { font-size: 0.9em; color: #555; flex-grow: 1; margin-bottom: 20px; line-height: 1.6; }
-        .card-footer { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tag { font-size: 0.75em; padding: 4px 8px; border-radius: 4px; background: #f0f2f5; color: #666; font-weight: 500; }
-        .philosophy-details { background: #f8f9fa; border-radius: 8px; border: 1px solid #e1e4e8; overflow: hidden; }
-        .philosophy-details summary { padding: 15px 20px; font-weight: bold; cursor: pointer; background: #edf2f7; user-select: none; color: #2c3e50; transition: background 0.2s; }
-        .philosophy-details summary:hover { background: #e2e8f0; }
-        .philosophy-content { padding: 20px; font-size: 0.95em; color: #4a5568; border-top: 1px solid #e1e4e8; line-height: 1.6; }
-        .philosophy-content p { margin-top: 0; margin-bottom: 15px; }
-        .philosophy-content p:last-child { margin-bottom: 0; }
-        .instruction { font-weight: bold; color: var(--accent-color); margin-top: 40px; padding: 15px; background: #eaf2f8; border-radius: 8px; text-align: center; border-left: 5px solid var(--accent-color); }
         @media (max-width: 600px) {
             .options { flex-direction: column; gap: 10px; background: transparent; padding: 0; }
             .option-label { flex-direction: row; gap: 15px; justify-content: flex-start; padding: 10px; background: #f1f3f5; border-radius: 8px; }
@@ -149,56 +130,7 @@
     <h1>SWP三元动力学内隐状态测量表</h1>
     <div class="intro">
         <p>评估你的内在探索（S-歌者）、成就驱使（W-行者）与安定防御（P-驻者）指数。</p>
-        
-        <div class="theory-section">
-            <div class="role-cards">
-                <div class="role-card singer">
-                    <div class="card-icon">🎵</div>
-                    <h3>歌者 (Singer)</h3>
-                    <p>他的歌最初只为自己而唱。日复一日，余音袅袅引来了林间鸟雀。他享受歌唱世间万物的生生不息，那是一种无忧无虑、无我无他的悠扬。他从不是为了到达歌的结局而唱，也就不必为唱什么、怎么唱而发愁。</p>
-                    <div class="card-footer">
-                        <span class="tag">探索欲</span>
-                        <span class="tag">过程导向</span>
-                        <span class="tag">心流体验</span>
-                    </div>
-                </div>
-                <div class="role-card walker">
-                    <div class="card-icon">⛰️</div>
-                    <h3>行者 (Walker)</h3>
-                    <p>他拼尽全力，只为攀登群山之巅。他不能停下，因为在他身后，背负着无数的目光与期望。为了自己，也为了别人，无论艰难坎坷，他都必须跨过。前进，便是他唯一的意义。</p>
-                    <div class="card-footer">
-                        <span class="tag">自制力</span>
-                        <span class="tag">目标导向</span>
-                        <span class="tag">成功体验</span>
-                    </div>
-                </div>
-                <div class="role-card stayer">
-                    <div class="card-icon">🏡</div>
-                    <h3>驻者 (Stayer)</h3>
-                    <p>在世俗喧嚣之中，他唯独享受安定和宁静。他活在当下，在平凡中见证岁月的变迁。他更像是一个体验者，在世界的推动下运行。他驻足于时光，观望浮沉聚散。</p>
-                    <div class="card-footer">
-                        <span class="tag">避害性</span>
-                        <span class="tag">稳定导向</span>
-                        <span class="tag">安定体验</span>
-                    </div>
-                </div>
-            </div>
-
-            <details class="philosophy-details">
-                <summary>📖 深入了解：核心理念与社会反思</summary>
-                <div class="philosophy-content">
-                    <p>每个人既是歌者，也是行者，亦是驻者。只不过，有的人更享受“歌”，有的人更享受“行”，有的人更享受“驻”。</p>
-                    <p>从动机方面来看，歌者追求过程，行者追求目的，驻者追求稳定。三者是相辅相成的。倘若缺乏其一或独善其一，皆是难以长久的。<strong>歌而不行，是空中楼阁；行而不驻，是走马观花；驻而不歌，是索然无味。</strong></p>
-                    <p>然而，在当今社会压力下，更多的人被迫成为行者，而其作为人的体验被漠视。这与资源有限脱不了关系，但更多是评价体系强行介入导致了人的异化。</p>
-                    <p>原本的歌者、驻者被压抑，取而代之的是人性的工具化。当弹钢琴是为了考级，而不是为了音乐时，歌就不存在了；当享受被贴上懒惰、贪婪的标签，而不是体验与感悟时，驻就不存在了。</p>
-                    <p>当下社会最需要的，不只是技术的更迭，更是人性的觉醒。只有跳出既定的评价框架，我们才能真正看见人性的光辉——而那才是我们真正该穷极一生所追求的。</p>
-                </div>
-            </details>
-        </div>
-
-        <div class="instruction">
-            👇 请根据您的真实感受，为以下描述打分（1=完全不符合，5=完全符合）
-        </div>
+        <p>1=完全不符合，2=较不符合，3=中立，4=较符合，5=完全符合</p>
     </div>
 
     <form id="quiz-form">
@@ -256,33 +188,33 @@
 
     // 27种状态字典 (Code格式: 歌者级别_行者级别_驻者级别，3=高，2=中，1=低)
     const typesDB = {
-        "333": { name: "圆融觉醒者 (Holistic Awakener)", desc: "极度罕见的状态。你在出世与入世间游刃有余，既能享受纯粹的心流，又能达成世俗目标，且拥有绝对稳固的安全感内核。" },
-        "332": { name: "卓越创造者 (Excellent Creator)", desc: "你拥有极强的行动力，同时能将内心纯粹的热爱转化为现实成就，适应性强，不过度依赖绝对的安稳。" },
-        "331": { name: "狂热开拓者 (Zealous Pioneer)", desc: "不计后果地追逐巅峰与热爱。你极具爆发力，完全无视风险和防守，是一台由热情驱动的强力引擎。" },
-        "323": { name: "优雅隐士 (Graceful Hermit)", desc: "你在世俗中保持着合理的输出，但精神内核极度自足。在安定的环境中，你维持着高维度的灵性探索。" },
-        "322": { name: "纯粹吟游者 (Pure Bard)", desc: "凭心而动，随遇而安。你不被功利主义完全绑架，保留了人性的净土，在探索和现实中达成了和解。" },
-        "321": { name: "随性游侠 (Free Wanderer)", desc: "拒绝安定，永远在路上。你有一定的目标感，但内核依然是由纯粹的好奇心驱动，不惧怕生活的动荡。" },
-        "313": { name: "逍遥看客 (Unfettered Observer)", desc: "绝对出世。你剥离了社会的评价体系，对世俗成就毫无兴趣，只在安稳的基本盘上追求纯粹的个人体验。" },
-        "312": { name: "梦幻幻想家 (Dreamy Visionary)", desc: "你沉浸于自己的内在宇宙中，对外界的竞争和安稳都缺乏执念，精神世界极度丰富但缺乏现实抓手。" },
-        "311": { name: "狂飙艺术家 (Wild Artist)", desc: "极致浪漫且危险。抗拒一切规则、目标和防御机制，燃烧自己只为了瞬间的灵魂共鸣。" },
-        "233": { name: "稳健领航员 (Steady Navigator)", desc: "谋定而后动。你是社会的中坚力量，目标感极强，但绝不冒进，在追求成就的同时牢牢守住安全边界。" },
-        "232": { name: "务实精英 (Pragmatic Elite)", desc: "你能完美适应甚至利用现代社会的评价规则。高效、专注，偶尔也会享受事物本身的乐趣。" },
-        "231": { name: "破局先锋 (Breakthrough Vanguard)", desc: "敢于冒险的行动派。为了目标愿意打破现有的平衡，具有极强的侵略性和一定的内在探索欲。" },
-        "223": { name: "温和守望者 (Gentle Watcher)", desc: "重当下，张弛有度。你不求大富大贵，维持着一种健康的平衡，偶尔高歌，偶尔前行，但总要回归安定。" },
-        "222": { name: "动态平衡者 (Dynamic Balancer)", desc: "典型的“普通人”理想态。灵活切换应对机制，不过度执着于任何一端，展现出极强的社会韧性。" },
-        "221": { name: "尘世探索者 (Earthly Explorer)", desc: "边走边看，略带不安。你处于一种不断试探的阶段，缺乏安全感，但在现实和理想中努力寻找支点。" },
-        "213": { name: "避世安居者 (Reclusive Settler)", desc: "主动规避内卷。你退守一隅，对世俗成功免疫，在有限的天地里保留着适度的兴趣和爱好。" },
-        "212": { name: "佛系过客 (Zen Passerby)", desc: "不争不抢，顺其自然。没有强烈的执念，生活推着你走，你在随波逐流中保持着温和的体验感。" },
-        "211": { name: "迷茫漂流者 (Lost Drifter)", desc: "缺乏锚点。你的目标感、防守感和探索欲都不足，目前可能处于人生的过渡期或迷茫阶段。" },
-        "133": { name: "铁血基石 (Iron Cornerstone)", desc: "极度自律且求稳。你压抑了内心所有的“无用”情绪，成为了一台在安全轨道上精准运行的目标机器。" },
-        "132": { name: "钢铁执行者 (Iron Executor)", desc: "强大的成就机器。你彻底内化了外界的评价体系，以极高的效率向前推进，情感和体验被最大程度剥离。" },
-        "131": { name: "极效内卷王 (Ultimate Hustler)", desc: "为达目的不择手段。你无视风险，剥离情感，是当代功利主义最锋利的刀刃，极度容易陷入空心状态。" },
-        "123": { name: "传统卫道士 (Traditional Defender)", desc: "墨守成规。你厌恶变动和无目的的探索，紧紧抓住现有的规则和安稳，以防御姿态面对世界。" },
-        "122": { name: "顺从螺丝钉 (Compliant Cog)", desc: "系统内化者。默认规则，按部就班，失去了自主探索的欲望，被动地在齿轮的咬合中运转。" },
-        "121": { name: "焦虑齿轮 (Anxious Gear)", desc: "疲于奔命却找不到意义。缺乏安全感，又无法享受过程，被外力裹挟着机械前进，内耗极高。" },
-        "113": { name: "绝对蛰伏者 (Absolute Hibernator)", desc: "彻底退守。切断了对目标的渴望和对事物的探索，将所有能量用于维持当下的最小生存状态。" },
-        "112": { name: "倦怠躺平者 (Burnout Lier)", desc: "动力枯竭。你可能刚刚经历过严重的系统性消耗，目前切断了与外界的高耗能连接，被动存在。" },
-        "111": { name: "虚无空心人 (Hollow Void)", desc: "动机全面枯竭。这是一个需要警惕的抑郁临界状态，探索、成就和安全感全部崩塌，急需寻找新的生命锚点。" }
+        "333": { name: "圆融觉醒者 (Holistic Awakener)", desc: "极度罕见的状态，你实现了三者的有机统一。你既能像歌者一样享受生生不息的心流，不被异化；又能像行者般跨越坎坷、攀登现实的群山；同时拥有驻者般稳如磐石的基础，在喧嚣中悠然见山。你跳出了既定的评价框架，真正看见了人性的光辉。" },
+        "332": { name: "卓越创造者 (Excellent Creator)", desc: "你拥有极强的行动力，同时能将内心纯粹的热爱转化为现实成就。你像歌者一样充满探索欲，又能如行者般矢志不渝地向峰顶前进。适应性强，不过度依赖绝对的安稳。你抵御了将人‘工具化’的压力，保留了初心，在现实赛道上表现卓越。" },
+        "331": { name: "狂热开拓者 (Zealous Pioneer)", desc: "不计后果地追逐巅峰与热爱。你极具爆发力，完全无视风险和防守，是一台由热情驱动的强力引擎。你兼具歌者的极致沉浸与行者的不顾一切，愿意为了灵魂共鸣与群山之巅不惜代价。但缺乏驻者的避害性，你很难获得片刻安定，时刻在燃烧自我。" },
+        "323": { name: "优雅隐士 (Graceful Hermit)", desc: "你在世俗中保持着合理的输出，但精神内核极度自足。你有驻者打牢的稳定基础支撑需求，让你能如歌者般无忧无虑地歌唱。你不被‘前进即唯一意义’的行者法则绑架，在安定的环境中，维持着高维度的灵性探索，观望浮沉聚散。" },
+        "322": { name: "纯粹吟游者 (Pure Bard)", desc: "凭心而动，随遇而安。你不被功利主义完全绑架，保留了人性的净土，在探索和现实中达成了和解。你懂得在必要时像行者般前行，在疲惫时像驻者般停歇，但核心动力始终来源于歌者对生命本身的探索。在平凡岁月中见证属于自己的悠扬。" },
+        "321": { name: "随性游侠 (Free Wanderer)", desc: "拒绝安定，永远在路上。你有一定的目标感，但内核依然是由纯粹的好奇心驱动，不惧怕生活的动荡。你缺少驻者的避害性，不追求稳定基础，而是像歌者般在流浪中寻找灵魂共鸣。这可能让你缺乏缓冲，但生命体验极具张力。" },
+        "313": { name: "逍遥看客 (Unfettered Observer)", desc: "绝对出世。你剥离了社会的评价体系，对世俗成就毫无兴趣，只在安稳的基本盘上追求纯粹的个人体验。只要基础的安定得以成立，你便能心无旁骛地享受乐趣。你拒绝成为人性的工具，在这个迫使人人成为行者的时代，坚守住了精神自留地。" },
+        "312": { name: "梦幻幻想家 (Dreamy Visionary)", desc: "你沉浸于内在宇宙中，对外界的竞争和安稳缺乏执念。你是纯粹的歌者，歌声只为自己而唱，不必发愁。但因为缺乏行者的信念与行动力，你的探索更像是一场缺乏根基的梦幻，难以在现实中留下印记，犹如空中楼阁。" },
+        "311": { name: "狂飙艺术家 (Wild Artist)", desc: "极致浪漫且危险。抗拒一切规则、目标和防御机制，燃烧自己只为瞬间的灵魂共鸣。你是不折不扣的纯粹歌者，完全不追求成功与安定。虽然缺乏长久支撑，但在那一瞬间，你体验到了最纯粹、未被强行量化污染的人性光辉。" },
+        "233": { name: "稳健领航员 (Steady Navigator)", desc: "谋定而后动。你是社会的中坚力量，拥有行者般向着峰顶前进的执着，兼具驻者采菊东篱的安稳追求。偶尔你也会有歌者的片刻悠闲，但更多时候被自制力和避害性主导，绝不冒进，在追求成就的同时牢牢守住安全边界。" },
+        "232": { name: "务实精英 (Pragmatic Elite)", desc: "你能完美适应甚至利用现代社会的评价规则。高效、专注，主要被行者的目标感驱动，背负期望前进；但同时保留了一定程度的歌者心流与驻者闲适，不至于让自己完全沦为工具。这是现代社会中最具竞争力的有机状态之一。" },
+        "231": { name: "破局先锋 (Breakthrough Vanguard)", desc: "敢于冒险的行动派。为了目标愿意打破现有的平衡，你像行者一样不留失败的余地，甚至愿意舍弃驻者的安宁。歌者的探索欲偶尔闪现，但很快被攀登巅峰的渴望掩盖。你前进迅猛，但也容易因缺乏安定感而时刻紧绷。" },
+        "223": { name: "温和守望者 (Gentle Watcher)", desc: "重当下，张弛有度。你有驻者对稳定的渴望，懂得在世界的推动下适时停步。你不求大富大贵，不强迫自己成为机械运作的行者，也懂得唤醒内心的歌者，在平凡中体味岁月的变迁。偶尔高歌，偶尔前行，总要回归安定。" },
+        "222": { name: "动态平衡者 (Dynamic Balancer)", desc: "典型的“普通人”理想态。你能展现行者的自制力，享受驻者的宁静，体会歌者的心流。没有一项内驱力占据绝对主导，灵活切换应对机制。不过度执着于任何一端，意味着你较不容易陷入极端异化或空心状态，社会韧性极强。" },
+        "221": { name: "尘世探索者 (Earthly Explorer)", desc: "边走边看，略带不安。你处于一种不断试探的阶段，无法像驻者那样安心享受当下的稳定，总是在行者的目标感与歌者的探索欲之间摇摆。虽然缺乏安全感，不满足于现状，却也在现实和理想中努力为自己的体验寻找支点。" },
+        "213": { name: "避世安居者 (Reclusive Settler)", desc: "主动规避内卷，退守一隅。你具备极强的驻者特质，隔绝了外界要求你成为行者的奖惩机制。在世俗喧嚣中唯独享受安定，在足以支撑需求的安全基础上，偶尔唱起只属于自己的歌，体验着闲适与宁静，对世俗成功免疫。" },
+        "212": { name: "佛系过客 (Zen Passerby)", desc: "不争不抢，顺其自然。你缺乏行者那种拼尽全力的动力，更像是一个观望浮沉聚散的驻足体验者。没有强烈的执念，生活推着你走，你在随波逐流中保持着温和的体验感。偶尔会被歌者的微光触动，但大部分时候安于现状。" },
+        "211": { name: "迷茫漂流者 (Lost Drifter)", desc: "缺乏锚点。你既没有行者攀登巅峰的信念，也没有驻者安定的基础，甚至连歌者自我灵魂的共鸣也变得微弱。目前处于人生的过渡期或迷茫阶段，目标感、防守感和探索欲都不足，急需寻找能重新点燃内心的动力源泉。" },
+        "133": { name: "铁血基石 (Iron Cornerstone)", desc: "极度自律且求稳。你展现了行者与驻者的极致结合：为了目的矢志不渝，同时步步为营打牢基础。然而你压抑了所有“无用”的歌者情绪，生活可能变成了缺乏探索乐趣的走马观花，成为了一台在安全轨道上精准运行的目标机器。" },
+        "132": { name: "钢铁执行者 (Iron Executor)", desc: "强大的成就机器。你彻底内化了外界的评价体系，以极高效率推进。你是当今压力下被迫异化成行者的典型，为了满足评价强行攀登，情感和纯粹体验被最大程度剥离。若不注意跳出既定框架，极易陷入‘空心病’危机。" },
+        "131": { name: "极效内卷王 (Ultimate Hustler)", desc: "为达目的不择手段。你是一个极端的行者，前进是你唯一的意义，为此愿不惜一切代价，甚至无视驻者的安全防守。你剥离了歌者的情感，是当代功利主义最锋利的刀刃。这种极度工具化、丧失体验感的状态内耗极大且极不长久。" },
+        "123": { name: "传统卫道士 (Traditional Defender)", desc: "墨守成规。驻者的避害性主导了你，极其需要稳定的境况来支撑安全感。你厌恶变动和无目的的探索，紧紧抓住现有规则。你可能将享受视作‘贪婪’，将探索视为风险，从而将自己封闭在一个坚固但略显乏味的壳中，以防御姿态面对世界。" },
+        "122": { name: "顺从螺丝钉 (Compliant Cog)", desc: "系统内化者，按部就班。你失去了自主探索的歌者欲望，被动地在齿轮咬合中运转。当享受被贴上惰性标签，当做事只为结果，你被强行介入的评价体系推着走。像机器一样运作，失去了作为主体的人性体验，生活变得索然无味。" },
+        "121": { name: "焦虑齿轮 (Anxious Gear)", desc: "疲于奔命却找不到意义。你勉强维持着行者的步伐，却既没有驻者的安定作为后盾，也没有歌者的乐趣作为慰藉。缺乏安全感，无法享受过程，被外力裹挟着机械前进，内耗极高。这是在功利主义与不确定性夹击下最为痛苦的状态之一。" },
+        "113": { name: "绝对蛰伏者 (Absolute Hibernator)", desc: "彻底退守。你是纯粹的驻者，外界任何刺激都会触发避害机制。切断了对行者目标的渴望和对歌者事物的探索，将所有能量用于维持当下的最小生存状态。虽获得了暂时的安定，但因缺乏心流与动力，生命体验显得死水一潭。" },
+        "112": { name: "倦怠躺平者 (Burnout Lier)", desc: "动力枯竭。可能刚经历过严重的系统性消耗，你切断了高耗能连接，被动存在。你无法像驻者那样真正‘悠然见南山’，也没有行者的信念和歌者的乐趣。这是一种自我保护的休眠期，等待着跳出评价体系的契机来唤醒内心。" },
+        "111": { name: "虚无空心人 (Hollow Void)", desc: "动机全面枯竭。这是一个需要警惕的抑郁临界状态。当歌者的初心、行者的信念与驻者的基础都不复存在，你可能陷入了深度的异化与迷茫。你急需跳出既定评价框架，重新探索人类本身，看见人性的光辉，寻找新的生命锚点。" }
     };
 
     // 渲染题目
