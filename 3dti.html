@@ -248,25 +248,30 @@
 
         @media (max-width: 768px) {
             body {
-                padding: 10px 5px;
+                padding: 0;
             }
 
             .container {
-                padding: 25px 15px;
-                border-radius: 16px;
+                padding: 15px 10px;
+                background: transparent;
+                box-shadow: none;
+                border: none;
+                backdrop-filter: none;
             }
 
             .question-block {
                 padding: 20px 15px;
+                margin-bottom: 20px;
             }
 
             #result-section {
-                padding: 20px 15px;
+                padding: 25px 15px;
+                margin-top: 30px;
             }
 
             .options {
                 flex-direction: column;
-                gap: 10px;
+                gap: 8px;
             }
 
             .option-label {
@@ -279,6 +284,7 @@
 
             h1 {
                 font-size: 2em;
+                margin-top: 10px;
             }
         }
     </style>
