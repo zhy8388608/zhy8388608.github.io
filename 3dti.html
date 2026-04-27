@@ -359,8 +359,13 @@
         });
 
         function getLevel(score) {
-            if (score <= 18) return 1; // Low
-            if (score <= 29) return 2; // Mid
+            // 8道题，每题1-5分，总分8-40分，绝对中立分为24分。
+            // 以 24 分为中心，基于李克特量表的心理学常识进行对称划分：
+            // 8-20分 (平均 <= 2.5): 倾向于不符合 (Low)
+            // 21-27分 (平均 2.6~3.4): 中立或混合状态 (Mid)
+            // 28-40分 (平均 >= 3.5): 倾向于符合 (High)
+            if (score <= 20) return 1; // Low
+            if (score <= 27) return 2; // Mid
             return 3; // High
         }
 
