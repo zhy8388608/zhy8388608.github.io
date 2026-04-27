@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWP三元动力学内隐状态测量表</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1, h2 {
+            text-align: center;
+            color: var(--primary-color);
+        }
+        .intro {
+            color: #666;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 0.95em;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        .options {
+            display: flex;
+            justify-content: space-between;
+            background: #f1f3f5;
+            border-radius: 30px;
+            padding: 10px 20px;
+        }
+        .option-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.85em;
+            color: #555;
+        }
+        .option-label input {
+            margin-bottom: 8px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 40px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result-section {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: #eaf2f8;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent-color);
+        }
+        .result-title {
+            font-size: 1.8em;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .result-desc {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        .score-bar {
+            margin-bottom: 15px;
+        }
+        .bar-bg {
+            background: #ddd;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .bar-fill {
+            height: 100%;
+            background: var(--accent-color);
+            transition: width 1s ease-out;
+        }
+        @media (max-width: 600px) {
+            .options { flex-direction: column; gap: 10px; background: transparent; padding: 0; }
+            .option-label { flex-direction: row; gap: 15px; justify-content: flex-start; padding: 10px; background: #f1f3f5; border-radius: 8px; }
+            .option-label input { margin-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>SWP三元动力学内隐状态测量表</h1>
+    <div class="intro">
+        <p>评估你的内在探索（S-歌者）、成就驱使（W-行者）与安定防御（P-驻者）指数。</p>
+        <p>1=完全不符合，2=较不符合，3=中立，4=较符合，5=完全符合</p>
+    </div>
+
+    <form id="quiz-form">
+        <div id="questions-container"></div>
+        <button type="button" onclick="calculateResult()">生成状态解析</button>
+    </form>
+
+    <div id="result-section">
+        <div class="result-title" id="type-name"></div>
+        <div class="result-desc" id="type-desc"></div>
+        
+        <div class="score-bar">
+            <strong>歌者 (自源性沉浸) - <span id="score-s"></span>分</strong>
+            <div class="bar-bg"><div class="bar-fill" id="bar-s" style="width: 0%;"></div></div>
+        </div>
+        <div class="score-bar">
+            <strong>行者 (工具性成就) - <span id="score-w"></span>分</strong>
+            <div class="bar-bg"><div class="bar-fill" id="bar-w" style="width: 0%;"></div></div>
+        </div>
+        <div class="score-bar">
+            <strong>驻者 (防守性驻留) - <span id="score-p"></span>分</strong>
+            <div class="bar-bg"><div class="bar-fill" id="bar-p" style="width: 0%;"></div></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 题目数据：S=歌者，W=行者，P=驻者。dir 1为正向，-1为反向。
+    const questions = [
+        { id: 1, text: "在我看来，任何行动的价值主要取决于它能否推动我向既定目标前进。", dim: "W", dir: 1 },
+        { id: 2, text: "我经常参与那些即使没有外部奖励或认可，我也觉得本身很有意义的活动。", dim: "S", dir: 1 },
+        { id: 3, text: "在面临选择时，我通常优先考虑如何维持现状的稳定，而不是追求潜在的跃升。", dim: "P", dir: 1 },
+        { id: 4, text: "哪怕身处安全、宽松的环境中，我也很难真正放松下来去单纯地体验当下。", dim: "P", dir: -1 },
+        { id: 5, text: "为了实现长远目标，我能毫不犹豫地压抑和牺牲当下的个人享受。", dim: "W", dir: 1 },
+        { id: 6, text: "除非一件事能带来明确的可见收益或技能提升，否则我很难产生去做的动力。", dim: "S", dir: -1 },
+        { id: 7, text: "只要基本生活需求得到保障，我就没有强烈的动力去争夺更多的资源。", dim: "P", dir: 1 },
+        { id: 8, text: "当我专注于某件事时，我经常会忘记时间，甚至忽略周围环境的变化。", dim: "S", dir: 1 },
+        { id: 9, text: "即使在很长一段时间内没有取得肉眼可见的进步，我也不会感到焦虑。", dim: "W", dir: -1 },
+        { id: 10, text: "我倾向于留在熟悉的环境和人际关系中，对未知的圈层缺乏探索欲。", dim: "P", dir: 1 },
+        { id: 11, text: "如果我的一项纯粹爱好被要求产生实际的社会价值或通过量化考核，我的热情会大幅下降。", dim: "S", dir: 1 },
+        { id: 12, text: "我的自我价值感，很大程度上取决于我在社会评价体系中（如职级、财富、学历）所处的位置。", dim: "W", dir: 1 },
+        { id: 13, text: "一成不变的安稳生活会让我感到无聊，我内心渴望生活充满变数和新刺激。", dim: "P", dir: -1 },
+        { id: 14, text: "在评价一段经历时，我更看重当时内心的真实感受，而不是最终产生了什么结果。", dim: "S", dir: 1 },
+        { id: 15, text: "我习惯将生活和工作分解为可量化的指标，并严格追踪进度。", dim: "W", dir: 1 },
+        { id: 16, text: "我很难纯粹为了体验过程而去做事；如果没有明确的目的地，我会觉得这是在浪费时间。", dim: "S", dir: -1 },
+        { id: 17, text: "我很容易从日常的、重复性的平凡生活中体验到内心的平静与满足。", dim: "P", dir: 1 },
+        { id: 18, text: "看到身边的人取得进步或跨越阶层，会给我带来强烈的紧迫感。", dim: "W", dir: 1 },
+        { id: 19, text: "探索事物底层的运行逻辑，比掌握如何利用它带来直接收益，更让我感到兴奋。", dim: "S", dir: 1 },
+        { id: 20, text: "相比于利益最大化，我做决策时总是将风险最小化放在第一位。", dim: "P", dir: 1 },
+        { id: 21, text: "面对必须克服的困难，我常常会榨干自己的潜能，不给自己留退路。", dim: "W", dir: 1 },
+        { id: 22, text: "我认为“活在当下”的体验，比“为了未来而奋斗”具有更高的优先级。", dim: "P", dir: 1 },
+        { id: 23, text: "我不认为人生就是一场必须不断向上攀登的比赛，随遇而安也没什么不好。", dim: "W", dir: -1 },
+        { id: 24, text: "我愿意投入大量时间在那些别人看来“毫无用处”的事情上，只要我乐在其中。", dim: "S", dir: 1 }
+    ];
+
+    // 27种状态字典 (Code格式: 歌者级别_行者级别_驻者级别，3=高，2=中，1=低)
+    const typesDB = {
+        "333": { name: "圆融觉醒者 (Holistic Awakener)", desc: "极度罕见的状态。你在出世与入世间游刃有余，既能享受纯粹的心流，又能达成世俗目标，且拥有绝对稳固的安全感内核。" },
+        "332": { name: "卓越创造者 (Excellent Creator)", desc: "你拥有极强的行动力，同时能将内心纯粹的热爱转化为现实成就，适应性强，不过度依赖绝对的安稳。" },
+        "331": { name: "狂热开拓者 (Zealous Pioneer)", desc: "不计后果地追逐巅峰与热爱。你极具爆发力，完全无视风险和防守，是一台由热情驱动的强力引擎。" },
+        "323": { name: "优雅隐士 (Graceful Hermit)", desc: "你在世俗中保持着合理的输出，但精神内核极度自足。在安定的环境中，你维持着高维度的灵性探索。" },
+        "322": { name: "纯粹吟游者 (Pure Bard)", desc: "凭心而动，随遇而安。你不被功利主义完全绑架，保留了人性的净土，在探索和现实中达成了和解。" },
+        "321": { name: "随性游侠 (Free Wanderer)", desc: "拒绝安定，永远在路上。你有一定的目标感，但内核依然是由纯粹的好奇心驱动，不惧怕生活的动荡。" },
+        "313": { name: "逍遥看客 (Unfettered Observer)", desc: "绝对出世。你剥离了社会的评价体系，对世俗成就毫无兴趣，只在安稳的基本盘上追求纯粹的个人体验。" },
+        "312": { name: "梦幻幻想家 (Dreamy Visionary)", desc: "你沉浸于自己的内在宇宙中，对外界的竞争和安稳都缺乏执念，精神世界极度丰富但缺乏现实抓手。" },
+        "311": { name: "狂飙艺术家 (Wild Artist)", desc: "极致浪漫且危险。抗拒一切规则、目标和防御机制，燃烧自己只为了瞬间的灵魂共鸣。" },
+        "233": { name: "稳健领航员 (Steady Navigator)", desc: "谋定而后动。你是社会的中坚力量，目标感极强，但绝不冒进，在追求成就的同时牢牢守住安全边界。" },
+        "232": { name: "务实精英 (Pragmatic Elite)", desc: "你能完美适应甚至利用现代社会的评价规则。高效、专注，偶尔也会享受事物本身的乐趣。" },
+        "231": { name: "破局先锋 (Breakthrough Vanguard)", desc: "敢于冒险的行动派。为了目标愿意打破现有的平衡，具有极强的侵略性和一定的内在探索欲。" },
+        "223": { name: "温和守望者 (Gentle Watcher)", desc: "重当下，张弛有度。你不求大富大贵，维持着一种健康的平衡，偶尔高歌，偶尔前行，但总要回归安定。" },
+        "222": { name: "动态平衡者 (Dynamic Balancer)", desc: "典型的“普通人”理想态。灵活切换应对机制，不过度执着于任何一端，展现出极强的社会韧性。" },
+        "221": { name: "尘世探索者 (Earthly Explorer)", desc: "边走边看，略带不安。你处于一种不断试探的阶段，缺乏安全感，但在现实和理想中努力寻找支点。" },
+        "213": { name: "避世安居者 (Reclusive Settler)", desc: "主动规避内卷。你退守一隅，对世俗成功免疫，在有限的天地里保留着适度的兴趣和爱好。" },
+        "212": { name: "佛系过客 (Zen Passerby)", desc: "不争不抢，顺其自然。没有强烈的执念，生活推着你走，你在随波逐流中保持着温和的体验感。" },
+        "211": { name: "迷茫漂流者 (Lost Drifter)", desc: "缺乏锚点。你的目标感、防守感和探索欲都不足，目前可能处于人生的过渡期或迷茫阶段。" },
+        "133": { name: "铁血基石 (Iron Cornerstone)", desc: "极度自律且求稳。你压抑了内心所有的“无用”情绪，成为了一台在安全轨道上精准运行的目标机器。" },
+        "132": { name: "钢铁执行者 (Iron Executor)", desc: "强大的成就机器。你彻底内化了外界的评价体系，以极高的效率向前推进，情感和体验被最大程度剥离。" },
+        "131": { name: "极效内卷王 (Ultimate Hustler)", desc: "为达目的不择手段。你无视风险，剥离情感，是当代功利主义最锋利的刀刃，极度容易陷入空心状态。" },
+        "123": { name: "传统卫道士 (Traditional Defender)", desc: "墨守成规。你厌恶变动和无目的的探索，紧紧抓住现有的规则和安稳，以防御姿态面对世界。" },
+        "122": { name: "顺从螺丝钉 (Compliant Cog)", desc: "系统内化者。默认规则，按部就班，失去了自主探索的欲望，被动地在齿轮的咬合中运转。" },
+        "121": { name: "焦虑齿轮 (Anxious Gear)", desc: "疲于奔命却找不到意义。缺乏安全感，又无法享受过程，被外力裹挟着机械前进，内耗极高。" },
+        "113": { name: "绝对蛰伏者 (Absolute Hibernator)", desc: "彻底退守。切断了对目标的渴望和对事物的探索，将所有能量用于维持当下的最小生存状态。" },
+        "112": { name: "倦怠躺平者 (Burnout Lier)", desc: "动力枯竭。你可能刚刚经历过严重的系统性消耗，目前切断了与外界的高耗能连接，被动存在。" },
+        "111": { name: "虚无空心人 (Hollow Void)", desc: "动机全面枯竭。这是一个需要警惕的抑郁临界状态，探索、成就和安全感全部崩塌，急需寻找新的生命锚点。" }
+    };
+
+    // 渲染题目
+    const container = document.getElementById("questions-container");
+    questions.forEach((q, index) => {
+        let html = `
+        <div class="question-block">
+            <div class="question-text">${index + 1}. ${q.text}</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q${q.id}" value="1">完全不符合</label>
+                <label class="option-label"><input type="radio" name="q${q.id}" value="2">较不符合</label>
+                <label class="option-label"><input type="radio" name="q${q.id}" value="3">中立</label>
+                <label class="option-label"><input type="radio" name="q${q.id}" value="4">较符合</label>
+                <label class="option-label"><input type="radio" name="q${q.id}" value="5">完全符合</label>
+            </div>
+        </div>`;
+        container.insertAdjacentHTML('beforeend', html);
+    });
+
+    function getLevel(score) {
+        if (score <= 18) return 1; // Low
+        if (score <= 29) return 2; // Mid
+        return 3; // High
+    }
+
+    function calculateResult() {
+        let scores = { S: 0, W: 0, P: 0 };
+        let unanswered = false;
+
+        questions.forEach(q => {
+            let radios = document.getElementsByName('q' + q.id);
+            let val = 0;
+            for (let r of radios) {
+                if (r.checked) { val = parseInt(r.value); break; }
+            }
+            if (val === 0) unanswered = true;
+            
+            // 反向计分处理
+            if (q.dir === -1) val = 6 - val; 
+            
+            scores[q.dim] += val;
+        });
+
+        if (unanswered) {
+            alert("请回答完所有问题再生成解析！");
+            return;
+        }
+
+        let lvlS = getLevel(scores.S);
+        let lvlW = getLevel(scores.W);
+        let lvlP = getLevel(scores.P);
+        
+        let code = `${lvlS}${lvlW}${lvlP}`;
+        let result = typesDB[code];
+
+        document.getElementById('type-name').innerText = result.name;
+        document.getElementById('type-desc').innerText = result.desc;
+        
+        document.getElementById('score-s').innerText = scores.S;
+        document.getElementById('score-w').innerText = scores.W;
+        document.getElementById('score-p').innerText = scores.P;
+
+        document.getElementById('bar-s').style.width = (scores.S / 40 * 100) + '%';
+        document.getElementById('bar-w').style.width = (scores.W / 40 * 100) + '%';
+        document.getElementById('bar-p').style.width = (scores.P / 40 * 100) + '%';
+
+        let resSec = document.getElementById('result-section');
+        resSec.style.display = 'block';
+        resSec.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
