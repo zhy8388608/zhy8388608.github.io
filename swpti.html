@@ -478,29 +478,46 @@
             }
         };
 
+        // ========== 7档非线性量表（保持“中间更细、两端更粗”的风格） ==========
+        // 7个选项，但分值仍用 0~5 的非线性刻度（与旧版总分、阈值完全兼容）
+        // 0, 1, 2, 2.5, 3, 4, 5
+        const scale7 = [
+            { value: 0, label: "很不符合" },
+            { value: 1, label: "较不符合" },
+            { value: 2, label: "略不符合" },
+            { value: 2.5, label: "中立" },
+            { value: 3, label: "略符合" },
+            { value: 4, label: "较符合" },
+            { value: 5, label: "很符合" }
+        ];
+
         // 渲染题目
         const container = document.getElementById("questions-container");
         questions.forEach((q, index) => {
+            const optionsHtml = scale7.map(opt => `
+                <label class="option-label">
+                    <input type="radio" name="q${q.id}" value="${opt.value}">
+                    <span class="radio-text">${opt.label}</span>
+                </label>
+            `).join("");
+
             let html = `
-        <div class="question-block">
-            <div class="question-text">${index + 1}. ${q.text}</div>
-            <div class="options">
-                <label class="option-label"><input type="radio" name="q${q.id}" value="0"><span class="radio-text">完全不符合</span></label>
-                <label class="option-label"><input type="radio" name="q${q.id}" value="1.5"><span class="radio-text">较不符合</span></label>
-                <label class="option-label"><input type="radio" name="q${q.id}" value="2.5"><span class="radio-text">中立</span></label>
-                <label class="option-label"><input type="radio" name="q${q.id}" value="3.5"><span class="radio-text">较符合</span></label>
-                <label class="option-label"><input type="radio" name="q${q.id}" value="5"><span class="radio-text">完全符合</span></label>
-            </div>
-        </div>`;
+                <div class="question-block">
+                    <div class="question-text">${index + 1}. ${q.text}</div>
+                    <div class="options">
+                        ${optionsHtml}
+                    </div>
+                </div>
+            `;
             container.insertAdjacentHTML('beforeend', html);
         });
 
         function getLevel(score) {
             // 8道题，每题 0 到 5 分，总分 0 到 40 分，绝对中立分为 20 分。
             // 对应原逻辑的换算阈值：
-            // <= 16 分: 倾向于不符合 (Low)
-            // 16.5 到 23.5 分: 中立或混合状态 (Mid)
-            // >= 24 分: 倾向于符合 (High)
+            // <= 16.5 分: Low
+            // 16.5 到 24 分: Mid
+            // >= 24 分: High
             if (score <= 16.5) return 1; // Low
             if (score < 24) return 2; // Mid
             return 3; // High
