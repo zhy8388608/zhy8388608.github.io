@@ -496,9 +496,12 @@
             { value: 5, label: "很符合" }
         ];
 
-        // 渲染题目
+        // 渲染题目（按 id 排序）
         const container = document.getElementById("questions-container");
-        questions.forEach((q, index) => {
+
+        const questionsSorted = [...questions].sort((a, b) => a.id - b.id);
+
+        questionsSorted.forEach((q, index) => {
             const optionsHtml = scale7.map(opt => `
                 <label class="option-label">
                     <input type="radio" name="q${q.id}" value="${opt.value}">
