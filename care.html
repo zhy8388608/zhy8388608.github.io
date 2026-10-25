@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>温柔小纸条 · Gentle Paper Notes</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif SC & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            oatmeal: '#F7F3EB',
+            paper: '#FFFDF9',
+            ink: '#4A4036',
+            inkLight: '#857768',
+            terracotta: '#C87D65',
+            terracottaDark: '#B36750',
+            sage: '#7D9482',
+            sageLight: '#E9EFEA',
+            nightBg: '#181411',
+            nightPaper: '#28221D',
+            nightReply: '#2F2721',
+            nightInk: '#EAE0D5',
+            nightInkLight: '#A69686',
+            amberGlow: '#D99B66'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', '"Songti SC"', 'STSong', 'serif'],
+            sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #F7F3EB;
+      --paper-bg: #FFFDF9;
+      --reply-bg: #FAF6EE;
+      --ink-main: #4A4036;
+      --ink-muted: #8C7D70;
+      --line-color: rgba(180, 162, 142, 0.28);
+      --tape-color: rgba(232, 216, 195, 0.72);
+      --tape-border: rgba(205, 185, 160, 0.4);
+      --accent: #C87D65;
+      --accent-sage: #7D9482;
+      --shadow-paper: 0 14px 36px -8px rgba(74, 64, 54, 0.09), 0 4px 12px -2px rgba(74, 64, 54, 0.05);
+    }
+
+    html.night-mode {
+      --bg-primary: #181411;
+      --paper-bg: #26201B;
+      --reply-bg: #2D2620;
+      --ink-main: #EAE0D5;
+      --ink-muted: #9E8E7E;
+      --line-color: rgba(217, 155, 102, 0.16);
+      --tape-color: rgba(196, 154, 108, 0.32);
+      --tape-border: rgba(217, 155, 102, 0.25);
+      --accent: #D99B66;
+      --accent-sage: #8FA893;
+      --shadow-paper: 0 18px 42px -6px rgba(0, 0, 0, 0.55), 0 4px 16px -2px rgba(0, 0, 0, 0.4);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--ink-main);
+      font-family: 'Noto Sans SC', sans-serif;
+      transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Desk Lamp / Sunlight Overlay */
+    .ambient-light {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      transition: opacity 0.8s ease, background 0.8s ease;
+      background: radial-gradient(circle at 25% 15%, rgba(255, 250, 235, 0.85) 0%, rgba(247, 243, 235, 0.2) 55%, transparent 80%);
+    }
+
+    html.night-mode .ambient-light {
+      background: radial-gradient(circle at 50% 18%, rgba(235, 168, 95, 0.18) 0%, rgba(180, 115, 55, 0.06) 45%, rgba(15, 12, 10, 0.65) 85%);
+    }
+
+    /* Subtle Paper Grain Texture */
+    .paper-card {
+      background-color: var(--paper-bg);
+      box-shadow: var(--shadow-paper);
+      transition: background-color 0.5s ease, box-shadow 0.5s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      background-image: 
+        radial-gradient(rgba(160, 140, 120, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(160, 140, 120, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .reply-card {
+      background-color: var(--reply-bg);
+      box-shadow: var(--shadow-paper);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    /* Washi Masking Tape at the Top */
+    .masking-tape {
+      width: 136px;
+      height: 32px;
+      background-color: var(--tape-color);
+      border-left: 2px dashed var(--tape-border);
+      border-right: 2px dashed var(--tape-border);
+      backdrop-filter: blur(2px);
+      transform: translateX(-50%) rotate(var(--tape-rotate, -1.8deg));
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: background-color 0.45s ease, transform 0.45s ease, border-color 0.45s ease;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 6px,
+        rgba(255, 255, 255, 0.16) 6px,
+        rgba(255, 255, 255, 0.16) 12px
+      );
+    }
+
+    .tape-style-0 {
+      --tape-color: rgba(232, 216, 195, 0.74);
+      --tape-border: rgba(205, 185, 160, 0.45);
+      --tape-rotate: -1.8deg;
+    }
+    .tape-style-1 {
+      --tape-color: rgba(182, 202, 185, 0.68);
+      --tape-border: rgba(145, 170, 149, 0.45);
+      --tape-rotate: 1.4deg;
+    }
+    .tape-style-2 {
+      --tape-color: rgba(224, 184, 166, 0.66);
+      --tape-border: rgba(196, 148, 128, 0.42);
+      --tape-rotate: -1.1deg;
+    }
+    .tape-style-3 {
+      --tape-color: rgba(186, 198, 212, 0.68);
+      --tape-border: rgba(148, 164, 182, 0.42);
+      --tape-rotate: 1.9deg;
+    }
+    .tape-style-4 {
+      --tape-color: rgba(218, 196, 210, 0.66);
+      --tape-border: rgba(184, 158, 175, 0.42);
+      --tape-rotate: -2.2deg;
+    }
+
+    html.night-mode .tape-style-0,
+    html.night-mode .tape-style-1,
+    html.night-mode .tape-style-2,
+    html.night-mode .tape-style-3,
+    html.night-mode .tape-style-4 {
+      --tape-color: rgba(196, 154, 108, 0.34);
+      --tape-border: rgba(217, 155, 102, 0.28);
+    }
+
+    /* Notebook Lined Area for User Input */
+    .notebook-lines {
+      line-height: 2.25rem;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent calc(2.25rem - 1px),
+        var(--line-color) calc(2.25rem - 1px),
+        var(--line-color) 2.25rem
+      );
+      background-attachment: local;
+      padding-top: 0.15rem;
+    }
+
+    .notebook-lines:focus {
+      outline: none;
+    }
+
+    /* Mood Stamp Postmark Styling */
+    .stamp-badge {
+      border: 2px solid currentColor;
+      border-radius: 6px;
+      transform: rotate(-7deg);
+      mask-image: radial-gradient(circle at 30% 40%, black 85%, transparent 95%);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Animations */
+    @keyframes noteSwitch {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+      40% { opacity: 0; transform: translateY(-14px) rotate(-1.5deg) scale(0.98); }
+      60% { opacity: 0; transform: translateY(14px) rotate(1deg) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    .animate-note-switch {
+      animation: noteSwitch 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes unfoldReply {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px) scale(0.97) rotate(0.8deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(-0.4deg);
+      }
+    }
+
+    .animate-unfold {
+      animation: unfoldReply 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(160, 140, 120, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(160, 140, 120, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-[#C87D65]/20">
+
+  <!-- Ambient Sunlight / Night Lamp Glow -->
+  <div class="ambient-light"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-[#C87D65]/15 dark:bg-[#D99B66]/20 flex items-center justify-center text-[#C87D65] dark:text-[#D99B66] shadow-sm">
+        <!-- Hand-drawn style envelope/note SVG -->
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/>
+          <path d="m4 7 8 5 8-5"/>
+          <path d="M9 15h6"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-serif text-lg sm:text-xl font-semibold tracking-wide flex items-center gap-2">
+          <span>温柔小纸条</span>
+          <span class="text-xs font-sans font-normal px-2 py-0.5 rounded-full bg-[#7D9482]/15 text-[#7D9482] dark:text-[#8FA893]">树洞陪伴</span>
+        </h1>
+        <p class="text-xs text-[#8C7D70] dark:text-[#9E8E7E]">把心事折进纸条里，总有人认真听你说</p>
+      </div>
+    </div>
+
+    <!-- Right Controls: Ambient Sound, Theme Toggle, Mailbox -->
+    <div class="flex items-center gap-2">
+      <!-- White Noise / Sound Toggle -->
+      <button id="soundToggleBtn" onclick="cycleAmbientSound()" title="切换环境白噪音"
+        class="px-2.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 bg-white/60 dark:bg-white/5 hover:bg-white/90 dark:hover:bg-white/10 border border-[#4A4036]/10 dark:border-white/10 transition-all shadow-sm">
+        <span id="soundIcon">🔇</span>
+        <span id="soundLabel" class="hidden sm:inline text-[#8C7D70] dark:text-[#9E8E7E]">静音</span>
+      </button>
+
+      <!-- Warm Sun / Night Lamp Toggle -->
+      <button id="themeToggleBtn" onclick="toggleLightingMode()" title="切换日间暖阳 / 深夜台灯"
+        class="px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 bg-white/60 dark:bg-white/5 hover:bg-white/90 dark:hover:bg-white/10 border border-[#4A4036]/10 dark:border-white/10 transition-all shadow-sm">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel" class="hidden md:inline">日间暖阳</span>
+      </button>
+
+      <!-- Tree Hollow Mailbox Button -->
+      <button onclick="openMailboxDrawer()"
+        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 bg-[#C87D65]/15 hover:bg-[#C87D65]/25 text-[#B36750] dark:bg-[#D99B66]/20 dark:hover:bg-[#D99B66]/30 dark:text-[#E5B284] transition-all shadow-sm">
+        <span>📮</span>
+        <span>树洞信箱</span>
+        <span id="mailboxCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-xs bg-[#C87D65] dark:bg-[#D99B66] text-white dark:text-[#181411] font-semibold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace / Desk Area -->
+  <main class="relative z-10 flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-5 sm:py-7 flex flex-col justify-center">
+
+    <!-- Category Filter Pills -->
+    <div class="mb-3.5 flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="categoryFilterBar">
+      <!-- Populated dynamically by JS -->
+    </div>
+
+    <!-- Note Progress & Shuffle Bag Control Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-[#8C7D70] dark:text-[#9E8E7E]">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-[#6E6053] dark:text-[#C8B8A8] font-medium">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#7D9482]"></span>
+          <span id="noteIndexIndicator">本轮不重复抽签 1 / 48</span>
+        </span>
+        <button id="onlyUnrepliedToggle" onclick="toggleOnlyUnreplied()"
+          class="px-2.5 py-1 rounded-full border border-[#4A4036]/15 dark:border-white/15 hover:border-[#C87D65] transition text-[11px] flex items-center gap-1"
+          title="开启后，抽签时优先只抽你还没写过回复的纸条">
+          <span id="onlyUnrepliedDot" class="w-1.5 h-1.5 rounded-full bg-[#9C8D7E]"></span>
+          <span>优先未回复</span>
+        </button>
+        <span id="repliedStatusBadge" class="hidden px-2 py-0.5 rounded-full bg-[#7D9482]/15 text-[#7D9482] dark:text-[#8FA893] text-[11px]">✨ 已收到回音</span>
+      </div>
+
+      <!-- Shuffle Bag Controls -->
+      <div class="flex items-center gap-1.5">
+        <button id="prevHistoryBtn" onclick="prevNoteInSession()" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-[#8C7D70] disabled:opacity-30 disabled:pointer-events-none transition" title="返回刚才看过的上一张纸条">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button onclick="drawNextRandomNote()" class="text-xs px-3 py-1.5 rounded-xl bg-[#C87D65]/15 hover:bg-[#C87D65]/25 dark:bg-[#D99B66]/20 dark:hover:bg-[#D99B66]/30 text-[#B36750] dark:text-[#E5B284] font-medium transition flex items-center gap-1.5 shadow-2xs">
+          <span>🎲</span>
+          <span>随机换一张</span>
+        </button>
+        <button onclick="manualReshuffleBag()" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-[#8C7D70] transition text-xs" title="重新洗牌开启新一轮">
+          🔄
+        </button>
+      </div>
+    </div>
+
+    <!-- THE PAPER NOTE CARD -->
+    <div id="mainNoteCard" class="paper-card rounded-2xl p-6 sm:p-9 border border-[#E6DEC8]/80 dark:border-[#3D332B]">
+      <!-- Semi-transparent Masking Tape -->
+      <div id="noteMaskingTape" class="masking-tape tape-style-0 absolute -top-3.5 left-1/2 z-20"></div>
+
+      <!-- Top Meta Row inside Note -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9C8D7E] dark:text-[#8E7F70] mb-5 pt-1">
+        <div class="flex items-center gap-2">
+          <span id="noteCategoryBadge" class="px-2.5 py-0.5 rounded-md bg-[#C87D65]/10 dark:bg-[#D99B66]/15 text-[#B36750] dark:text-[#E0A878] font-medium">🌿 近况问候</span>
+          <span id="noteNumberTag" class="text-[11px] opacity-75">No.01</span>
+        </div>
+        <div id="currentDateDisplay" class="font-serif tracking-wider"></div>
+      </div>
+
+      <!-- Friend's Caring Question -->
+      <div class="relative mb-6 pb-6 border-b border-dashed border-[#D8CEBE] dark:border-[#42382F]">
+        <blockquote id="questionText" class="font-serif text-xl sm:text-2xl leading-relaxed sm:leading-relaxed font-medium text-[#3F352C] dark:text-[#F0E6DC] select-text">
+          “过得怎么样？我想听听你的心里话。”
+        </blockquote>
+      </div>
+
+      <!-- Mood Stamp Selector Row -->
+      <div id="moodSelectorArea" class="mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs text-[#8C7D70] dark:text-[#9E8E7E]">盖个心情小印章（可选）：</span>
+          <span id="charCountHint" class="text-[11px] text-[#A69788]">随时写下你的感受</span>
+        </div>
+        <div class="flex flex-wrap gap-2" id="moodStampButtons">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+
+      <!-- User Lined Reply Section -->
+      <div class="relative mt-3">
+        <!-- Stamp Postmark Overlay when stamped -->
+        <div id="activeStampMark" class="hidden absolute right-2 -top-2 z-10 pointer-events-none select-none stamp-badge px-2.5 py-1 text-xs font-serif font-semibold tracking-widest uppercase">
+        </div>
+
+        <!-- Editable Textarea Mode -->
+        <div id="replyInputWrapper">
+          <textarea
+            id="userReplyInput"
+            rows="4"
+            placeholder="写下你的心里话……（哪怕只是短短几句、叹一口气，我也在听）"
+            class="w-full bg-transparent notebook-lines font-serif text-base sm:text-lg text-[#4A4036] dark:text-[#EAE0D5] placeholder-[#B5A798] dark:placeholder-[#6E6054] resize-none transition-colors"
+          ></textarea>
+        </div>
+
+        <!-- Locked-in Display Mode (After Submitting) -->
+        <div id="replyLockedWrapper" class="hidden py-2">
+          <div class="text-xs text-[#8C7D70] dark:text-[#9E8E7E] mb-1.5 flex items-center justify-between">
+            <span>🖋️ 你的心里话：</span>
+            <button onclick="unlockToEdit()" class="text-[#C87D65] dark:text-[#D99B66] hover:underline flex items-center gap-1 text-xs">
+              <span>✏️ 重新编辑回复</span>
+            </button>
+          </div>
+          <div id="lockedUserText" class="notebook-lines font-serif text-base sm:text-lg text-[#4A4036] dark:text-[#EAE0D5] whitespace-pre-wrap break-words min-h-[4.5rem]"></div>
+        </div>
+      </div>
+
+      <!-- Inline Gentle Validation Notice -->
+      <div id="gentleTipBox" class="hidden mt-3 text-xs text-[#C87D65] dark:text-[#E5A978] bg-[#C87D65]/10 px-3 py-2 rounded-lg flex items-center gap-2">
+        <span>💡</span>
+        <span>写下一点点心里话，或者在上方选一枚「心情小印章」再递出纸条吧～</span>
+      </div>
+
+      <!-- Bottom Action Buttons Inside Main Note -->
+      <div id="unsubmittedActions" class="mt-6 pt-3 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="drawNextRandomNote()"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm text-[#7A6B5D] dark:text-[#B5A595] hover:bg-black/5 dark:hover:bg-white/5 transition flex items-center gap-1.5">
+          <span>🎲</span>
+          <span>换一张不重复纸条</span>
+        </button>
+
+        <button onclick="submitReply()"
+          class="px-6 py-2.5 rounded-xl text-sm sm:text-base font-medium bg-[#C87D65] hover:bg-[#B56A52] dark:bg-[#D99B66] dark:hover:bg-[#C78954] text-white dark:text-[#181411] shadow-md hover:shadow-lg active:scale-[0.99] transition-all flex items-center gap-2">
+          <span>折好递出</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- BOUND SYSTEM RESPONSE CARD ("朋友的回音") -->
+    <div id="boundReplyContainer" class="hidden mt-5">
+      <!-- Visual connector clip -->
+      <div class="flex justify-center -mb-3 relative z-20">
+        <div class="w-7 h-7 rounded-full bg-[#7D9482] text-white flex items-center justify-center shadow-md text-xs" title="专属回音">
+          💌
+        </div>
+      </div>
+
+      <div id="boundReplyCard" class="reply-card rounded-2xl p-6 sm:p-8 border border-[#7D9482]/30 dark:border-[#8FA893]/30">
+        <div class="flex items-center justify-between text-xs text-[#7D9482] dark:text-[#8FA893] mb-3">
+          <span class="font-medium flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#7D9482] animate-pulse"></span>
+            <span>朋友的专属回音 · 已为你妥善珍藏</span>
+          </span>
+          <span id="replyTimestamp" class="text-[#9C8D7E]">刚刚</span>
+        </div>
+
+        <!-- Typewriter / Unfolded Bound Reply Text -->
+        <p id="boundReplyText" class="font-serif text-lg sm:text-xl leading-relaxed text-[#3F352C] dark:text-[#F0E6DC] my-2 select-text"></p>
+
+        <div class="mt-4 pt-3 border-t border-[#E5DEC9]/70 dark:border-[#3D332B] flex flex-wrap items-center justify-between gap-3">
+          <span class="font-serif text-xs italic text-[#8C7D70] dark:text-[#9E8E7E]">—— 永远站在你这边的朋友</span>
+
+          <div class="flex items-center gap-2.5">
+            <button onclick="openMailboxDrawer()"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[#6E6053] dark:text-[#C9B9A9] transition">
+              查看树洞信箱
+            </button>
+            <button onclick="drawNextRandomNote()"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#7D9482] hover:bg-[#6B8270] text-white shadow-sm transition flex items-center gap-1.5">
+              <span>🎲 再抽一张新纸条</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Cozy Footer -->
+  <footer class="relative z-10 w-full max-w-3xl mx-auto px-4 py-4 text-center text-xs text-[#9C8D7E] dark:text-[#7D7063]">
+    <p>所有写下的小纸条均安静保存在你的本地浏览器中 · 愿你今天也被温柔以待</p>
+  </footer>
+
+  <!-- TREE HOLLOW MAILBOX DRAWER (往期纸条信箱) -->
+  <div id="mailboxBackdrop" onclick="closeMailboxDrawer()" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside id="mailboxDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#F7F3EB] dark:bg-[#1E1915] border-l border-[#E2D9C8] dark:border-[#332B24] z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="p-5 sm:p-6 border-b border-[#E5DEC9] dark:border-[#332B24] flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-lg font-semibold flex items-center gap-2">
+          <span>📮 树洞信箱</span>
+          <span id="drawerTotalCount" class="text-xs font-sans font-normal px-2 py-0.5 rounded-full bg-[#C87D65]/15 text-[#C87D65] dark:text-[#D99B66]">0 封回音</span>
+        </h2>
+        <p class="text-xs text-[#8C7D70] dark:text-[#9E8E7E] mt-0.5">重温那些你倾诉过的时刻与朋友的回音</p>
+      </div>
+      <button onclick="closeMailboxDrawer()" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-[#8C7D70] transition" title="关闭信箱">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Filter Pills inside Drawer -->
+    <div class="px-5 py-3 border-b border-[#E5DEC9]/60 dark:border-[#332B24] flex items-center gap-1.5 overflow-x-auto" id="mailboxFilterBar">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Saved Notes List -->
+    <div id="mailboxListContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-4 border-t border-[#E5DEC9] dark:border-[#332B24] flex items-center justify-between text-xs text-[#8C7D70]">
+      <span>点击任意卡片可在桌面重新展开</span>
+      <button id="clearAllBtn" onclick="requestClearAllNotes()" class="text-[#C87D65] hover:underline hidden">清空全部记录</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toastNotice" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-[#3F352C] dark:bg-[#EAE0D5] text-[#FFFDF9] dark:text-[#1E1915] px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm flex items-center gap-2">
+    <span id="toastIcon">✨</span>
+    <span id="toastMessage">已收好你的小纸条</span>
+  </div>
+
+  <script>
+    /**
+     * 6 Categories of Caring Friend Notes
+     */
+    const NOTE_CATEGORIES = [
+      { id: 'all', label: '全部纸条', icon: '✨' },
+      { id: 'greeting', label: '近况问候', icon: '🌿' },
+      { id: 'listening', label: '倾听心事', icon: '💭' },
+      { id: 'unburden', label: '卸下防备', icon: '🫂' },
+      { id: 'support', label: '温柔兜底', icon: '🛡️' },
+      { id: 'latenight', label: '深夜陪伴', icon: '🌙' },
+      { id: 'daily', label: '日常挂念', icon: '🍵' }
+    ];
+
+    /**
+     * 48 Heartfelt Friend Question & Bound Response Pairs
+     * Each note includes: id, category, question, placeholder, reply
+     */
+    const NOTES_DATA = [
+      // === 1. 近况问候 (greeting) ===
+      {
+        id: 1,
+        category: 'greeting',
+        question: "过得怎么样？我想听听你的心里话。",
+        placeholder: "不管最近是顺心还是有点疲惫，都可以跟我念叨念叨……",
+        reply: "谢谢你愿意把这些告诉我。不管现在的日子是晴天还是阴天，我都好好接住你的情绪啦。慢慢来，我会一直在你身边的。"
+      },
+      {
+        id: 2,
+        category: 'greeting',
+        question: "好久没听你好好聊起自己了，这段时间你过得开心吗？",
+        placeholder: "写写你最近的状态吧，哪怕是很小的一件事……",
+        reply: "听到你的近况真好。开心的事我替你高兴，不开心的事我陪你一起分担。记住，你的感受永远是最重要的。"
+      },
+      {
+        id: 3,
+        category: 'greeting',
+        question: "我问你近况，不是客套，是真的想了解你最近的生活。",
+        placeholder: "最近在忙些什么？有没有什么让你印象深刻的瞬间？",
+        reply: "你看，我就知道你心里装着不少事。谢谢你没有用一句‘挺好的’敷衍我，你的生活点滴，我永远都听不够。"
+      },
+      {
+        id: 4,
+        category: 'greeting',
+        question: "今天过得顺利吗？哪怕是很平淡的小事，只要是你说的我都想听。",
+        placeholder: "今天遇到了什么人、吃了什么、或者发了会儿呆？",
+        reply: "最喜欢听你讲这些日常的碎碎念了。平平淡淡也是生活的一部分，只要你平平安安的，比什么都好。"
+      },
+      {
+        id: 5,
+        category: 'greeting',
+        question: "这一路走来辛苦你了，有没有什么是我现在能为你做的？",
+        placeholder: "想要一个拥抱、一句夸奖，还是单纯想找个人听你叹口气？",
+        reply: "收到！你的愿望我已经记在心里啦。这阵子你真的走了很远的路，先停下来喘口气，剩下的交给我陪你。"
+      },
+      {
+        id: 6,
+        category: 'greeting',
+        question: "最近工作或手头的事还应付得来吗？看你连轴转，我真挺心疼的。",
+        placeholder: "手头的事情多不多？有没有哪一刻觉得特别想喊停？",
+        reply: "真的辛苦了。事情永远是做不完的，但你的身体和心情只有一份。今晚先把手头的事放一放，给自己放个假吧。"
+      },
+      {
+        id: 7,
+        category: 'greeting',
+        question: "今天有什么让你觉得哪怕只有一点点开心的小瞬间吗？",
+        placeholder: "比如好喝的饮料、好看的晚霞，或者只是准时下班……",
+        reply: "太好啦！把这点微小的甜攒起来，日子就会亮堂一点。就算今天没找到也没关系，我给你送一颗糖。"
+      },
+      {
+        id: 8,
+        category: 'greeting',
+        question: "好久没见啦，如果现在我们面对面坐着，你第一句话想跟我说什么？",
+        placeholder: "不用打草稿，想到什么就写什么吧……",
+        reply: "如果我现在就在你对面，听完这句话，我一定会先给你倒杯温水，然后认认真真听你往下讲。"
+      },
+
+      // === 2. 倾听心事 (listening) ===
+      {
+        id: 9,
+        category: 'listening',
+        question: "最近是不是很累？有什么想说的，我随时都在听。",
+        placeholder: "累在身体上，还是累在心里？写下来会轻快一点……",
+        reply: "辛苦啦，隔空抱抱你。把这些累人的事写下来，就当是从心里卸下了一点点重量。今晚什么都别想，好好睡一觉吧。"
+      },
+      {
+        id: 10,
+        category: 'listening',
+        question: "感觉你好像藏着心事，如果愿意的话，可以随时跟我讲讲。",
+        placeholder: "那些没法发在朋友圈的话，都可以留在这张纸条上……",
+        reply: "心事说出来就会轻一半。别自己一个人憋着，不管是什么样的念头，在我这里都很安全，我都懂。"
+      },
+      {
+        id: 11,
+        category: 'listening',
+        question: "不管是理不清的烦心事，还是很小的一点委屈，你都可以跟我说。",
+        placeholder: "哪怕别人觉得是小事，只要让你不舒服了，就可以写下来……",
+        reply: "关于你的事，从来都没有‘小事’。你写下的每一个字我都很认真地收下了，别难过，一切都会慢慢理顺的。"
+      },
+      {
+        id: 12,
+        category: 'listening',
+        question: "别自己一个人憋着，想吐槽随时发给我，我永远无条件站你这边。",
+        placeholder: "是谁或者什么事惹你不痛快了？尽情吐槽吧……",
+        reply: "听完我都替你生气！这事儿换谁都会不舒服的，你完全有理由不开心。吐完槽咱们深呼吸一下，别拿别人的错误惩罚自己。"
+      },
+      {
+        id: 13,
+        category: 'listening',
+        question: "今晚有空吗？出来散散步吹吹风吧，我听你唠唠。",
+        placeholder: "要是现在能一起在晚风里走走，你想聊点什么？",
+        reply: "晚风最适合装心事了。你说的我都听进去了，吹过风之后，那些闷在胸口的事就让风帮我们带走一半吧。"
+      },
+      {
+        id: 14,
+        category: 'listening',
+        question: "心里要是装了太多乱七八糟的声音，倒出来给我听听好不好？",
+        placeholder: "脑海里反复打转的念头是什么？不用讲究逻辑……",
+        reply: "把脑子里的乱麻倒出来之后，是不是稍微清爽一点了？不用急着今天就把所有答案想明白，我陪你慢慢理。"
+      },
+      {
+        id: 15,
+        category: 'listening',
+        question: "有没有哪句话，你本来想对别人说，最后却默默删掉了？",
+        placeholder: "在这里不用按删除键，你想说什么都可以留在纸上……",
+        reply: "那些被咽回去的话，其实最磨人了。幸好你把它写在了这里，我替你妥善收好，你的心意从来都没有白费。"
+      },
+      {
+        id: 16,
+        category: 'listening',
+        question: "别怕麻烦我，关于你的小情绪和碎碎念，我永远都有空听。",
+        placeholder: "哪怕只是哼哼唧唧抱怨两句，我也乐意听……",
+        reply: "你的事儿在我这儿从来都不算麻烦。能成为那个你想起来可以倾诉的人，我心里其实特别开心。"
+      },
+
+      // === 3. 卸下防备 (unburden) ===
+      {
+        id: 17,
+        category: 'unburden',
+        question: "不用总是对我报喜不报忧，你难过和脆弱的时候，我也想陪着你。",
+        placeholder: "今天不用假装坚强，说说你其实有点撑不住的地方吧……",
+        reply: "看到你愿意展现真实的一面，我反而觉得离你更近了。在我面前永远不用逞强，累了就安安静静靠一会儿。"
+      },
+      {
+        id: 18,
+        category: 'unburden',
+        question: "你总是那么照顾别人的感受，那你自己呢，最近有没有受委屈？",
+        placeholder: "先别管别人怎么想了，此时此刻你自己的感受是什么？",
+        reply: "摸摸头，你已经把别人照顾得很好了，接下来请偏心自己一点吧。受了委屈不用忍着，不管发生什么，我永远偏心你。"
+      },
+      {
+        id: 19,
+        category: 'unburden',
+        question: "看到你一直这么懂事、这么能扛，我其实挺心疼你的。",
+        placeholder: "如果可以不用当一个‘懂事的大人’，你现在最想做什么？",
+        reply: "偶尔任性一次、偷懒一次也没关系的，天不会塌下来。在这张小纸条里，你可以完全做回一个不用懂事的小朋友。"
+      },
+      {
+        id: 20,
+        category: 'unburden',
+        question: "在我面前不用勉强自己打起精神，你想是什么状态都可以。",
+        placeholder: "现在是想瘫着、想叹气，还是想发呆？如实写下来就好……",
+        reply: "没电了就光明正大地待机吧。不用时刻保持电量满格，你就这样松松垮垮地待着，我也觉得你特别好。"
+      },
+      {
+        id: 21,
+        category: 'unburden',
+        question: "在我面前你不用装得跟没事人一样，觉得委屈就哭出来，我给你递纸巾。",
+        placeholder: "如果眼泪快掉下来了，写下那个让你鼻酸的瞬间吧……",
+        reply: "给你递纸巾，拍拍你的背。哭出来不丢人，眼泪是在帮你把心里的毒素排出去呢，哭完咱再去喝杯温水。"
+      },
+      {
+        id: 22,
+        category: 'unburden',
+        question: "实在不想干了咱就摆烂两天，歇一歇，天又塌不下来。",
+        placeholder: "最让你想甩手不干、彻底歇一歇的事是什么？",
+        reply: "全票通过！批准你立刻开启休假摆烂模式。弦绷太紧会断的，先歇够了，别的咱以后再说。"
+      },
+      {
+        id: 23,
+        category: 'unburden',
+        question: "别老是在自己身上找原因了，这事儿真不怪你，你已经做得够好了。",
+        placeholder: "你是不是又在心里悄悄责怪自己了？写出来我帮你评评理……",
+        reply: "听我的，真不是你的错。你已经在当时的条件下尽了最大的努力，不要再拿放大镜苛责自己啦，抱抱你。"
+      },
+      {
+        id: 24,
+        category: 'unburden',
+        question: "不想说话就不说，咱俩就安安静静待一会儿，我陪着你。",
+        placeholder: "如果不想打太多字，哪怕只打一个标点符号，或盖个印章也可以……",
+        reply: "收到你的信号啦。那我们就这样安安静静地坐一会儿，不用找话题，也不用挤出笑脸，我就在你旁边陪着你。"
+      },
+
+      // === 4. 温柔兜底 (support) ===
+      {
+        id: 25,
+        category: 'support',
+        question: "遇到什么为难的事了吗？跟我说说吧，我们一起想办法。",
+        placeholder: "卡在哪个进退两难的地方了？写出来我们一起看看……",
+        reply: "车到山前必有路，就算暂时没想出完美的办法也没关系，至少你不是一个人在面对它，我陪着你呢。"
+      },
+      {
+        id: 26,
+        category: 'support',
+        question: "别把所有压力都自己一个人扛着，试着依赖我一下，好不好？",
+        placeholder: "把压在肩上最重的那块石头写下来，分我一半……",
+        reply: "收到你的托付啦！能被你依赖是一件让我觉得很温暖的事。深呼吸，放松肩膀，有我给你兜底呢。"
+      },
+      {
+        id: 27,
+        category: 'support',
+        question: "搞砸了就搞砸了呗，多大点事儿啊，反正还有我给你兜底呢。",
+        placeholder: "在担心什么事没做好吗？说出来，其实没那么可怕……",
+        reply: "真的就这么点事儿！人生容错率其实很高的，搞砸了咱们就拍拍灰重来，或者换条路走，我随时都在后面接住你。"
+      },
+      {
+        id: 28,
+        category: 'support',
+        question: "就算你觉得自己现在一团糟，在我眼里你也依然很重要。",
+        placeholder: "觉得哪里乱糟糟的？写下来，我们一点点收拾……",
+        reply: "谁都会有生活一团乱麻的时候，但这丝毫不影响你依然是个特别珍贵的人。慢慢收拾，不着急。"
+      },
+      {
+        id: 29,
+        category: 'support',
+        question: "不管你最后做了什么决定，我都支持你，你只管往前走就行。",
+        placeholder: "心里正在犹豫什么决定吗？告诉我你内心真正倾向哪一边……",
+        reply: "那就大胆按你心里想的去做吧！选哪条路都会有风景，万一走累了或者想回头，我也永远在原地给你鼓掌。"
+      },
+      {
+        id: 30,
+        category: 'support',
+        question: "别管别人怎么看你，他们又不了解你，我知道你有多好就够了。",
+        placeholder: "最近被谁的评价或者眼光困扰到了吗？",
+        reply: "别人的嘴长在别人身上，他们根本没看过你努力和温柔的样子。把外界的杂音调成静音吧，在我这儿你永远是满分。"
+      },
+      {
+        id: 31,
+        category: 'support',
+        question: "要是觉得那边待着实在不开心，随时回来，我永远给你留着位置。",
+        placeholder: "现在的环境让你觉得疲惫或格格不入吗？",
+        reply: "记住你永远是有退路的。不用逼自己融进不舒服的圈子，累了就退回来歇歇脚，我这儿永远有你的热茶和位置。"
+      },
+      {
+        id: 32,
+        category: 'support',
+        question: "累了就随时喊停，哪怕全世界都催你，我也不催你。",
+        placeholder: "最近觉得被什么赶着走？写下来，在这里让时间慢下来……",
+        reply: "每个人都有自己的时区，有人走得快，有人喜欢边走边看花。按你自己的节奏慢慢走就好，我陪你散步。"
+      },
+
+      // === 5. 深夜陪伴 (latenight) ===
+      {
+        id: 33,
+        category: 'latenight',
+        question: "最近睡得好吗？心里要是装了太多事，分我一半吧。",
+        placeholder: "闭上眼睛的时候，脑海里还在想些什么呢？",
+        reply: "这一半的心事我替你收好啦！现在你的心里腾出了一点空间，今晚闭上眼，安心做个好梦吧。"
+      },
+      {
+        id: 34,
+        category: 'latenight',
+        question: "要是半夜睡不着觉得难受，直接给我留张纸条就行，别自己一个人硬熬。",
+        placeholder: "夜深了还没睡，是因为失眠，还是舍不得结束这一天？",
+        reply: "深夜的情绪最容易被放大了。别怕，哪怕外面的灯都熄了，这张小纸条里的微光也会一直陪你到天亮。"
+      },
+      {
+        id: 35,
+        category: 'latenight',
+        question: "先别去想那些还没发生的事儿了，去洗个热水澡，钻进被窝好好睡一觉。",
+        placeholder: "在焦虑明天或者以后的事吗？先寄存在这里吧……",
+        reply: "明天的烦恼明天再想，今晚的头等大事就是让被窝把你暖热乎。我都替你记着呢，放心去睡吧，晚安。"
+      },
+      {
+        id: 36,
+        category: 'latenight',
+        question: "哪怕你现在不想说话也没关系，我只是想让你知道我在记挂着你。",
+        placeholder: "夜里觉得有点孤单吗？随便写几个字，让我陪陪你……",
+        reply: "你看，只要你写下字，我的回音就立刻到了。你从来都不是孤单一个人，愿今晚的风温柔地吹进你梦里。"
+      },
+      {
+        id: 37,
+        category: 'latenight',
+        question: "今天已经彻底结束啦，把白天的面具摘下来，跟我说句晚安吧？",
+        placeholder: "对辛苦了一整天的自己，或者对我，说句心里话吧……",
+        reply: "晚安，我最珍贵的朋友。今天不管过得怎么样都已经翻篇啦，愿你今晚无梦，一觉睡到自然醒。"
+      },
+      {
+        id: 38,
+        category: 'latenight',
+        question: "那些觉得快要熬不过去的时刻，记得叫我，我陪你一起等天亮。",
+        placeholder: "此刻心里最难熬的感觉是什么？我握着你的手听你说……",
+        reply: "我在呢，一直都在。黑夜再长也终究会亮起来的，在你觉得冷的时候，我就做给你取暖的那盏小台灯。"
+      },
+      {
+        id: 39,
+        category: 'latenight',
+        question: "如果今晚的月亮能听懂心事，你想托它带走哪一件烦恼？",
+        placeholder: "写下那件你想彻底放下的烦恼吧……",
+        reply: "月亮收到啦，我也收到啦。这件烦恼已经被打包送去很远很远的银河系了，今晚你可以轻轻松松入睡啦。"
+      },
+      {
+        id: 40,
+        category: 'latenight',
+        question: "睡前给自己一个小小的拥抱吧，今天有哪些瞬间觉得自己还挺棒的？",
+        placeholder: "哪怕只是按时起床、认真吃了一顿饭，都值得夸一夸……",
+        reply: "听完我都想给你鼓掌！你比自己想象中还要棒得多。带着这份小小的骄傲钻进被窝吧，好梦。"
+      },
+
+      // === 6. 日常挂念 (daily) ===
+      {
+        id: 41,
+        category: 'daily',
+        question: "你在哪儿呢？要不我过去找你吧，带你去吃顿好的。",
+        placeholder: "如果现在我们去搓一顿，你最想吃什么好吃的？",
+        reply: "记在小本本上了！好吃的真的能治愈一大半的不开心，今天就算我不能立刻瞬移过去，你也要替我好好犒劳自己的胃哦。"
+      },
+      {
+        id: 42,
+        category: 'daily',
+        question: "今天好好吃饭了吗？不想动的话，我给你点杯热奶茶吧。",
+        placeholder: "今天吃了什么？或者想喝点什么甜的？（三分糖还是五分糖？）",
+        reply: "热奶茶隔空送达🥤！再忙也别拿零食糊弄肚子，好好吃顿热乎饭，身体暖和了，心里才会有力气呀。"
+      },
+      {
+        id: 43,
+        category: 'daily',
+        question: "天气变化的时候，出门记得照顾好自己，别太逞强吹了冷风。",
+        placeholder: "你那边的天气怎么样？今天出门心情如何？",
+        reply: "不管外面是刮风下雨还是大太阳，你在我心里都是最需要被好好照顾的人。记得多喝温水，按时休息。"
+      },
+      {
+        id: 44,
+        category: 'daily',
+        question: "如果觉得撑不住了，随时跟我说一声，我过去陪你。",
+        placeholder: "现在能量条还剩百分之几？跟我报个备吧……",
+        reply: "收到你的电量报告！正在为你开启远程快充模式⚡。撑不住的时候千万别硬撑，我随时待命。"
+      },
+      {
+        id: 45,
+        category: 'daily',
+        question: "什么时候想找人聊聊了，随时翻开这张纸条，我一直都在。",
+        placeholder: "此时此刻，你最想记录下来的一个心情片段是什么？",
+        reply: "这张纸条会一直为你留着。不管过多久、不管外面的世界怎么变，只要你回头，我都在老地方等你。"
+      },
+      {
+        id: 46,
+        category: 'daily',
+        question: "今天眼睛和肩膀累不累？看完这张纸条，去窗边远眺两分钟好不好？",
+        placeholder: "跟屏幕对视太久了吧？写完这句就活动一下脖子吧……",
+        reply: "乖，现在抬起头，转转肩膀，深呼吸三次。你的健康和平安，永远是我最挂念的事。"
+      },
+      {
+        id: 47,
+        category: 'daily',
+        question: "如果今天可以任性地许一个小愿望，你希望接下来发生什么好事？",
+        placeholder: "大胆许个愿吧，万一实现了呢……",
+        reply: "我已经帮你在愿望上盖好章啦✨！美好的事情正在马不停蹄地赶来见你，请保持期待哦。"
+      },
+      {
+        id: 48,
+        category: 'daily',
+        question: "哪怕这段日子有些苦涩，我也想做你口袋里随时能摸到的那颗糖。",
+        placeholder: "今天日子是偏甜还是偏苦？跟我分享一下味道吧……",
+        reply: "剥开糖纸，把这颗甜分给你🍬。苦涩的日子总会过去的，只要你需要，我的口袋里永远装着给你的糖。"
+      }
+    ];
+
+    /**
+     * Quick Mood Stamps (心情印章 - 6 Stamps)
+     */
+    const MOOD_STAMPS = [
+      { id: 'tired', emoji: '🌧️', label: '有点累', color: '#6A8396' },
+      { id: 'okay', emoji: '🌤️', label: '还好', color: '#7D9482' },
+      { id: 'quiet', emoji: '🌙', label: '想静静', color: '#8C7A9E' },
+      { id: 'ramble', emoji: '☕', label: '碎碎念', color: '#C87D65' },
+      { id: 'hug', emoji: '🫂', label: '求抱抱', color: '#C97A7A' },
+      { id: 'lucky', emoji: '✨', label: '小确幸', color: '#C49545' }
+    ];
+
+    // State Management & Shuffle Bag Persistence
+    const STORAGE_KEY = 'gentle_paper_notes_history_v1';
+    const THEME_KEY = 'gentle_paper_notes_theme_v1';
+    const SHUFFLE_STATE_KEY = 'gentle_paper_notes_shuffle_v2';
+
+    let currentIndex = 0;
+    let selectedMoodId = null;
+    let savedHistory = []; // Array of { recordId, noteId, question, userReply, boundReply, moodId, timestamp }
+    let activeFilterMood = 'all';
+    let activeCategory = 'all';
+    let onlyUnreplied = false;
+
+    // Shuffle Bag State (Non-repeating random draw)
+    let shuffleBag = []; // Remaining note IDs to draw in current round
+    let drawnInRound = []; // Note IDs already drawn in current round
+    let sessionHistoryStack = []; // Stack of note IDs visited in this session for "Prev" button
+    let sessionPointer = -1;
+
+    let pendingDeleteId = null;
+    let clearAllConfirmStep = false;
+    let typewriterTimer = null;
+
+    // Web Audio API Synthesizer for Cozy Ambient Sound & Paper Rustle
+    let audioCtx = null;
+    let ambientMode = 0; // 0: off, 1: soft rain, 2: warm fireplace
+    let ambientGainNode = null;
+    let ambientSourceNode = null;
+
+    /**
+     * Initialize App on Load
+     */
+    window.onload = function () {
+      loadSavedData();
+      initDateDisplay();
+      renderCategoryFilterBar();
+      renderMoodButtons();
+
+      // Always draw a fresh non-repeating note when entering the page
+      drawNextRandomNote(false);
+      updateMailboxBadges();
+
+      // Textarea character feedback
+      const input = document.getElementById('userReplyInput');
+      input.addEventListener('input', () => {
+        document.getElementById('gentleTipBox').classList.add('hidden');
+        const len = input.value.trim().length;
+        const hint = document.getElementById('charCountHint');
+        if (len === 0) {
+          hint.textContent = '随时写下你的感受';
+        } else {
+          hint.textContent = `已写下 ${len} 个字 · 我在认真听`;
+        }
+      });
+    };
+
+    function initDateDisplay() {
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const weekDays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const hours = now.getHours();
+      let timeGreeting = '见字如面';
+      if (hours >= 5 && hours < 11) timeGreeting = '早安 · 见字如面';
+      else if (hours >= 11 && hours < 17) timeGreeting = '午安 · 见字如面';
+      else if (hours >= 17 && hours < 22) timeGreeting = '晚安 · 见字如面';
+      else timeGreeting = '夜深了 · 见字如面';
+
+      document.getElementById('currentDateDisplay').textContent = `${month}月${day}日 ${weekDays[now.getDay()]} · ${timeGreeting}`;
+    }
+
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          savedHistory = JSON.parse(raw);
+        }
+      } catch (e) {
+        savedHistory = [];
+      }
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'night') {
+          document.documentElement.classList.add('night-mode', 'dark');
+          updateThemeButtonUI(true);
+        }
+      } catch (e) {}
+
+      try {
+        const rawShuffle = localStorage.getItem(SHUFFLE_STATE_KEY);
+        if (rawShuffle) {
+          const parsed = JSON.parse(rawShuffle);
+          const validIds = new Set(NOTES_DATA.map(n => n.id));
+          shuffleBag = (parsed.shuffleBag || []).filter(id => validIds.has(id));
+          drawnInRound = (parsed.drawnInRound || []).filter(id => validIds.has(id));
+          onlyUnreplied = Boolean(parsed.onlyUnreplied);
+          activeCategory = parsed.activeCategory || 'all';
+        }
+      } catch (e) {}
+
+      updateOnlyUnrepliedUI();
+    }
+
+    function saveShuffleState() {
+      try {
+        localStorage.setItem(
+          SHUFFLE_STATE_KEY,
+          JSON.stringify({
+            shuffleBag,
+            drawnInRound,
+            onlyUnreplied,
+            activeCategory
+          })
+        );
+      } catch (e) {}
+    }
+
+    function saveHistoryToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedHistory));
+      } catch (e) {}
+      updateMailboxBadges();
+    }
+
+    /**
+     * Fisher-Yates Shuffle Algorithm
+     */
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Get candidate pool based on active category & onlyUnreplied setting
+     */
+    function getEligibleNotesPool() {
+      let pool = NOTES_DATA;
+      if (activeCategory !== 'all') {
+        pool = pool.filter(n => n.category === activeCategory);
+      }
+      if (onlyUnreplied) {
+        const unrepliedPool = pool.filter(n => !savedHistory.some(h => h.noteId === n.id));
+        if (unrepliedPool.length > 0) {
+          return unrepliedPool;
+        }
+      }
+      return pool;
+    }
+
+    /**
+     * Draw Next Non-Repeating Note using Fisher-Yates Shuffle Bag
+     */
+    function drawNextRandomNote(animate = true) {
+      const eligiblePool = getEligibleNotesPool();
+      const eligibleIds = new Set(eligiblePool.map(n => n.id));
+      const currentNoteId = NOTES_DATA[currentIndex] ? NOTES_DATA[currentIndex].id : null;
+
+      // Filter current shuffleBag to eligible notes not yet drawn
+      let availableInBag = shuffleBag.filter(id => eligibleIds.has(id));
+
+      // If bag is empty for the current filter, refill and shuffle!
+      let startedNewRound = false;
+      if (availableInBag.length === 0) {
+        const hadDrawnBefore = drawnInRound.filter(id => eligibleIds.has(id)).length > 0;
+        let freshIds = eligiblePool.map(n => n.id);
+
+        // Prioritize unreplied notes at the front of the shuffled bag while keeping randomness
+        const unrepliedIds = fisherYatesShuffle(
+          freshIds.filter(id => !savedHistory.some(h => h.noteId === id))
+        );
+        const repliedIds = fisherYatesShuffle(
+          freshIds.filter(id => savedHistory.some(h => h.noteId === id))
+        );
+
+        // Avoid picking the exact same note sitting on the desk right after reshuffle
+        let combined = [...unrepliedIds, ...repliedIds];
+        if (combined.length > 1 && combined[0] === currentNoteId) {
+          const swapIdx = 1 + Math.floor(Math.random() * (combined.length - 1));
+          [combined[0], combined[swapIdx]] = [combined[swapIdx], combined[0]];
+        }
+
+        // Remove eligibleIds from drawnInRound and rebuild bag
+        drawnInRound = drawnInRound.filter(id => !eligibleIds.has(id));
+        shuffleBag = [
+          ...combined,
+          ...shuffleBag.filter(id => !eligibleIds.has(id))
+        ];
+        availableInBag = combined;
+        startedNewRound = hadDrawnBefore && combined.length > 1;
+      }
+
+      // Pop the first available note ID from our shuffled bag
+      let nextNoteId = availableInBag[0];
+      if (availableInBag.length > 1 && nextNoteId === currentNoteId) {
+        nextNoteId = availableInBag[1];
+      }
+
+      // Remove chosen ID from shuffleBag and record in drawnInRound
+      shuffleBag = shuffleBag.filter(id => id !== nextNoteId);
+      if (!drawnInRound.includes(nextNoteId)) {
+        drawnInRound.push(nextNoteId);
+      }
+
+      saveShuffleState();
+
+      // Update currentIndex and session stack
+      const foundIdx = NOTES_DATA.findIndex(n => n.id === nextNoteId);
+      currentIndex = foundIdx !== -1 ? foundIdx : 0;
+
+      // Push to session history stack
+      if (sessionPointer < sessionHistoryStack.length - 1) {
+        sessionHistoryStack = sessionHistoryStack.slice(0, sessionPointer + 1);
+      }
+      sessionHistoryStack.push(NOTES_DATA[currentIndex].id);
+      sessionPointer = sessionHistoryStack.length - 1;
+
+      renderCurrentNote(animate);
+
+      if (startedNewRound && animate) {
+        showToast('✨', `本分类 ${eligiblePool.length} 张纸条已陪你走完一轮，已为你重新洗牌`);
+      }
+    }
+
+    function manualReshuffleBag() {
+      shuffleBag = [];
+      drawnInRound = [];
+      saveShuffleState();
+      drawNextRandomNote(true);
+      showToast('🎲', `已重新洗牌 ${NOTES_DATA.length} 张温柔小纸条，开启全新一轮`);
+    }
+
+    function prevNoteInSession() {
+      if (sessionPointer > 0) {
+        sessionPointer--;
+        const prevId = sessionHistoryStack[sessionPointer];
+        const targetIdx = NOTES_DATA.findIndex(n => n.id === prevId);
+        if (targetIdx !== -1) {
+          currentIndex = targetIdx;
+          renderCurrentNote(true);
+        }
+      }
+    }
+
+    function toggleOnlyUnreplied() {
+      onlyUnreplied = !onlyUnreplied;
+      updateOnlyUnrepliedUI();
+      saveShuffleState();
+      const unrepliedCount = NOTES_DATA.filter(n => !savedHistory.some(h => h.noteId === n.id)).length;
+      if (onlyUnreplied) {
+        if (unrepliedCount === 0) {
+          showToast('🎉', '全部 48 张纸条你都写过回音啦！将为你随机抽取');
+        } else {
+          showToast('🌱', `已开启「优先未回复」，还有 ${unrepliedCount} 张新纸条等你拆开`);
+          // If current note is already replied, automatically jump to an unreplied one
+          if (savedHistory.some(h => h.noteId === NOTES_DATA[currentIndex].id)) {
+            drawNextRandomNote(true);
+          }
+        }
+      } else {
+        showToast('✨', '已切换为全部纸条随机抽取');
+      }
+      updateShuffleProgressDisplay();
+    }
+
+    function updateOnlyUnrepliedUI() {
+      const btn = document.getElementById('onlyUnrepliedToggle');
+      const dot = document.getElementById('onlyUnrepliedDot');
+      if (!btn || !dot) return;
+      if (onlyUnreplied) {
+        btn.classList.add('bg-[#7D9482]/15', 'text-[#7D9482]', 'dark:text-[#8FA893]', 'border-[#7D9482]/40');
+        dot.classList.remove('bg-[#9C8D7E]');
+        dot.classList.add('bg-[#7D9482]');
+      } else {
+        btn.classList.remove('bg-[#7D9482]/15', 'text-[#7D9482]', 'dark:text-[#8FA893]', 'border-[#7D9482]/40');
+        dot.classList.add('bg-[#9C8D7E]');
+        dot.classList.remove('bg-[#7D9482]');
+      }
+    }
+
+    /**
+     * Render Category Filter Bar above the Note
+     */
+    function renderCategoryFilterBar() {
+      const bar = document.getElementById('categoryFilterBar');
+      if (!bar) return;
+      bar.innerHTML = '';
+
+      NOTE_CATEGORIES.forEach(cat => {
+        const isSelected = activeCategory === cat.id;
+        const count = cat.id === 'all'
+          ? NOTES_DATA.length
+          : NOTES_DATA.filter(n => n.category === cat.id).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          if (activeCategory !== cat.id) {
+            activeCategory = cat.id;
+            saveShuffleState();
+            renderCategoryFilterBar();
+            drawNextRandomNote(true);
+          }
+        };
+        btn.className = `px-3 py-1.5 rounded-xl text-xs whitespace-nowrap flex items-center gap-1.5 transition-all ${
+          isSelected
+            ? 'bg-[#C87D65] dark:bg-[#D99B66] text-white dark:text-[#181411] font-medium shadow-xs'
+            : 'bg-white/60 dark:bg-white/5 hover:bg-white/90 dark:hover:bg-white/10 text-[#6E6053] dark:text-[#B5A595] border border-[#4A4036]/5 dark:border-white/5'
+        }`;
+        btn.innerHTML = `<span>${cat.icon}</span><span>${cat.label}</span><span class="opacity-70 text-[10px]">${count}</span>`;
+        bar.appendChild(btn);
+      });
+    }
+
+    /**
+     * Render Mood Stamp Buttons
+     */
+    function renderMoodButtons() {
+      const container = document.getElementById('moodStampButtons');
+      container.innerHTML = '';
+
+      MOOD_STAMPS.forEach(stamp => {
+        const isSelected = selectedMoodId === stamp.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleMoodStamp(stamp.id);
+        btn.className = `px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 transition-all border ${
+          isSelected
+            ? 'bg-[#C87D65]/20 dark:bg-[#D99B66]/25 border-[#C87D65] dark:border-[#D99B66] text-[#4A4036] dark:text-[#FFFDF9] font-medium scale-105 shadow-xs'
+            : 'bg-black/[0.03] dark:bg-white/[0.04] border-transparent hover:border-[#C87D65]/40 text-[#7A6B5D] dark:text-[#B5A595]'
+        }`;
+        btn.innerHTML = `<span>${stamp.emoji}</span><span>${stamp.label}</span>`;
+        container.appendChild(btn);
+      });
+
+      // Render Stamp Mark on the paper
+      const stampMark = document.getElementById('activeStampMark');
+      if (selectedMoodId) {
+        const stampObj = MOOD_STAMPS.find(s => s.id === selectedMoodId);
+        if (stampObj) {
+          stampMark.style.color = stampObj.color;
+          stampMark.innerHTML = `${stampObj.emoji} ${stampObj.label}`;
+          stampMark.classList.remove('hidden');
+        }
+      } else {
+        stampMark.classList.add('hidden');
+      }
+    }
+
+    function toggleMoodStamp(moodId) {
+      playSoftEffect('stamp');
+      document.getElementById('gentleTipBox').classList.add('hidden');
+      if (selectedMoodId === moodId) {
+        selectedMoodId = null;
+      } else {
+        selectedMoodId = moodId;
+      }
+      renderMoodButtons();
+    }
+
+    function updateShuffleProgressDisplay() {
+      const eligiblePool = getEligibleNotesPool();
+      const eligibleIds = new Set(eligiblePool.map(n => n.id));
+      const seenCount = Math.max(1, drawnInRound.filter(id => eligibleIds.has(id)).length);
+      const totalCount = eligiblePool.length;
+      const catObj = NOTE_CATEGORIES.find(c => c.id === activeCategory);
+      const prefix = activeCategory === 'all' ? '本轮不重复抽签' : `${catObj ? catObj.label : ''}不重复抽签`;
+      document.getElementById('noteIndexIndicator').textContent = `${prefix} ${ Math.min(seenCount, totalCount) } / ${totalCount}`;
+
+      // Update Prev button disabled state
+      const prevBtn = document.getElementById('prevHistoryBtn');
+      if (prevBtn) {
+        prevBtn.disabled = sessionPointer <= 0;
+      }
+    }
+
+    /**
+     * Render the Current Note on the Desk
+     */
+    function renderCurrentNote(animate = true) {
+      if (typewriterTimer) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+      }
+
+      const note = NOTES_DATA[currentIndex];
+      const mainCard = document.getElementById('mainNoteCard');
+
+      if (animate) {
+        playSoftEffect('paper');
+        mainCard.classList.remove('animate-note-switch');
+        void mainCard.offsetWidth; // trigger reflow
+        mainCard.classList.add('animate-note-switch');
+      }
+
+      // Cycle masking tape style gracefully per note
+      const tapeEl = document.getElementById('noteMaskingTape');
+      if (tapeEl) {
+        tapeEl.className = `masking-tape tape-style-${note.id % 5} absolute -top-3.5 left-1/2 z-20`;
+      }
+
+      // Category & Note ID badges
+      const catObj = NOTE_CATEGORIES.find(c => c.id === note.category) || NOTE_CATEGORIES[1];
+      const catBadge = document.getElementById('noteCategoryBadge');
+      if (catBadge) {
+        catBadge.textContent = `${catObj.icon} ${catObj.label}`;
+      }
+      const numTag = document.getElementById('noteNumberTag');
+      if (numTag) {
+        numTag.textContent = `No.${String(note.id).padStart(2, '0')} / ${NOTES_DATA.length}`;
+      }
+
+      updateShuffleProgressDisplay();
+
+      document.getElementById('questionText').textContent = `“${note.question}”`;
+      document.getElementById('gentleTipBox').classList.add('hidden');
+
+      const inputEl = document.getElementById('userReplyInput');
+      inputEl.placeholder = note.placeholder || '写下你的心里话……（哪怕只是短短几句、叹一口气，我也在听）';
+
+      // Check if user already replied to this note in the latest history
+      const existingEntry = savedHistory.find(item => item.noteId === note.id);
+
+      const repliedBadge = document.getElementById('repliedStatusBadge');
+      const inputWrapper = document.getElementById('replyInputWrapper');
+      const lockedWrapper = document.getElementById('replyLockedWrapper');
+      const unsubmittedActions = document.getElementById('unsubmittedActions');
+      const moodSelectorArea = document.getElementById('moodSelectorArea');
+      const boundReplyContainer = document.getElementById('boundReplyContainer');
+
+      if (existingEntry) {
+        // Show locked state and bound reply
+        repliedBadge.classList.remove('hidden');
+        selectedMoodId = existingEntry.moodId || null;
+        renderMoodButtons();
+
+        moodSelectorArea.classList.add('hidden');
+        inputWrapper.classList.add('hidden');
+        lockedWrapper.classList.remove('hidden');
+        unsubmittedActions.classList.add('hidden');
+
+        document.getElementById('lockedUserText').textContent = existingEntry.userReply || '（递出了一张盖着心情印章的安静纸条）';
+        inputEl.value = existingEntry.userReply || '';
+
+        // Show bound reply
+        boundReplyContainer.classList.remove('hidden');
+        const replyCard = document.getElementById('boundReplyCard');
+        replyCard.classList.remove('animate-unfold');
+        void replyCard.offsetWidth;
+        replyCard.classList.add('animate-unfold');
+
+        document.getElementById('replyTimestamp').textContent = formatTimeAgo(existingEntry.timestamp);
+        document.getElementById('boundReplyText').textContent = `“${note.reply}”`;
+      } else {
+        // Fresh unanswered state
+        repliedBadge.classList.add('hidden');
+        selectedMoodId = null;
+        renderMoodButtons();
+
+        moodSelectorArea.classList.remove('hidden');
+        inputWrapper.classList.remove('hidden');
+        lockedWrapper.classList.add('hidden');
+        unsubmittedActions.classList.remove('hidden');
+        boundReplyContainer.classList.add('hidden');
+
+        inputEl.value = '';
+        document.getElementById('charCountHint').textContent = '随时写下你的感受';
+      }
+    }
+
+    /**
+     * Submit User Reply & Unfold Friend's Bound Response
+     */
+    function submitReply() {
+      const inputEl = document.getElementById('userReplyInput');
+      const text = inputEl.value.trim();
+
+      if (!text && !selectedMoodId) {
+        const tipBox = document.getElementById('gentleTipBox');
+        tipBox.classList.remove('hidden');
+        inputEl.focus();
+        return;
+      }
+
+      playSoftEffect('fold');
+      const note = NOTES_DATA[currentIndex];
+      const now = Date.now();
+
+      // Update existing entry for this note or insert new at top
+      const existingIdx = savedHistory.findIndex(item => item.noteId === note.id);
+      const record = {
+        recordId: 'note_' + now + '_' + Math.random().toString(36).substring(2, 6),
+        noteId: note.id,
+        question: note.question,
+        userReply: text,
+        boundReply: note.reply,
+        moodId: selectedMoodId,
+        timestamp: now
+      };
+
+      if (existingIdx !== -1) {
+        savedHistory[existingIdx] = record;
+      } else {
+        savedHistory.unshift(record);
+      }
+
+      saveHistoryToStorage();
+
+      // Transition UI to Locked + Bound Reply with Typewriter effect
+      document.getElementById('repliedStatusBadge').classList.remove('hidden');
+      document.getElementById('moodSelectorArea').classList.add('hidden');
+      document.getElementById('replyInputWrapper').classList.add('hidden');
+      document.getElementById('replyLockedWrapper').classList.remove('hidden');
+      document.getElementById('unsubmittedActions').classList.add('hidden');
+
+      document.getElementById('lockedUserText').textContent = text || '（递出了一张盖着心情印章的安静纸条）';
+
+      const boundReplyContainer = document.getElementById('boundReplyContainer');
+      boundReplyContainer.classList.remove('hidden');
+      const replyCard = document.getElementById('boundReplyCard');
+      replyCard.classList.remove('animate-unfold');
+      void replyCard.offsetWidth;
+      replyCard.classList.add('animate-unfold');
+
+      document.getElementById('replyTimestamp').textContent = '刚刚 · 已存入树洞信箱';
+
+      // Gentle typewriter reveal for bound reply
+      const fullReply = `“${note.reply}”`;
+      const replyTextEl = document.getElementById('boundReplyText');
+      replyTextEl.textContent = '';
+      let charIndex = 0;
+
+      if (typewriterTimer) clearInterval(typewriterTimer);
+      typewriterTimer = setInterval(() => {
+        if (charIndex < fullReply.length) {
+          replyTextEl.textContent += fullReply.charAt(charIndex);
+          charIndex++;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+        }
+      }, 28);
+
+      showToast('💌', '朋友的专属回音来啦，纸条已收进树洞信箱');
+    }
+
+    /**
+     * Allow user to edit/supplement their reply on the current note
+     */
+    function unlockToEdit() {
+      document.getElementById('moodSelectorArea').classList.remove('hidden');
+      document.getElementById('replyInputWrapper').classList.remove('hidden');
+      document.getElementById('replyLockedWrapper').classList.add('hidden');
+      document.getElementById('unsubmittedActions').classList.remove('hidden');
+      const inputEl = document.getElementById('userReplyInput');
+      inputEl.focus();
+    }
+
+    /**
+     * Lighting Mode Toggle (日间暖阳 vs 深夜台灯)
+     */
+    function toggleLightingMode() {
+      const htmlEl = document.documentElement;
+      const isNight = htmlEl.classList.toggle('night-mode');
+      htmlEl.classList.toggle('dark', isNight);
+      updateThemeButtonUI(isNight);
+      try {
+        localStorage.setItem(THEME_KEY, isNight ? 'night' : 'day');
+      } catch (e) {}
+      showToast(isNight ? '🌙' : '☀️', isNight ? '已为你点亮深夜暖黄台灯' : '已切换为日间暖阳模式');
+    }
+
+    function updateThemeButtonUI(isNight) {
+      document.getElementById('themeIcon').textContent = isNight ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isNight ? '深夜台灯' : '日间暖阳';
+    }
+
+    /**
+     * Tree Hollow Mailbox Drawer (树洞信箱)
+     */
+    function updateMailboxBadges() {
+      const count = savedHistory.length;
+      document.getElementById('mailboxCountBadge').textContent = count;
+      document.getElementById('drawerTotalCount').textContent = `${count} 封回音`;
+      const clearBtn = document.getElementById('clearAllBtn');
+      if (count > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function openMailboxDrawer() {
+      clearAllConfirmStep = false;
+      pendingDeleteId = null;
+      renderMailboxFilterBar();
+      renderMailboxItems();
+
+      const backdrop = document.getElementById('mailboxBackdrop');
+      const drawer = document.getElementById('mailboxDrawer');
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeMailboxDrawer() {
+      const backdrop = document.getElementById('mailboxBackdrop');
+      const drawer = document.getElementById('mailboxDrawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function renderMailboxFilterBar() {
+      const bar = document.getElementById('mailboxFilterBar');
+      bar.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.className = `px-3 py-1 rounded-full text-xs whitespace-nowrap transition ${
+        activeFilterMood === 'all'
+          ? 'bg-[#C87D65] dark:bg-[#D99B66] text-white dark:text-[#181411] font-medium'
+          : 'bg-black/5 dark:bg-white/5 text-[#7A6B5D] dark:text-[#B5A595]'
+      }`;
+      allBtn.textContent = '全部纸条';
+      allBtn.onclick = () => {
+        activeFilterMood = 'all';
+        renderMailboxFilterBar();
+        renderMailboxItems();
+      };
+      bar.appendChild(allBtn);
+
+      MOOD_STAMPS.forEach(stamp => {
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-1 rounded-full text-xs whitespace-nowrap flex items-center gap-1 transition ${
+          activeFilterMood === stamp.id
+            ? 'bg-[#C87D65] dark:bg-[#D99B66] text-white dark:text-[#181411] font-medium'
+            : 'bg-black/5 dark:bg-white/5 text-[#7A6B5D] dark:text-[#B5A595]'
+        }`;
+        btn.innerHTML = `<span>${stamp.emoji}</span><span>${stamp.label}</span>`;
+        btn.onclick = () => {
+          activeFilterMood = stamp.id;
+          renderMailboxFilterBar();
+          renderMailboxItems();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderMailboxItems() {
+      const container = document.getElementById('mailboxListContainer');
+      container.innerHTML = '';
+
+      const filtered = activeFilterMood === 'all'
+        ? savedHistory
+        : savedHistory.filter(item => item.moodId === activeFilterMood);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="h-64 flex flex-col items-center justify-center text-center px-6">
+            <div class="w-12 h-12 rounded-full bg-[#C87D65]/10 flex items-center justify-center text-2xl mb-3">🍃</div>
+            <p class="font-serif text-sm text-[#6E6053] dark:text-[#B5A595]">树洞信箱里还没有这类型的纸条</p>
+            <p class="text-xs text-[#9C8D7E] mt-1">在桌面的小纸条上写下心里话，就会珍藏在这里啦</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const moodObj = MOOD_STAMPS.find(m => m.id === item.moodId);
+        const card = document.createElement('div');
+        card.className = 'paper-card rounded-xl p-4 border border-[#E5DEC9] dark:border-[#362E27] hover:border-[#C87D65]/60 transition cursor-pointer group';
+
+        const isConfirmingDelete = pendingDeleteId === item.recordId;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] text-[#9C8D7E] mb-2">
+            <div class="flex items-center gap-2">
+              <span>${formatDateFull(item.timestamp)}</span>
+              ${moodObj ? `<span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 text-[#6E6053] dark:text-[#C8B8A8]">${moodObj.emoji} ${moodObj.label}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+              ${
+                isConfirmingDelete
+                  ? `<button onclick="confirmDeleteNote('${item.recordId}')" class="text-xs px-2 py-0.5 rounded bg-[#C87D65] text-white">确认抹去</button>
+                     <button onclick="cancelDeleteNote()" class="text-xs px-1.5 py-0.5 text-[#8C7D70]">取消</button>`
+                  : `<button onclick="requestDeleteNote('${item.recordId}')" class="opacity-60 hover:opacity-100 text-[#9C8D7E] hover:text-[#C87D65] transition" title="轻轻抹去这张记录">🗑️</button>`
+              }
+            </div>
+          </div>
+
+          <p class="font-serif text-xs text-[#8C7D70] dark:text-[#9E8E7E] mb-1.5">问：“${escapeHtml(item.question)}”</p>
+          <div class="p-2.5 rounded-lg bg-black/[0.02] dark:bg-white/[0.02] font-serif text-sm text-[#3F352C] dark:text-[#EAE0D5] mb-2.5 whitespace-pre-wrap break-words">${escapeHtml(item.userReply || '（递出了一张安静的心情纸条）')}</div>
+          <div class="pl-2.5 border-l-2 border-[#7D9482] text-xs font-serif text-[#5C6E60] dark:text-[#9CB3A0] leading-relaxed">
+            回音：“${escapeHtml(item.boundReply)}”
+          </div>
+        `;
+
+        card.onclick = () => {
+          const targetIdx = NOTES_DATA.findIndex(n => n.id === item.noteId);
+          if (targetIdx !== -1) {
+            currentIndex = targetIdx;
+            renderCurrentNote(true);
+            closeMailboxDrawer();
+          }
+        };
+
+        container.appendChild(card);
+      });
+    }
+
+    function requestDeleteNote(recordId) {
+      pendingDeleteId = recordId;
+      renderMailboxItems();
+    }
+
+    function cancelDeleteNote() {
+      pendingDeleteId = null;
+      renderMailboxItems();
+    }
+
+    function confirmDeleteNote(recordId) {
+      savedHistory = savedHistory.filter(item => item.recordId !== recordId);
+      pendingDeleteId = null;
+      saveHistoryToStorage();
+      renderMailboxItems();
+      renderCurrentNote(false);
+      showToast('🍃', '那张小纸条已随风轻轻散去');
+    }
+
+    function requestClearAllNotes() {
+      const btn = document.getElementById('clearAllBtn');
+      if (!clearAllConfirmStep) {
+        clearAllConfirmStep = true;
+        btn.textContent = '再点一次确认清空全部';
+        btn.classList.add('font-semibold', 'underline');
+        setTimeout(() => {
+          clearAllConfirmStep = false;
+          btn.textContent = '清空全部记录';
+          btn.classList.remove('font-semibold');
+        }, 3500);
+      } else {
+        savedHistory = [];
+        clearAllConfirmStep = false;
+        btn.textContent = '清空全部记录';
+        saveHistoryToStorage();
+        renderMailboxItems();
+        renderCurrentNote(false);
+        showToast('🍃', '树洞信箱已清空');
+      }
+    }
+
+    /**
+     * Synthesized Cozy Ambient White Noise & Paper Sound Effects (Zero External Dependencies)
+     */
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSoftEffect(type) {
+      try {
+        initAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        if (type === 'stamp') {
+          // Soft wooden thud
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'paper' || type === 'fold') {
+          // Gentle warm chime / rustle
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(type === 'fold' ? 440 : 360, now);
+          osc.frequency.exponentialRampToValueAtTime(type === 'fold' ? 587.33 : 440, now + 0.18);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      } catch (e) {}
+    }
+
+    function cycleAmbientSound() {
+      initAudioContext();
+      ambientMode = (ambientMode + 1) % 3;
+
+      // Stop existing ambient noise
+      if (ambientSourceNode) {
+        try { ambientSourceNode.stop(); } catch (e) {}
+        ambientSourceNode = null;
+      }
+
+      const iconEl = document.getElementById('soundIcon');
+      const labelEl = document.getElementById('soundLabel');
+
+      if (ambientMode === 0) {
+        iconEl.textContent = '🔇';
+        labelEl.textContent = '静音';
+        showToast('🔇', '已关闭环境白噪音');
+        return;
+      }
+
+      if (!audioCtx) return;
+
+      // Generate soothing pink/brown noise buffer
+      const bufferSize = audioCtx.sampleRate * 3;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let lastOut = 0.0;
+
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        output[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = output[i];
+        output[i] *= (ambientMode === 1 ? 0.15 : 0.22);
+      }
+
+      ambientSourceNode = audioCtx.createBufferSource();
+      ambientSourceNode.buffer = noiseBuffer;
+      ambientSourceNode.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = ambientMode === 1 ? 850 : 360;
+
+      ambientGainNode = audioCtx.createGain();
+      ambientGainNode.gain.value = ambientMode === 1 ? 0.25 : 0.35;
+
+      ambientSourceNode.connect(filter);
+      filter.connect(ambientGainNode);
+      ambientGainNode.connect(audioCtx.destination);
+      ambientSourceNode.start();
+
+      if (ambientMode === 1) {
+        iconEl.textContent = '🌧️';
+        labelEl.textContent = '窗外微雨';
+        showToast('🌧️', '白噪音：窗外微雨声已开启');
+      } else {
+        iconEl.textContent = '🔥';
+        labelEl.textContent = '壁炉暖火';
+        showToast('🔥', '白噪音：壁炉暖火声已开启');
+      }
+    }
+
+    /**
+     * Utilities
+     */
+    let toastTimeout = null;
+    function showToast(icon, message) {
+      const toast = document.getElementById('toastNotice');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    function formatTimeAgo(ts) {
+      const diff = Math.floor((Date.now() - ts) / 1000);
+      if (diff < 60) return '刚刚';
+      if (diff < 3600) return `${Math.floor(diff / 60)} 分钟前`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)} 小时前`;
+      return formatDateFull(ts);
+    }
+
+    function formatDateFull(ts) {
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
