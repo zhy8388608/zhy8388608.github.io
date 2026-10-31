@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="description" content="153道情绪特质自评题目，七级量表、自动保存和非官方探索性结果报告。无需注册，离线可用。"><meta name="theme-color" content="#f7f8fa"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23edf7f3%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23268f73%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%239676a8%22%20stroke-width%3D%225%22/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="情绪特质探索 · 非官方自评体验"><meta property="og:description" content="153 道题，自由作答，探索情绪、关系和日常反应。本地保存，非官方计分。"><title>情绪特质探索｜153 题自评问卷 · 非官方中文润色版</title>
+<meta name="color-scheme" content="light"><meta name="description" content="153道情绪特质自评题目，七级量表、自动保存与个人结果报告。无需注册，离线可用。"><meta name="theme-color" content="#f7f8fa"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23edf7f3%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23268f73%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%239676a8%22%20stroke-width%3D%225%22/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="情绪特质探索 · 153题自评体验"><meta property="og:description" content="153 道题，自由作答，探索情绪、关系和日常反应。答案本地保存。"><title>情绪特质探索｜153题简体中文自评问卷</title>
 <style>
 :root{--bg:#f7f8fa;--surface:#fff;--surface-soft:#f2f6f7;--ink:#243047;--muted:#728196;--line:#e7ebf0;--green:#289979;--green-dark:#177354;--purple:#946daa;--neutral:#a6afbb;--shadow:0 12px 32px rgba(33,50,72,.045);--focus:#4c8eeb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -52,11 +52,39 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 .control-details{margin-top:22px;border:1px solid #e5ebef;border-radius:11px;overflow:hidden;background:#f9fbfc}
 .control-details summary{cursor:pointer;list-style-position:inside;padding:13px 16px;font-size:13px;font-weight:690;color:#526b7c}
 .control-details summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
-#controlAnswers{padding:4px 15px 14px;display:grid;gap:8px}
+
 .control-row{display:flex;align-items:start;justify-content:space-between;gap:20px;border-top:1px solid #e9eef0;padding:10px 2px 1px;font-size:12px;line-height:1.7;color:#607387}
 .control-row span:last-child{color:#3b7866;white-space:nowrap;font-weight:730}
 @media(max-width:600px){.question-title-row{align-items:center;gap:9px}.quiz-heading{gap:8px}.back-home{font-size:11px;padding:6px 8px}.landing-disclaimer{margin:14px 0 0;padding:13px 14px}.quality-stats{grid-template-columns:1fr;gap:7px}.quality-stat{padding:10px 14px;display:grid;grid-template-columns:1fr auto;align-items:center}.quality-stat small{grid-column:1/3}.quality-stat strong{font-size:23px}.quality-distribution{gap:5px}.quality-heading{gap:8px}.quality-tag{font-size:10px}.control-row{gap:8px}.control-row span:first-child{flex:1}}
 @media print{#landing,#quiz,.progressbox,.quality-tag,.control-details{display:none!important}.quality-stats{gap:8px}.quality-bin .bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Hands-free sequential answering: a responsive, user-controllable toggle. */
+.quiz-tools{display:flex;align-items:center;justify-content:flex-end;gap:13px;flex-wrap:wrap}
+.auto-option{display:inline-flex;gap:8px;align-items:center;cursor:pointer;position:relative;user-select:none;color:#536c77;font-size:12px;font-weight:700;white-space:nowrap;padding:7px 10px;border:1px solid #dce8e6;background:#f6faf8;border-radius:999px}
+.auto-option input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.toggle-track{width:31px;height:18px;border-radius:99px;background:#c1c9d0;position:relative;transition:background .16s;flex:none}
+.toggle-track::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:white;box-shadow:0 1px 2px #0002;transition:transform .16s}
+.auto-option:has(input:checked) .toggle-track{background:#329a79}
+.auto-option:has(input:checked) .toggle-track::after{transform:translateX(13px)}
+.auto-option:has(input:focus-visible){outline:3px solid #83b3d1;outline-offset:2px}
+.question{scroll-margin-top:110px}.qtext:focus{outline:none}.qtext:focus-visible{outline:2px solid #7cb9a8;border-radius:5px;outline-offset:5px}
+@media(max-width:680px){.question-title-row{align-items:flex-start;flex-direction:column;gap:12px}.quiz-tools{width:100%;justify-content:space-between;gap:7px}.auto-option{font-size:11px;padding:7px 9px}.question{scroll-margin-top:93px}}
+@media(prefers-reduced-motion:reduce){.toggle-track,.toggle-track::after{transition:none}}
+
+/* Explicit report entry and self-presentation summary */
+.finish-panel{margin:19px 0 5px;padding:18px 21px;background:linear-gradient(105deg,#edf8f3,#f3f8fb);border:1px solid #d6eadf;border-radius:16px;display:flex;align-items:center;gap:15px;box-shadow:0 5px 18px #184a3609}
+.finish-mark{width:39px;height:39px;flex:none;border-radius:50%;display:grid;place-items:center;background:#339e78;color:white;font-size:23px;font-weight:850}
+.finish-copy{flex:1}.finish-copy strong{font-size:16px;font-weight:800;color:#215a4b}.finish-copy p{font-size:12px;color:#6e8581;line-height:1.65;margin:3px 0 0}.finish-button{white-space:nowrap}
+.honesty-panel{margin-top:21px;padding:19px 20px;border-radius:15px;background:#f6faf9;border:1px solid #e2ede8}
+.honesty-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}.honesty-heading h4{margin:0;font-size:17px;color:#305c52;font-weight:790}
+.honesty-heading p{font-size:12px;color:#7c918b;margin:4px 0 0;line-height:1.7}
+.honesty-pill{flex:none;border-radius:999px;padding:6px 12px;background:#e5f4ed;color:#277457;font-size:12px;font-weight:760}
+.honesty-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px}
+.honesty-stats>div{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#fff;border:1px solid #e7efeb;border-radius:12px;padding:13px 9px}
+.honesty-stats strong{font-size:23px;color:#397b68;font-weight:810;font-variant-numeric:tabular-nums}.honesty-stats span{font-size:12px;color:#81918c}
+.honesty-note{font-size:12px;color:#647e75;line-height:1.7;margin:14px 0 0!important}
+@media(max-width:650px){.finish-panel{padding:14px;flex-wrap:wrap;gap:10px}.finish-mark{width:34px;height:34px}.finish-copy{flex:1;min-width:190px}.finish-button{width:100%}.honesty-panel{padding:14px}.honesty-stats{gap:6px}.honesty-stats strong{font-size:20px}.honesty-stats span{font-size:11px}.honesty-heading{align-items:flex-start}}
+@media print{.finish-panel{display:none!important}.honesty-panel,.honesty-stats>div{break-inside:avoid}}
 </style></head>
 <body>
 <header class="header"><div class="shell h-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>情绪特质探索</h1><small>情绪与人际特质 · 中文自评</small></div></div><div class="head-right"><span class="header-status">153 道情绪特质题目</span><span class="tag">本地保存</span></div></div></header>
@@ -65,23 +93,26 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 <section id="landing">
 <div class="hero"><div class="hero-copy"><div class="eyebrow">TRAIT EMOTIONAL INTELLIGENCE</div><h2>认识情绪，<br>也认识自己。</h2><p>通过一系列关于情绪、关系与日常反应的陈述，探索你的个人情绪特质。按真实感受回答，不必追求所谓的“正确答案”。</p><div class="hero-metrics"><div class="hero-metric"><strong>153</strong><span>道自评题目</span></div><div class="hero-metric"><strong>7</strong><span>级态度量表</span></div><div class="hero-metric"><strong>15</strong><span>个探索维度</span></div></div><div class="hero-actions"><button class="cta" id="startQuiz" type="button">开始作答　→</button><span class="quiet" id="landingStatus">无需注册 · 答案保留在本机</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div><div class="orb orb-d"></div><div class="orb orb-e"></div><div class="orb orb-f"></div></div></div>
 <div class="intro-strip"><div class="intro-part"><span class="intro-icon" aria-hidden="true">①</span><div><strong>按真实状态选择</strong><p>想想自己平时的样子，而非理想中的自己。</p></div></div><div class="intro-part"><span class="intro-icon" aria-hidden="true">②</span><div><strong>同意在左，不同意在右</strong><p>绿色为同意，紫色为不同意，中间为中立。</p></div></div><div class="intro-part"><span class="intro-icon" aria-hidden="true">③</span><div><strong>随时暂停，继续作答</strong><p>浏览器允许时会自动保存，也可以手动导出。</p></div></div></div>
-<div class="landing-disclaimer"><strong>使用说明</strong>：本问卷是非官方的中文润色与探索性计分版本，评分规则尚未经过正式验证。结果仅供自我了解；公开使用前请确认量表题目的授权。</div>
+<div class="landing-disclaimer"><strong>使用说明</strong>：本问卷使用中文润色题目与探索性计分，结果仅供自我了解。“诚实度参考”仅描述部分自我陈述的选择倾向，不评价你是否诚实；公开使用前请确认题目授权。</div>
 </section>
 <section id="quiz" hidden>
-<div class="question-title-row" id="questionAnchor"><div class="quiz-heading"><button class="back-home" id="backHome" type="button" aria-label="返回开始页">← 首页</button><h2>问卷题目</h2></div><span id="pageHint">每页 10 道 · 第 1 / 16 页</span></div>
+<div class="question-title-row" id="questionAnchor"><div class="quiz-heading"><button class="back-home" id="backHome" type="button" aria-label="返回开始页">← 首页</button><h2>问卷题目</h2></div><div class="quiz-tools"><label class="auto-option" for="autoAdvance"><input type="checkbox" id="autoAdvance" checked><span class="toggle-track" aria-hidden="true"></span><span>答后选项位置对齐</span></label><span id="pageHint">每页 10 道 · 第 1 / 16 页</span></div></div>
 <div class="question-list" id="questions"></div>
+<div class="finish-panel" id="finishPanel" hidden role="status"><div class="finish-mark" aria-hidden="true">✓</div><div class="finish-copy"><strong>全部 153 道题已完成</strong><p>可以检查或修改答案，准备好后再查看你的结果。</p></div><button class="btn primary finish-button" type="button" id="finishReport">查看结果 →</button></div>
 <div class="nav"><div class="nav-side"><button class="btn" id="prev" type="button">← 上一页</button><button class="btn" id="findMissing" type="button">定位未答题</button></div><div class="pager"><label for="pageSelect">页码</label><select id="pageSelect" aria-label="切换问卷页面"></select><span id="pageCount"></span></div><button class="btn primary" id="next" type="button">下一页 →</button></div>
 <div class="bottom-row"><div class="nav-side"><button class="btn" id="downloadRawCsv" type="button">导出答案 CSV</button><button class="btn" id="downloadRawJson" type="button">导出答案 JSON</button><button class="btn" id="importBtn" type="button">导入历史答案</button><input type="file" id="importFile" accept=".json,.csv,application/json,text/csv" hidden></div><button class="btn" id="clearAll" type="button">清空作答</button></div>
 </section>
 <section id="report" hidden>
 <div class="report-head"><p class="eyebrow">PERSONAL PROFILE · 你的探索报告</p><h2>你的情绪特质画像</h2><p>你已完成全部 153 道题。下面是本次作答的情绪特质概览与答案分布。</p></div>
-<div class="summary"><div class="bigscore"><div class="score-label">144 道计分题的原始均值</div><div class="score-num"><span id="overallScore">—</span><small> / 7.00</small></div><div class="micro">本次作答的描述性均值</div></div><div class="summary-note"><div>15 个维度等权均值<br><strong id="facetAverage">—</strong></div><div>144 道计分题 · 9 道控制项</div></div></div>
+<div class="summary"><div class="bigscore"><div class="score-label">144 道计分题的原始均值</div><div class="score-num"><span id="overallScore">—</span><small> / 7.00</small></div><div class="micro">本次作答的描述性均值</div></div><div class="summary-note"><div>15 个维度等权均值<br><strong id="facetAverage">—</strong></div><div>144 道计分题 · 个人特质概览</div></div></div>
 <div class="report-card"><h3>四个核心因子</h3><p>因子分数由各维度均值汇总，分值范围为 1–7。</p><div class="factor-grid" id="factors"></div></div>
 <div class="report-card"><h3>15 个细分维度</h3><p>各维度展示对应题目的平均分，分值范围为 1–7。</p><div id="facets"></div></div>
 <div class="report-card quality-card"><div class="quality-heading"><div><h3>作答质量概览</h3><p>展示完成情况与作答习惯，不根据单个答案判断是否诚实或有效。</p></div><span class="quality-tag">作答记录</span></div>
 <div class="quality-stats"><div class="quality-stat"><span>作答完整度</span><strong id="qualityComplete">—</strong><small>题目已全部填写</small></div><div class="quality-stat"><span>最长连续相同选项</span><strong id="qualityLongest">—</strong><small>仅作描述，不代表异常</small></div><div class="quality-stat"><span>使用过的选项</span><strong id="qualityVariety">—</strong><small>七个可选等级</small></div></div>
 <div class="distribution-head"><strong>答案分布</strong><span>按原始选择统计（7 → 1 分）</span></div><div id="qualityDistribution" class="quality-distribution"></div>
-<details class="control-details"><summary>查看 9 道控制项的原始作答</summary><div id="controlAnswers"></div></details>
+<div class="honesty-panel"><div class="honesty-heading"><div><h4>诚实度参考</h4><p>从部分自我陈述题中整理作答倾向，供你回顾本次答题方式。</p></div><span class="honesty-pill" id="honestyStyle">—</span></div>
+<div class="honesty-stats"><div><strong id="honestyAgree">—</strong><span>倾向同意</span></div><div><strong id="honestyNeutral">—</strong><span>中立</span></div><div><strong id="honestyDisagree">—</strong><span>倾向不同意</span></div></div>
+<p class="honesty-note" id="honestyMessage">完成答题后显示本次自我表达参考。</p></div>
 </div>
 <div class="report-actions screen-only"><button class="btn primary" id="printReport" type="button">打印 / 保存为 PDF</button><button class="btn" id="downloadReportJson" type="button">导出完整 JSON</button><button class="btn" id="downloadReportCsv" type="button">导出逐题 CSV</button><button class="btn" id="returnQuiz" type="button">返回修改答案</button><button class="btn" id="reportHome" type="button">返回首页</button></div>
 </section>
@@ -95,24 +126,79 @@ const factorGroups=[{name:'幸福感',facets:['乐观','快乐','自尊']},{name
 const pageSize=10,pages=Math.ceil(questions.length/pageSize),keyStore='teiQue_response_153_2026_v2_polished';
 const choices=['非常不同意','比较不同意','有点不同意','既不同意也不反对','有点同意','比较同意','非常同意'];
 let answers=Array(153).fill(null),page=0,reportOpen=false,activeScreen='landing';
+const autoAdvanceStore='teiQue_auto_advance_153_v1';
+let autoAdvanceEnabled=true,autoJumpTimer=null;
+try{const savedAuto=localStorage.getItem(autoAdvanceStore);if(savedAuto!==null)autoAdvanceEnabled=savedAuto==='true';}catch(e){}
 const el=id=>document.getElementById(id);
 try {const v=JSON.parse(localStorage.getItem(keyStore)||'null');if(Array.isArray(v)&&v.length===153){answers=v.map(x=>(Number.isInteger(x)&&x>=1&&x<=7)?x:null)}}catch(e){}
 function toast(s){el('toast').textContent=s;el('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el('toast').classList.remove('show'),2400)}
 function persist(){try{localStorage.setItem(keyStore,JSON.stringify(answers));el('statusText').textContent='已保存于当前浏览器'}catch(e){el('statusText').textContent='浏览器未开放本地存储，请导出备份'}}
 function count(){return answers.filter(x=>x!==null).length}
-function progress(){const n=count();el('progressText').textContent=`已作答 ${n} / 153 · ${Math.round(100*n/153)}%`;el('progressFill').style.width=`${n/153*100}%`;el('progressBar').setAttribute('aria-valuenow',n);el('viewComplete').hidden=(n!==153||activeScreen!=='quiz');updateLanding();}
+function progress(){const n=count();el('progressText').textContent=`已作答 ${n} / 153 · ${Math.round(100*n/153)}%`;el('progressFill').style.width=`${n/153*100}%`;el('progressBar').setAttribute('aria-valuenow',n);el('viewComplete').hidden=(n!==153||activeScreen!=='quiz');el('finishPanel').hidden=(n!==153||activeScreen!=='quiz');updateLanding();}
 function updateLanding(){const n=count();el('startQuiz').textContent=n===153?'查看我的报告　→':n>0?`继续作答（${n}/153）　→`:'开始作答　→';el('landingStatus').textContent=n===153?'所有题目已完成，可查看结果':n>0?`已完成 ${n} 道题，进度保存在本机`:'无需注册 · 答案保留在本机';}
-function setScreen(name){activeScreen=name;reportOpen=name==='report';el('landing').hidden=name!=='landing';el('quiz').hidden=name!=='quiz';el('report').hidden=name!=='report';el('progressBox').hidden=name!=='quiz';progress();}
+function setScreen(name){cancelAutoJump();activeScreen=name;reportOpen=name==='report';el('landing').hidden=name!=='landing';el('quiz').hidden=name!=='quiz';el('report').hidden=name!=='report';el('progressBox').hidden=name!=='quiz';progress();}
 function home(){setScreen('landing');window.scrollTo({top:0,behavior:'instant'});}
-function view(p){page=Math.max(0,Math.min(pages-1,p));setScreen('quiz');render();window.scrollTo({top:0,behavior:'instant'});}
-function render(){const area=el('questions');area.textContent='';for(let i=page*pageSize;i<Math.min(153,(page+1)*pageSize);i++){
+function view(p){page=Math.max(0,Math.min(pages-1,p));setScreen('quiz');render();el('quiz').style.paddingBottom='';window.scrollTo({top:0,behavior:'instant'});}
+function cancelAutoJump(){if(autoJumpTimer!==null){clearTimeout(autoJumpTimer);autoJumpTimer=null;}}
+// Keep the *seven choice circles* at the identical viewport Y after each new answer.
+// Measuring the question-card height is not enough: titles wrap to different heights.
+function choiceRowTop(index){
+ const card=el('question-'+(index+1));
+ const row=card&&card.querySelector('.choices');
+ return row?row.getBoundingClientRect().top:null;
+}
+function alignChoiceRows(nextIndex,previousTop){
+ if(activeScreen!=='quiz'||!Number.isFinite(previousTop))return;
+ const area=el('questions'),quiz=el('quiz');
+ let nextTop=choiceRowTop(nextIndex);
+ if(!Number.isFinite(nextTop))return;
+ let dy=nextTop-previousTop;
+ // For a new page, the first row may begin *above* the prior row.
+ // Add only the top inset needed when we are already at scrollY=0.
+ if(dy<0&&window.scrollY+dy<0){
+  const extra=-(window.scrollY+dy);
+  area.style.paddingTop=(parseFloat(area.style.paddingTop)||0)+extra+'px';
+  nextTop=choiceRowTop(nextIndex);
+  dy=nextTop-previousTop;
+ }
+ // Allow the very last visible row to rise fully into position before the page ends.
+ const scrollMax=document.documentElement.scrollHeight-window.innerHeight;
+ const missing=Math.max(0,window.scrollY+dy-scrollMax);
+ if(missing>0){
+  quiz.style.paddingBottom=(parseFloat(quiz.style.paddingBottom)||0)+missing+2+'px';
+ }
+ // No timer and no smooth interpolation: the next option row replaces the previous one.
+ window.scrollBy({top:dy,behavior:'instant'});
+}
+function nextUnansweredAfter(index){const start=page*pageSize,end=Math.min(153,start+pageSize);
+  for(let i=index+1;i<end;i++)if(answers[i]===null)return i;
+  for(let i=start;i<=index;i++)if(answers[i]===null)return i;
+  for(let i=end;i<153;i++)if(answers[i]===null)return i;
+  for(let i=0;i<start;i++)if(answers[i]===null)return i;
+  return -1;
+}
+function scheduleAutoAdvance(index,wasAnswered){cancelAutoJump();if(activeScreen!=='quiz'||wasAnswered)return;
+ if(!autoAdvanceEnabled)return;
+ if(count()===153){
+  // There is no next answer row: keep the report manual and reveal its button.
+  el('finishPanel').scrollIntoView({block:'center',behavior:'instant'});
+  return;
+ }
+ const nextIndex=nextUnansweredAfter(index);
+ if(nextIndex<0)return;
+ const previousTop=choiceRowTop(index); // measured before replacing the page
+ const nextPage=Math.floor(nextIndex/pageSize);
+ if(nextPage!==page)view(nextPage);
+ alignChoiceRows(nextIndex,previousTop);
+}
+function render(){const area=el('questions');area.style.paddingTop='';area.textContent='';for(let i=page*pageSize;i<Math.min(153,(page+1)*pageSize);i++){
  const section=document.createElement('section');section.className='question'+(answers[i]!==null?' answered':'');section.id='question-'+(i+1);
  const meta=document.createElement('div');meta.className='qmeta';meta.innerHTML='<span>第 '+(i+1)+' / 153 题</span><span class="done">✓ 已作答</span>';
- const title=document.createElement('h2');title.className='qtext';title.id='question-title-'+i;title.textContent=questions[i];
+ const title=document.createElement('h2');title.className='qtext';title.id='question-title-'+i;title.textContent=questions[i];title.tabIndex=-1;
  const scale=document.createElement('div');scale.className='choices';scale.setAttribute('role','radiogroup');scale.setAttribute('aria-labelledby',title.id);
  for(let v=7;v>=1;v--){
   const label=document.createElement('label');label.className='choice '+(v<=3?'disagree':v===4?'neutral':'agree');label.title=v+' 分 · '+choices[v-1];
-  const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=v;input.checked=answers[i]===v;input.setAttribute('aria-label',choices[v-1]+'（'+v+' 分）');input.addEventListener('change',()=>{answers[i]=v;section.classList.add('answered');persist();progress()});
+  const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=v;input.checked=answers[i]===v;input.setAttribute('aria-label',choices[v-1]+'（'+v+' 分）');input.addEventListener('change',()=>{const wasAnswered=answers[i]!==null;answers[i]=v;section.classList.add('answered');persist();progress();scheduleAutoAdvance(i,wasAnswered)});
   const dot=document.createElement('span');dot.className='dot';dot.setAttribute('aria-hidden','true');label.append(input,dot);scale.appendChild(label);
  }
  const labels=document.createElement('div');labels.className='scale-labels';labels.innerHTML='<span class="left">同意</span><span class="middle">中立</span><span class="right">不同意</span>';
@@ -124,7 +210,7 @@ function findMissing(){const i=answers.findIndex(v=>v===null);if(i<0){showReport
 function calculate(){if(count()!==153)return null;const itemScores=scoringKey.map((k,i)=>({...k,question:questions[i],raw:answers[i],adjusted:k.direction==='x'?null:k.direction==='-'?8-answers[i]:answers[i]}));const included=itemScores.filter(x=>x.adjusted!==null);if(included.length!==144)throw Error('候选计分题数异常');const average=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
  const facets=facetOrder.map(name=>{const rs=included.filter(x=>x.facet===name);return {name,factor:rs[0].factor,count:rs.length,score:average(rs.map(x=>x.adjusted))}});
  const factors=factorGroups.map(f=>{const rs=facets.filter(x=>f.facets.includes(x.name));return {name:f.name,count:rs.reduce((a,x)=>a+x.count,0),score:average(rs.map(x=>x.score))}});
- return {overall:average(included.map(x=>x.adjusted)),facetEqual:average(facets.map(x=>x.score)),facets,factors,itemScores,official:false,scoringKeyStatus:'候选推断，未经官方验证'};
+ return {overall:average(included.map(x=>x.adjusted)),facetEqual:average(facets.map(x=>x.score)),facets,factors,itemScores,official:false,scoringKeyStatus:'探索性计分'};
 }
 function meter(score){const track=document.createElement('div');track.className='meter';track.setAttribute('role','img');track.setAttribute('aria-label',score.toFixed(2)+' / 7 分');const fill=document.createElement('div');fill.className='fill';fill.style.width=Math.max(0,Math.min(100,(score-1)/6*100))+'%';track.append(fill);return track}
 
@@ -146,14 +232,21 @@ function renderQuality(){
   const value=document.createElement('span');value.className='value';value.textContent=score+' 分';
   cell.append(amount,track,value);area.append(cell);
  }
- const control=el('controlAnswers');control.textContent='';
- for(let i=0;i<scoringKey.length;i++){
-   if(scoringKey[i].direction!=='x')continue;
-   const row=document.createElement('div');row.className='control-row';
-   const label=document.createElement('span');label.textContent=`第 ${i+1} 题 · ${questions[i]}`;
-   const answer=document.createElement('span');answer.textContent=`${answers[i]} 分`;
-   row.append(label,answer);control.append(row);
- }
+ const referenceAnswers=scoringKey.map((k,i)=>k.direction==='x'?answers[i]:null).filter(v=>v!==null);
+ const agreement=referenceAnswers.filter(v=>v>=5).length;
+ const neutrality=referenceAnswers.filter(v=>v===4).length;
+ const disagreement=referenceAnswers.filter(v=>v<=3).length;
+ const extreme=referenceAnswers.filter(v=>v===1||v===7).length;
+ el('honestyAgree').textContent=agreement+' / '+referenceAnswers.length;
+ el('honestyNeutral').textContent=neutrality+' / '+referenceAnswers.length;
+ el('honestyDisagree').textContent=disagreement+' / '+referenceAnswers.length;
+ let style='多方向回答';
+ let message='这一组自我描述的回答包含不同立场，可以结合自己的实际经历回顾。';
+ if(Math.max(agreement,disagreement)>=8){style='回答相对集中';message='这组自我描述大多偏向同一侧；如有需要，可回看是否逐题按实际情况选择。';}
+ else if(neutrality>=6){style='偏向中立';message='这组自我描述较多选择了中立；可以回想每道陈述是否真的难以判断。';}
+ else if(extreme>=7){style='态度较明确';message='这组自我描述较常选择两端等级；你可以检查这些强烈态度是否符合真实体验。';}
+ el('honestyStyle').textContent=style;
+ el('honestyMessage').textContent=message;
 }
 
 function showReport(){if(count()!==153){findMissing();toast('全部答完后才能生成报告');return}const r=calculate();setScreen('report');el('overallScore').textContent=r.overall.toFixed(2);el('facetAverage').textContent=r.facetEqual.toFixed(2)+' / 7';
@@ -166,16 +259,18 @@ function csvText(rows){return '\ufeff'+rows.map(row=>row.map(c=>'"'+String(c??''
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function rawJson(){download('TEIQue_作答结果.json',JSON.stringify(payload(),null,2),'application/json;charset=utf-8');toast('已导出原始答案')}
 function rawCsv(){const rows=[['题号','原题','选项分值(1-7)','选项描述'],...payload().answers.map(x=>[x.number,x.question,x.choice??'',x.label])];download('TEIQue_作答结果.csv',csvText(rows),'text/csv;charset=utf-8');toast('已导出原始答案')}
-function reportJson(){const r=calculate();if(!r)return;download('TEIQue_非官方试算结果.json',JSON.stringify({note:'候选密钥，未经官方验证；不得用于正式测量',...r},null,2),'application/json;charset=utf-8')}
-function reportCsv(){const r=calculate();if(!r)return;const rows=[['题号','题目','原始分值','候选因子','候选维度','计分方向','调整后得分'],...r.itemScores.map(x=>[x.number,x.question,x.raw,x.factor,x.facet,x.direction,x.adjusted]),[],['非官方总体均值',r.overall.toFixed(3)],['15维度等权均值',r.facetEqual.toFixed(3)],[],['维度','分数','题数'],...r.facets.map(x=>[x.name,x.score.toFixed(3),x.count])];download('TEIQue_非官方试算结果.csv',csvText(rows),'text/csv;charset=utf-8')}
+function reportJson(){const r=calculate();if(!r)return;download('TEIQue_个人探索报告.json',JSON.stringify({method:'探索性计分',...r},null,2),'application/json;charset=utf-8')}
+function reportCsv(){const r=calculate();if(!r)return;const rows=[['题号','题目','原始分值','候选因子','候选维度','计分方向','调整后得分'],...r.itemScores.map(x=>[x.number,x.question,x.raw,x.direction==='x'?'诚实度参考':x.factor,x.direction==='x'?'自我陈述':x.facet,x.direction==='x'?'不参与均值':x.direction,x.adjusted]),[],['总体均值',r.overall.toFixed(3)],['15维度等权均值',r.facetEqual.toFixed(3)],[],['维度','分数','题数'],...r.facets.map(x=>[x.name,x.score.toFixed(3),x.count])];download('TEIQue_个人探索报告.csv',csvText(rows),'text/csv;charset=utf-8')}
 function importAnswers(text){let vals;try{const d=JSON.parse(text);const a=Array.isArray(d)?d:Array.isArray(d.answers)?d.answers:Array.isArray(d.items)?d.items:null;if(a)vals=a.map(x=>typeof x==='object'?x.choice??x.raw:x)}catch(e){}
  if(!vals&&text.includes(',')){const lines=text.replace(/^\ufeff/,'').trim().split(/\r?\n/).slice(1);vals=lines.map(line=>{const m=line.match(/^"?(\d+)"?,"(?:[^"]|"")*","?(\d?)"?/);return m?(m[2]===''?null:Number(m[2])):null})}
  if(!vals||vals.length!==153||vals.some(x=>x!==null&&(!Number.isInteger(Number(x))||Number(x)<1||Number(x)>7))){toast('无法识别 153 题答案，请导入本问卷导出的文件');return}
  answers=vals.map(x=>x===null||x===''?null:Number(x));persist();view(0);toast('答案已导入：'+count()+' / 153');
 }
 for(let p=0;p<pages;p++){const o=document.createElement('option');o.value=p;o.textContent=p+1;el('pageSelect').append(o)}
+el('autoAdvance').checked=autoAdvanceEnabled;
+el('autoAdvance').onchange=e=>{autoAdvanceEnabled=e.target.checked;cancelAutoJump();try{localStorage.setItem(autoAdvanceStore,String(autoAdvanceEnabled));}catch(err){}};
 el('prev').onclick=()=>view(Math.max(0,page-1));el('next').onclick=()=>page===pages-1?showReport():view(page+1);el('findMissing').onclick=findMissing;el('pageSelect').onchange=e=>view(Number(e.target.value));el('clearAll').onclick=()=>{if(confirm('确认清空全部 153 题的作答吗？此操作无法恢复。')){answers.fill(null);persist();view(0)}};
-el('downloadRawCsv').onclick=rawCsv;el('downloadRawJson').onclick=rawJson;el('downloadReportJson').onclick=reportJson;el('downloadReportCsv').onclick=reportCsv;el('printReport').onclick=()=>print();el('returnQuiz').onclick=()=>view(pages-1);el('reportHome').onclick=home;el('backHome').onclick=home;el('viewComplete').onclick=showReport;el('startQuiz').onclick=()=>{const i=answers.findIndex(a=>a===null);if(i<0){showReport();return;}view(Math.floor(i/pageSize));};
+el('downloadRawCsv').onclick=rawCsv;el('downloadRawJson').onclick=rawJson;el('downloadReportJson').onclick=reportJson;el('downloadReportCsv').onclick=reportCsv;el('printReport').onclick=()=>print();el('returnQuiz').onclick=()=>view(pages-1);el('reportHome').onclick=home;el('backHome').onclick=home;el('viewComplete').onclick=showReport;el('finishReport').onclick=showReport;el('startQuiz').onclick=()=>{const i=answers.findIndex(a=>a===null);if(i<0){showReport();return;}view(Math.floor(i/pageSize));};
 el('importBtn').onclick=()=>el('importFile').click();el('importFile').onchange=async e=>{const f=e.target.files?.[0];if(f){importAnswers(await f.text());e.target.value=''}};
 render();setScreen('landing');
 </script></body></html>
