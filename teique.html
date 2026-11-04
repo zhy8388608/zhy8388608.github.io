@@ -150,40 +150,46 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 @media(max-width:600px){#report .report-masthead{min-height:0;padding:27px 22px}.report-head-decoration{transform:scale(.72) rotate(-15deg);transform-origin:top right;opacity:.26}#report .report-masthead h2{font-size:31px}#report .report-masthead p{font-size:12px}.report-meta-pills{gap:6px;margin-top:18px}.report-meta-pills span{font-size:10px;padding:6px 9px}.report-jump{gap:6px}.report-jump a{font-size:11px;padding:9px 11px}#report .report-panel{padding:21px 16px}.report-overview{gap:11px}.report-wheel-card svg{max-height:310px}.map-ruler,.report-map-row{grid-template-columns:minmax(85px,1.7fr) minmax(80px,2fr) 42px;gap:8px}.report-map-row{font-size:11px}.report-map-score{font-size:12px}.report-factor-chapter{padding:20px 15px}.report-factor-head{gap:12px}.report-factor-name{font-size:22px}.report-factor-intro{font-size:12px}.report-factor-score{font-size:31px}.report-facet-cards{grid-template-columns:1fr}.report-facet-card{padding:16px}.report-chapter-head{margin-top:29px}.honesty-report{grid-template-columns:1fr;gap:10px;padding:16px}.honesty-report-score{gap:6px}.honesty-report-score span{width:auto;margin-right:10px}.honesty-report-score strong{font-size:37px}}
 @media print{#report{color:#253e4d}#report .report-masthead,#report .report-panel,#report .report-factor-chapter{box-shadow:none}.report-jump{display:none!important}.report-overview{grid-template-columns:1fr 1fr}.report-factor-chapter,.report-facet-card,.report-map-group,.honesty-report{break-inside:avoid}.report-masthead,.report-meter-fill,.report-kicker-dot,.wheel-legend i,.overview-scale-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}.quality-details{display:none!important}#report .report-masthead{padding:22px}.report-factor-chapter{padding:15px}.report-facet-card{padding:13px}#report .report-panel{padding:17px;margin:12px 0}.report-facet-cards{gap:9px}}
 
-/* Reference percentile panel — intentionally separate from raw 1–7 facet scale. */
-#report .percentile-panel{margin:17px 0;--pct-low:#cd8087;--pct-mid:#4795ad;--pct-high:#279b83}
-.percentile-section-title{display:flex;align-items:start;justify-content:space-between;gap:16px}
-#report .percentile-section-title .report-section-desc{max-width:735px;margin:0 0 18px}
-.percentile-estimate-tag{font-size:11px;font-weight:780;color:#3a7e81;background:#eaf6f5;border:1px solid #cfe8e5;white-space:nowrap;border-radius:99px;padding:7px 11px}
-.percentile-hero{display:grid;grid-template-columns:230px minmax(0,1fr);gap:30px;align-items:center;background:linear-gradient(113deg,#eef8f6 0%,#f7fbfc 63%,#f9fafc 100%);border:1px solid #e0ebed;border-radius:17px;padding:27px 29px;overflow:hidden}
-.percentile-ring-area{display:flex;justify-content:center;align-items:center}.percentile-ring{--rank:50%;--rank-tone:#279b83;width:208px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--rank-tone) 0 var(--rank),#dfebeb var(--rank) 100%);display:grid;place-items:center;box-shadow:0 12px 28px #2b726017;transform:rotate(-90deg);position:relative;flex-shrink:0}
-.percentile-ring:before{content:'';position:absolute;inset:17px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #e5eded}
-.percentile-ring-center{position:relative;z-index:1;transform:rotate(90deg);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#2c4854}
-.percentile-ring-number{font-size:71px;font-weight:850;line-height:1;letter-spacing:-3px;font-variant-numeric:tabular-nums}
-.percentile-ring-unit{font-size:12px;color:#78929b;font-weight:750;margin-top:6px}
-.percentile-eyebrow{font-size:10px;font-weight:850;letter-spacing:.15em;color:#409488}
-.percentile-main-text h4{font-size:26px;letter-spacing:-.7px;margin:6px 0 10px;line-height:1.3;color:#2d4b55}
-.percentile-reading{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 13px}.percentile-raw{font-size:12px;color:#67828e}
-.percentile-badge{display:inline-flex;font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;background:#e2f4ec;color:#237a60;white-space:nowrap}
-.percentile-badge[data-band="偏低"]{background:#faeaf0;color:#a95b76}.percentile-badge[data-band="平均范围"]{background:#e6f3f7;color:#407e9b}.percentile-badge[data-band="偏高"]{background:#dcf4e9;color:#247c60}
-#report .percentile-main-text p{font-size:13px;color:#59737f;line-height:1.9;margin:0;max-width:540px}
-.percentile-stats{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid #dfeaec;padding-top:16px;margin-top:18px}
-.percentile-stats div{display:flex;flex-direction:column;gap:2px}.percentile-stats small{font-size:11px;color:#8998a5}.percentile-stats strong{font-size:17px;color:#395b68;font-variant-numeric:tabular-nums}
-.percentile-scale-legend{display:grid;grid-template-columns:30fr 40fr 29fr;gap:4px;margin:21px 0 29px;border-radius:11px;overflow:hidden}
-.percentile-segment{display:flex;justify-content:space-between;align-items:center;padding:12px 17px;gap:6px;font-size:12px}.percentile-segment strong{font-weight:810;font-variant-numeric:tabular-nums}.percentile-segment small{font-size:11px}.percentile-segment.low{background:#f7e9ec;color:#a75d72}.percentile-segment.middle{background:#eaf1f7;color:#477f95}.percentile-segment.high{background:#e6f5ec;color:#278363}
-.percentile-subheading{display:flex;gap:12px;align-items:baseline;justify-content:space-between;margin:0 0 13px}.percentile-subheading h4{margin:0;font-size:17px;color:#304d5a}.percentile-subheading span{font-size:11px;color:#8a9aa4}
-.percentile-factor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.percentile-factor-card{border:1px solid #e3eaed;border-radius:15px;background:#fff;min-width:0;padding:19px 20px;box-shadow:0 3px 12px #12334604;break-inside:avoid}
-.percentile-factor-heading{display:flex;align-items:center;justify-content:space-between;gap:9px}.percentile-factor-title{display:flex;align-items:center;gap:8px}.percentile-dot{width:10px;height:10px;border-radius:4px;background:var(--factor-accent)}.percentile-factor-title h5{font-size:16px;margin:0;color:#304a59}.percentile-factor-raw{font-size:11px;font-weight:720;color:#718897;white-space:nowrap}
-.percentile-factor-outcome{display:flex;align-items:center;justify-content:space-between;margin:15px 0 10px}.percentile-factor-large{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}.percentile-factor-large>span{font-size:47px;line-height:1;font-weight:850;color:var(--factor-accent);letter-spacing:-1.4px}.percentile-factor-large small{font-size:12px;font-weight:750;color:#8496a3}
-.percentile-rank-track{height:12px;position:relative;border-radius:99px;background:linear-gradient(90deg,#edc4d1 0%,#edc4d1 30%,#c4dfeb 30%,#c4dfeb 70%,#a5dec4 70%,#a5dec4 100%)}
-.percentile-rank-pointer{--left:50%;position:absolute;top:50%;transform:translate(-50%,-50%);width:19px;height:19px;border:4px solid var(--factor-accent);background:#fff;border-radius:50%;box-shadow:0 2px 8px #0002;left:clamp(10px,var(--left),calc(100% - 10px))}
-.percentile-rank-ticks{display:flex;align-items:center;justify-content:space-between;color:#95a3ac;font-size:10px;font-variant-numeric:tabular-nums;margin-top:7px}.percentile-factor-note{font-size:11px;color:#8a9aa5;margin:11px 0 0!important}
-.percentile-method-note{margin:20px 0 0!important;padding:12px 15px;border-radius:10px;background:#f6f9fa;color:#7c8d99!important;font-size:11px!important;line-height:1.8!important}
-.report-factor-rank{margin-top:9px;padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--group-color) 12%,white);font-size:11px;color:var(--group-color);font-weight:780;letter-spacing:0;white-space:normal;text-align:center}
-@media(max-width:820px){.percentile-hero{grid-template-columns:190px minmax(0,1fr);gap:17px;padding:23px}.percentile-ring{width:175px}.percentile-ring-number{font-size:59px}}
-@media(max-width:600px){.percentile-section-title{flex-direction:column;gap:6px}.percentile-estimate-tag{align-self:flex-start}.percentile-hero{grid-template-columns:1fr;gap:18px;padding:23px 16px}.percentile-ring{width:180px}.percentile-ring-number{font-size:62px}.percentile-main-text h4{text-align:center;font-size:22px}.percentile-eyebrow{text-align:center}.percentile-reading{justify-content:center}.percentile-main-text p{text-align:center}.percentile-stats{justify-content:space-around;gap:12px}.percentile-factor-grid{grid-template-columns:1fr}.percentile-factor-card{padding:17px}.percentile-scale-legend{margin:16px 0 24px}.percentile-segment{padding:10px 7px;flex-direction:column;gap:0}.percentile-segment strong{font-size:12px}.percentile-segment small{font-size:10px}.percentile-subheading{align-items:flex-start;flex-direction:column;gap:3px}.report-factor-rank{font-size:10px;padding:5px 6px}}
-@media print{.percentile-hero,.percentile-factor-card,.percentile-ring-area{break-inside:avoid}.percentile-ring,.percentile-rank-track,.percentile-segment,.percentile-dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}.percentile-panel{page-break-before:auto}.percentile-factor-card{box-shadow:none}}
+/* Clean public-facing percentile report */
+#report .percentile-panel{margin:20px 0}
+.percentile-section-title{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:18px}
+#report .percentile-section-title .report-section-desc{margin:5px 0 0;max-width:650px;color:#7a8a99;font-size:13px}
+.percentile-bell-hero{display:grid;grid-template-columns:minmax(206px,.8fr) minmax(0,1.65fr);gap:12px;background:linear-gradient(120deg,#eef8f6,#fff 65%,#f9fcfd);border:1px solid #e3eeec;border-radius:19px;padding:24px;align-items:center;overflow:hidden}
+.percentile-summary{padding:10px 9px 10px 10px}
+.percentile-summary .eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:#3c9381}
+.percentile-summary h4{font-size:23px;color:#234558;line-height:1.35;margin:7px 0 22px;letter-spacing:-.3px}
+.percentile-summary .small-label{display:block;color:#7992a1;font-size:12px;font-weight:700;margin-bottom:3px}
+.percentile-total-raw{display:flex;align-items:baseline;gap:6px;margin:0 0 14px;color:#2b5362;font-size:47px;line-height:1;font-weight:840;font-variant-numeric:tabular-nums;letter-spacing:-1.7px}
+.percentile-total-raw small{font-size:14px;font-weight:650;color:#91a2ac;letter-spacing:0}
+.percentile-total-rank{display:flex;align-items:baseline;gap:6px;color:#248e77;font-weight:850;font-variant-numeric:tabular-nums;line-height:1;font-size:54px;letter-spacing:-1.5px}
+.percentile-total-rank span{font-size:15px;letter-spacing:0;font-weight:750;color:#6b8891}
+.percentile-plot{min-width:0;padding:10px 6px 7px 12px}
+.percentile-plot-caption{font-size:13px;font-weight:770;color:#627b87;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.percentile-plot-caption:before{content:'';width:9px;height:9px;border-radius:50%;background:#2b9c88}
+.percentile-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.percentile-plot svg .bell-user-line{stroke:#1a9881;stroke-width:3;stroke-dasharray:6 5}
+.percentile-plot svg .bell-user-point{fill:white;stroke:#168f7a;stroke-width:5}
+.percentile-plot svg .bell-mean-line{stroke:#bccbd0;stroke-width:1.5;stroke-dasharray:4 7}
+.percentile-plot svg .bell-outline{fill:none;stroke:#4d8e91;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.percentile-plot svg .bell-axis-line{stroke:#cbd9de;stroke-width:2}
+.bell-position-caption{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:11px;color:#95a7ad;margin-top:-5px;padding:0 1px}
+.bell-position-caption span:nth-child(2){font-weight:750;color:#5c7f8c}
+.bell-undertext{color:#7a909b;font-size:12px;margin:14px 0 0!important;line-height:1.7}
+.percentile-factor-header{margin:30px 0 13px;font-size:17px;font-weight:810;color:#2a4c5b}
+.percentile-factor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.percentile-factor-card{--factor-accent:#329e85;min-width:0;border:1px solid #e2e9ec;background:#fff;border-radius:16px;padding:20px 21px 19px;box-shadow:0 4px 18px #183d4e07;break-inside:avoid;position:relative;overflow:hidden}
+.percentile-factor-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--factor-accent)}
+.percentile-factor-card h5{font-size:16px;color:#294455;margin:0 0 15px;font-weight:780}
+.percentile-factor-values{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.percentile-factor-values .value-block{min-width:0;display:flex;flex-direction:column;gap:5px}
+.percentile-factor-values .value-block+.value-block{border-left:1px solid #e6ebed;padding-left:18px}
+.percentile-factor-values small{font-size:12px;font-weight:650;color:#8598a5}
+.percentile-factor-values strong{font-size:31px;color:#2a4f5d;font-variant-numeric:tabular-nums;font-weight:850;letter-spacing:-.7px;line-height:1.2;white-space:nowrap}
+.percentile-factor-values strong.rank{color:var(--factor-accent)}
+.percentile-factor-values strong em{font-size:12px;font-style:normal;color:#97a6b0;letter-spacing:0;font-weight:650}
+@media(max-width:740px){.percentile-bell-hero{grid-template-columns:1fr;padding:19px 16px;gap:0}.percentile-summary{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:4px 2px 3px;align-items:end}.percentile-summary .eyebrow,.percentile-summary h4{grid-column:span 2}.percentile-summary h4{font-size:20px;margin:4px 0 16px}.percentile-total-raw{font-size:39px;margin-bottom:0}.percentile-total-rank{font-size:42px}.percentile-summary .small-label{font-size:11px}.percentile-plot{padding:22px 0 4px}}
+@media(max-width:480px){.percentile-factor-card{padding:18px}.percentile-factor-grid{grid-template-columns:1fr;gap:10px}.percentile-factor-values strong{font-size:29px}.percentile-plot-caption{font-size:12px}.percentile-factor-header{margin-top:24px}.percentile-plot{padding-top:15px}}
+@media print{.percentile-bell-hero,.percentile-factor-card,.percentile-plot{break-inside:avoid}.percentile-plot svg path,.percentile-plot svg circle,.percentile-plot svg line,.percentile-factor-card:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}.percentile-factor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.percentile-bell-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head>
 <body>
 <header class="header"><div class="shell h-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>情绪特质探索</h1><small>情绪与人际特质 · 中文自评</small></div></div><div class="head-right"><span class="header-status">153 道情绪特质题目</span><span class="tag">本地保存</span></div></div></header>
@@ -212,16 +218,21 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
  <div class="report-panel report-wheel-card"><div class="wheel-head"><strong>15 维度画像</strong><span>维度颜色与报告章节对应</span></div><svg id="profileWheel" viewBox="0 0 440 440" role="img" aria-label="15 个维度的环形画像，按 1–7 分量尺显示各维度分值"></svg><div class="wheel-legend"><span><i style="--legend:#e5a069"></i>幸福感</span><span><i style="--legend:#ddb34e"></i>自我控制</span><span><i style="--legend:#4aab84"></i>情绪性</span><span><i style="--legend:#8b78b9"></i>社交性</span><span><i style="--legend:#b781af"></i>独立维度</span></div></div>
 </section>
 <section class="report-panel percentile-panel" id="reportPercentiles">
-  <div class="report-section-kicker">02 / PERCENTILE ESTIMATE</div>
-  <div class="percentile-section-title"><div><h3>参考百分位 · 你在分布中的位置</h3><p class="report-section-desc">将 1–7 分均值与所提供的常模参数比较，使用正态分布换算为百分位。百分位表示参考分布中大约有多少人的得分不高于你，而不是答题正确率。</p></div><span class="percentile-estimate-tag">正态模型估算</span></div>
-  <div class="percentile-hero">
-    <div class="percentile-ring-area"><div class="percentile-ring" id="globalPercentileRing" role="img" aria-label="总体参考百分位"><div class="percentile-ring-center"><span class="percentile-ring-number" id="globalPercentileValue">—</span><span class="percentile-ring-unit">参考百分位</span></div></div></div>
-    <div class="percentile-main-text"><div class="percentile-eyebrow">GLOBAL TRAIT EI</div><h4>总体特质情绪智力</h4><div class="percentile-reading"><span class="percentile-badge" id="globalPercentileBand">—</span><span class="percentile-raw" id="globalPercentileRaw">均分 — / 7</span></div><p id="globalPercentileInterpretation">完成问卷后，显示你在参考分布中的相对位置。</p><div class="percentile-stats"><div><small>参考均值</small><strong>5.11</strong></div><div><small>参考标准差</small><strong>0.89</strong></div><div><small>Z 分数</small><strong id="globalZValue">—</strong></div></div></div>
+  <div class="report-section-kicker">02 / PERCENTILE</div>
+  <div class="percentile-section-title"><div><h3>百分位概览</h3><p class="report-section-desc">从整体到四个核心领域，看看自己的情绪特质分布。</p></div></div>
+  <div class="percentile-bell-hero">
+    <div class="percentile-summary"><div class="eyebrow">GLOBAL TRAIT EI</div><h4>总体情绪智力</h4>
+      <div><span class="small-label">总体均分</span><div class="percentile-total-raw"><span id="globalPercentileRaw">—</span><small>/ 7</small></div></div>
+      <div><span class="small-label">参考百分位</span><div class="percentile-total-rank"><span id="globalPercentileValue">—</span><span>百分位</span></div></div>
+    </div>
+    <div class="percentile-plot"><div class="percentile-plot-caption">你在分布中的位置</div>
+      <svg id="globalBellCurve" viewBox="0 0 900 300" role="img" aria-label="正态分布曲线，突出显示你的百分位位置"></svg>
+      <div class="bell-position-caption"><span>较低</span><span>中位</span><span>较高</span></div>
+      <p class="bell-undertext" id="globalPercentileInterpretation"></p>
+    </div>
   </div>
-  <div class="percentile-scale-legend" aria-label="百分位分段"><div class="percentile-segment low"><strong>1–30</strong><small>偏低</small></div><div class="percentile-segment middle"><strong>31–70</strong><small>平均范围</small></div><div class="percentile-segment high"><strong>71–99</strong><small>偏高</small></div></div>
-  <div class="percentile-subheading"><h4>四个核心因子</h4><span>按各因子对应的均值和标准差分别换算</span></div>
+  <h4 class="percentile-factor-header">四个核心因子</h4>
   <div class="percentile-factor-grid" id="factorPercentileCards"></div>
-  <p class="percentile-method-note">计算采用你提供的五组参考参数：Z =（本次均分 − 参考均值）÷ 标准差，再由正态分布计算百分位，并将显示值限制在第 1–99 百分位。总体均分沿用本网页的「15 维度等权均值」，因此此处属于参考估算，不是经过常模校准的官方结果；高低区间也不代表优劣。</p>
 </section>
 <section class="report-panel report-map-card" id="reportMap"><div class="report-section-kicker">03 / PROFILE MAP</div><h3>全维度概览</h3><p class="report-section-desc">按参考报告的四大因子与独立维度分组。横条展示你在 1–7 分量尺上的位置，不代表人群排名。</p><div class="map-ruler"><span>维度名称</span><span class="map-ruler-scale"><span>1</span><span>4</span><span>7</span></span><span>分数</span></div><div id="profileMap"></div></section>
 <section id="reportDeep" class="report-deep"><div class="report-chapter-head"><div class="report-section-kicker">04 / DETAILED INSIGHTS</div><h3>分组解读 · 探索特质背后的含义</h3><p>以下介绍依据你提供的参考报告整理为中文。请结合日常经历阅读，并留意不同维度之间的组合，而非仅看单个数字。</p></div><div id="factorChapters"></div></section>
@@ -451,33 +462,54 @@ function percentileMessage(item){
  if(rank<=70)return `你的得分约处在参考分布的第 ${rank} 百分位，属于中间区间。可以结合四个因子的差异，观察自己更突出的情绪特质。`;
  return `你的得分约处在参考分布的第 ${rank} 百分位，属于偏高区间。它表示在相应特质上自评较高，并不意味着所有情境下都更有优势。`;
 }
+function drawBellCurve(value){
+  const svg=el('globalBellCurve');
+  const left=36,right=864,base=243,peakHeight=186,zMin=-3.35,zMax=3.35;
+  const toX=z=>left+(Math.max(zMin,Math.min(zMax,z))-zMin)/(zMax-zMin)*(right-left);
+  const toY=z=>base-peakHeight*Math.exp(-z*z/2);
+  const points=[];
+  for(let i=0;i<=220;i++){
+    const z=zMin+(zMax-zMin)*i/220;
+    points.push([toX(z),toY(z)]);
+  }
+  const fmt=n=>n.toFixed(2);
+  const curve='M '+points.map(([x,y])=>fmt(x)+','+fmt(y)).join(' L ');
+  const fill='M '+fmt(left)+','+fmt(base)+' L '+points.map(([x,y])=>fmt(x)+','+fmt(y)).join(' L ')+' L '+fmt(right)+','+fmt(base)+' Z';
+  const markerX=toX(value.z),markerY=toY(Math.max(zMin,Math.min(zMax,value.z)));
+  const zero=toX(0);
+  // All geometry is locally generated from numeric values, never from a user-supplied string.
+  svg.innerHTML=`<defs>
+      <linearGradient id="bellBaseFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#daecea" stop-opacity=".85"/><stop offset="100%" stop-color="#f0f6f7" stop-opacity=".5"/></linearGradient>
+      <linearGradient id="bellPositionFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#31a78c" stop-opacity=".63"/><stop offset="100%" stop-color="#b8e2d6" stop-opacity=".33"/></linearGradient>
+      <clipPath id="bellPositionClip"><rect x="0" y="0" width="${fmt(markerX)}" height="290"/></clipPath>
+    </defs>
+    <path d="${fill}" fill="url(#bellBaseFill)"/>
+    <path d="${fill}" fill="url(#bellPositionFill)" clip-path="url(#bellPositionClip)"/>
+    <line x1="${fmt(zero)}" x2="${fmt(zero)}" y1="${fmt(toY(0)-8)}" y2="${fmt(base)}" class="bell-mean-line"/>
+    <path d="${curve}" class="bell-outline"/>
+    <line x1="${fmt(markerX)}" x2="${fmt(markerX)}" y1="${fmt(markerY)}" y2="${fmt(base)}" class="bell-user-line"/>
+    <circle cx="${fmt(markerX)}" cy="${fmt(markerY)}" r="8" class="bell-user-point"/>
+    <line x1="${fmt(left)}" x2="${fmt(right)}" y1="${fmt(base)}" y2="${fmt(base)}" class="bell-axis-line"/>`;
+  svg.setAttribute('aria-label',`钟形参考分布图：你的总体情绪智力位于第 ${value.percentile} 百分位`);
+}
 function renderPercentiles(r){
- const global=normPosition(r.overall,'总体');
- const ring=el('globalPercentileRing');ring.style.setProperty('--rank',global.percentile+'%');
- ring.style.setProperty('--rank-tone',global.percentile<=30?'#cd8087':global.percentile<=70?'#4795ad':'#279b83');
- ring.setAttribute('aria-label',`总体第 ${global.percentile} 百分位，${global.band}`);
- el('globalPercentileValue').textContent=String(global.percentile);
- el('globalPercentileBand').textContent=global.band;
- el('globalPercentileBand').dataset.band=global.band;
- el('globalPercentileRaw').textContent='本次均分 '+global.score.toFixed(2)+' / 7';
- el('globalZValue').textContent=(global.z>=0?'+':'')+global.z.toFixed(2);
- el('globalPercentileInterpretation').textContent=percentileMessage(global);
- const area=el('factorPercentileCards');area.textContent='';
- for(const factor of r.factors){
-  const n=normPosition(factor.score,factor.name);
-  const card=reportNode('article','percentile-factor-card');card.style.setProperty('--factor-accent',reportFactorColors[factor.name]);
-  const head=reportNode('div','percentile-factor-heading');
-  const label=reportNode('div','percentile-factor-title');label.append(reportNode('span','percentile-dot'),reportNode('h5','',factor.name));
-  const score=reportNode('span','percentile-factor-raw','均分 '+n.score.toFixed(2));head.append(label,score);
-  const outcome=reportNode('div','percentile-factor-outcome');
-  const reading=reportNode('div','percentile-factor-large');reading.append(reportNode('span','',String(n.percentile)),reportNode('small','','百分位'));
-  const band=reportNode('span','percentile-badge',n.band);band.dataset.band=n.band;outcome.append(reading,band);
-  const track=reportNode('div','percentile-rank-track');track.setAttribute('role','img');track.setAttribute('aria-label',`${factor.name}，参考第 ${n.percentile} 百分位，${n.band}`);
-  const pointer=reportNode('div','percentile-rank-pointer');pointer.style.setProperty('--left',n.percentile+'%');track.append(pointer);
-  const marks=reportNode('div','percentile-rank-ticks');marks.append(reportNode('span','','1'),reportNode('span','','30'),reportNode('span','','70'),reportNode('span','','99'));
-  const note=reportNode('p','percentile-factor-note',`参考均值 ${n.mu.toFixed(2)} · 标准差 ${n.sd.toFixed(2)} · Z = ${n.z>=0?'+':''}${n.z.toFixed(2)}`);
-  card.append(head,outcome,track,marks,note);area.append(card);
- }
+  const global=normPosition(r.overall,'总体');
+  el('globalPercentileValue').textContent=String(global.percentile);
+  el('globalPercentileRaw').textContent=global.score.toFixed(2);
+  el('globalPercentileInterpretation').textContent='曲线下方的着色区域表示得分不高于你的参考比例。';
+  drawBellCurve(global);
+  const area=el('factorPercentileCards');area.textContent='';
+  for(const factor of r.factors){
+    const n=normPosition(factor.score,factor.name);
+    const card=reportNode('article','percentile-factor-card');card.style.setProperty('--factor-accent',reportFactorColors[factor.name]);
+    const heading=reportNode('h5','',factor.name);
+    const values=reportNode('div','percentile-factor-values');
+    const score=reportNode('div','value-block');score.append(reportNode('small','','均分'));
+    const scoreNumber=reportNode('strong','');scoreNumber.append(document.createTextNode(n.score.toFixed(2)),reportNode('em','',' / 7'));score.append(scoreNumber);
+    const rank=reportNode('div','value-block');rank.append(reportNode('small','','参考百分位'));
+    const rankNumber=reportNode('strong','rank');rankNumber.append(document.createTextNode(String(n.percentile)),reportNode('em','',' 百分位'));rank.append(rankNumber);
+    values.append(score,rank);card.append(heading,values);area.append(card);
+  }
 }
 function renderProfile(r){
  el('globalIntro').textContent=traitIntroductions['总体'].text;
@@ -495,7 +527,7 @@ function payload(){return {title:'TEIQue 153道题：通顺简体中文版',answ
 function csvText(rows){return '\ufeff'+rows.map(row=>row.map(c=>'"'+String(c??'').replaceAll('"','""')+'"').join(',')).join('\r\n')}
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function rawCsv(){const rows=[['题号','原题','选项分值(1-7)','选项描述'],...payload().answers.map(x=>[x.number,x.question,x.choice??'',x.label])];download('TEIQue_作答结果.csv',csvText(rows),'text/csv;charset=utf-8');toast('已导出原始答案')}
-function reportCsv(){const r=calculate();if(!r)return;const rows=[['题号','题目','原始分值','候选因子','候选维度','计分方向','调整后得分'],...r.itemScores.map(x=>[x.number,x.question,x.raw,x.direction==='x'?'诚实度参考':x.factor,x.direction==='x'?'自我陈述':x.facet,x.direction==='x'?'不参与均值':x.direction,x.adjusted]),[],['总体探索指标（15个维度等权均值）',r.overall.toFixed(3)],['辅助参考（144道计分题等权均值）',r.itemEqual.toFixed(3)],['诚实度参考(0-100)',r.honestyReference.score],[],['参考百分位（按提供参数正态估算）','均分(1-7)','参考均值','参考标准差','Z分数','估算百分位','区间'],...([{name:'总体',score:r.overall},...r.factors].map(x=>{const n=normPosition(x.score,x.name);return [x.name,n.score.toFixed(3),n.mu,n.sd,n.z.toFixed(3),n.percentile,n.band]})),[],['维度','分数','题数'],...r.facets.map(x=>[x.name,x.score.toFixed(3),x.count])];download('TEIQue_个人探索报告.csv',csvText(rows),'text/csv;charset=utf-8')}
+function reportCsv(){const r=calculate();if(!r)return;const rows=[['题号','题目','原始分值','候选因子','候选维度','计分方向','调整后得分'],...r.itemScores.map(x=>[x.number,x.question,x.raw,x.direction==='x'?'诚实度参考':x.factor,x.direction==='x'?'自我陈述':x.facet,x.direction==='x'?'不参与均值':x.direction,x.adjusted]),[],['总体探索指标（15个维度等权均值）',r.overall.toFixed(3)],['辅助参考（144道计分题等权均值）',r.itemEqual.toFixed(3)],['诚实度参考(0-100)',r.honestyReference.score],[],['参考百分位','均分(1-7)','百分位'],...([{name:'总体',score:r.overall},...r.factors].map(x=>{const n=normPosition(x.score,x.name);return [x.name,n.score.toFixed(3),n.percentile]})),[],['维度','分数','题数'],...r.facets.map(x=>[x.name,x.score.toFixed(3),x.count])];download('TEIQue_个人探索报告.csv',csvText(rows),'text/csv;charset=utf-8')}
 function parseCsvRecords(text){
  const src=String(text).replace(/^\ufeff/,'');
  const rows=[];let row=[],field='',quoted=false,closed=false,started=false;
