@@ -137,7 +137,7 @@ const pageSize=10,pages=Math.ceil(questions.length/pageSize),keyStore='teiQue_re
 const choices=['非常不同意','比较不同意','有点不同意','既不同意也不反对','有点同意','比较同意','非常同意'];
 let answers=Array(153).fill(null),page=0,reportOpen=false,activeScreen='landing';
 const autoAdvanceStore='teiQue_auto_advance_153_v1';
-let autoAdvanceEnabled=true,autoJumpTimer=null;
+let autoAdvanceEnabled=true,autoJumpTimer=null,scrollAnimationFrame=null;
 try{const savedAuto=localStorage.getItem(autoAdvanceStore);if(savedAuto!==null)autoAdvanceEnabled=savedAuto==='true';}catch(e){}
 const el=id=>document.getElementById(id);
 try {const v=JSON.parse(localStorage.getItem(keyStore)||'null');if(Array.isArray(v)&&v.length===153){answers=v.map(x=>(Number.isInteger(x)&&x>=1&&x<=7)?x:null)}}catch(e){}
@@ -148,8 +148,8 @@ function progress(){const n=count();el('progressText').textContent=`已作答 ${
 function updateLanding(){const n=count();el('startQuiz').textContent=n===153?'查看我的报告　→':n>0?`继续作答（${n}/153）　→`:'开始作答　→';el('landingStatus').textContent=n===153?'所有题目已完成，可查看结果':n>0?`已完成 ${n} 道题，进度保存在本机`:'无需注册 · 答案保留在本机';}
 function setScreen(name){cancelAutoJump();activeScreen=name;reportOpen=name==='report';el('landing').hidden=name!=='landing';el('quiz').hidden=name!=='quiz';el('report').hidden=name!=='report';el('progressBox').hidden=name!=='quiz';progress();}
 function home(){setScreen('landing');window.scrollTo({top:0,behavior:'instant'});}
-function view(p){page=Math.max(0,Math.min(pages-1,p));setScreen('quiz');render();el('quiz').style.paddingBottom='';window.scrollTo({top:0,behavior:'instant'});}
-function cancelAutoJump(){if(autoJumpTimer!==null){clearTimeout(autoJumpTimer);autoJumpTimer=null;}}
+function view(p){page=Math.max(0,Math.min(pages-1,p));setScreen('quiz');render();window.scrollTo({top:0,behavior:'instant'});const openedPage=page;requestAnimationFrame(()=>{if(activeScreen==='quiz'&&page===openedPage)window.scrollTo({top:0,behavior:'instant'});});}
+function cancelAutoJump(){if(autoJumpTimer!==null){clearTimeout(autoJumpTimer);autoJumpTimer=null;}if(scrollAnimationFrame!==null){cancelAnimationFrame(scrollAnimationFrame);scrollAnimationFrame=null;}}
 // Keep the *seven choice circles* at the identical viewport Y after each new answer.
 // Measuring the question-card height is not enough: titles wrap to different heights.
 function choiceRowTop(index){
@@ -157,28 +157,32 @@ function choiceRowTop(index){
  const row=card&&card.querySelector('.choices');
  return row?row.getBoundingClientRect().top:null;
 }
+// Smoothly bring the next choice row to the same visual Y as the previous one.
+// Never change card positions, margins or page padding to force alignment.
 function alignChoiceRows(nextIndex,previousTop){
  if(activeScreen!=='quiz'||!Number.isFinite(previousTop))return;
- const area=el('questions'),quiz=el('quiz');
- let nextTop=choiceRowTop(nextIndex);
+ const nextTop=choiceRowTop(nextIndex);
  if(!Number.isFinite(nextTop))return;
- let dy=nextTop-previousTop;
- // For a new page, the first row may begin *above* the prior row.
- // Add only the top inset needed when we are already at scrollY=0.
- if(dy<0&&window.scrollY+dy<0){
-  const extra=-(window.scrollY+dy);
-  area.style.paddingTop=(parseFloat(area.style.paddingTop)||0)+extra+'px';
-  nextTop=choiceRowTop(nextIndex);
-  dy=nextTop-previousTop;
+ const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ const target=Math.max(0,Math.min(maxScroll,window.scrollY+nextTop-previousTop));
+ // Fast, predictable smooth animation (180 ms) rather than browser-default slow scrolling.
+ // Keep natural page boundaries; never insert spacing to force the last row to align.
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(scrollAnimationFrame!==null){cancelAnimationFrame(scrollAnimationFrame);scrollAnimationFrame=null;}
+ const from=window.scrollY;
+ const distance=target-from;
+ if(reduce||Math.abs(distance)<1){window.scrollTo({top:target,behavior:'instant'});return;}
+ const duration=180;
+ let startedAt=null;
+ function tick(now){
+  if(startedAt===null)startedAt=now;
+  const t=Math.min(1,(now-startedAt)/duration);
+  const eased=1-Math.pow(1-t,3);
+  window.scrollTo({top:from+distance*eased,behavior:'instant'});
+  if(t<1){scrollAnimationFrame=requestAnimationFrame(tick);}
+  else{scrollAnimationFrame=null;window.scrollTo({top:target,behavior:'instant'});}
  }
- // Allow the very last visible row to rise fully into position before the page ends.
- const scrollMax=document.documentElement.scrollHeight-window.innerHeight;
- const missing=Math.max(0,window.scrollY+dy-scrollMax);
- if(missing>0){
-  quiz.style.paddingBottom=(parseFloat(quiz.style.paddingBottom)||0)+missing+2+'px';
- }
- // No timer and no smooth interpolation: the next option row replaces the previous one.
- window.scrollBy({top:dy,behavior:'instant'});
+ scrollAnimationFrame=requestAnimationFrame(tick);
 }
 function nextUnansweredAfter(index){const start=page*pageSize,end=Math.min(153,start+pageSize);
   for(let i=index+1;i<end;i++)if(answers[i]===null)return i;
@@ -190,8 +194,8 @@ function nextUnansweredAfter(index){const start=page*pageSize,end=Math.min(153,s
 function scheduleAutoAdvance(index,wasAnswered){cancelAutoJump();if(activeScreen!=='quiz'||wasAnswered)return;
  if(!autoAdvanceEnabled)return;
  if(count()===153){
-  // There is no next answer row: keep the report manual and reveal its button.
-  el('finishPanel').scrollIntoView({block:'center',behavior:'instant'});
+  // All questions answered: show the manual report buttons in normal flow.
+  // No auto-scrolling, no extra space, and no forced alignment to the submit area.
   return;
  }
  const nextIndex=nextUnansweredAfter(index);
@@ -207,7 +211,7 @@ function scheduleAutoAdvance(index,wasAnswered){cancelAutoJump();if(activeScreen
  const previousTop=choiceRowTop(index);
  alignChoiceRows(nextIndex,previousTop);
 }
-function render(){const area=el('questions');area.style.paddingTop='';area.textContent='';for(let i=page*pageSize;i<Math.min(153,(page+1)*pageSize);i++){
+function render(){const area=el('questions');area.textContent='';for(let i=page*pageSize;i<Math.min(153,(page+1)*pageSize);i++){
  const section=document.createElement('section');section.className='question'+(answers[i]!==null?' answered':'');section.id='question-'+(i+1);
  const meta=document.createElement('div');meta.className='qmeta';meta.innerHTML='<span>第 '+(i+1)+' / 153 题</span><span class="done">✓ 已作答</span>';
  const title=document.createElement('h2');title.className='qtext';title.id='question-title-'+i;title.textContent=questions[i];title.tabIndex=-1;
