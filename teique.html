@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="description" content="153道情绪特质自评题目，自动保存、中文详细报告和参考百分位估算。无需注册，离线可用。"><meta name="theme-color" content="#f7f8fa"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23edf7f3%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23268f73%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%239676a8%22%20stroke-width%3D%225%22/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="情绪特质探索 · 153题自评体验"><meta property="og:description" content="153 道题，自由作答，探索情绪、关系和日常反应。答案本地保存。"><title>情绪特质探索｜153题简体中文自评问卷</title>
+<meta name="color-scheme" content="light"><meta name="description" content="153道情绪特质自评题目，自动保存、中文详细报告和分布位置分析。无需注册，离线可用。"><meta name="theme-color" content="#f7f8fa"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23edf7f3%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23268f73%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%239676a8%22%20stroke-width%3D%225%22/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="情绪特质探索 · 153题自评体验"><meta property="og:description" content="153 道题，自由作答，探索情绪、关系和日常反应。答案本地保存。"><title>情绪特质探索｜153题简体中文自评问卷</title>
 <style>
 :root{--bg:#f7f8fa;--surface:#fff;--surface-soft:#f2f6f7;--ink:#243047;--muted:#728196;--line:#e7ebf0;--green:#289979;--green-dark:#177354;--purple:#946daa;--neutral:#a6afbb;--shadow:0 12px 32px rgba(33,50,72,.045);--focus:#4c8eeb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -150,46 +150,44 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 @media(max-width:600px){#report .report-masthead{min-height:0;padding:27px 22px}.report-head-decoration{transform:scale(.72) rotate(-15deg);transform-origin:top right;opacity:.26}#report .report-masthead h2{font-size:31px}#report .report-masthead p{font-size:12px}.report-meta-pills{gap:6px;margin-top:18px}.report-meta-pills span{font-size:10px;padding:6px 9px}.report-jump{gap:6px}.report-jump a{font-size:11px;padding:9px 11px}#report .report-panel{padding:21px 16px}.report-overview{gap:11px}.report-wheel-card svg{max-height:310px}.map-ruler,.report-map-row{grid-template-columns:minmax(85px,1.7fr) minmax(80px,2fr) 42px;gap:8px}.report-map-row{font-size:11px}.report-map-score{font-size:12px}.report-factor-chapter{padding:20px 15px}.report-factor-head{gap:12px}.report-factor-name{font-size:22px}.report-factor-intro{font-size:12px}.report-factor-score{font-size:31px}.report-facet-cards{grid-template-columns:1fr}.report-facet-card{padding:16px}.report-chapter-head{margin-top:29px}.honesty-report{grid-template-columns:1fr;gap:10px;padding:16px}.honesty-report-score{gap:6px}.honesty-report-score span{width:auto;margin-right:10px}.honesty-report-score strong{font-size:37px}}
 @media print{#report{color:#253e4d}#report .report-masthead,#report .report-panel,#report .report-factor-chapter{box-shadow:none}.report-jump{display:none!important}.report-overview{grid-template-columns:1fr 1fr}.report-factor-chapter,.report-facet-card,.report-map-group,.honesty-report{break-inside:avoid}.report-masthead,.report-meter-fill,.report-kicker-dot,.wheel-legend i,.overview-scale-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}.quality-details{display:none!important}#report .report-masthead{padding:22px}.report-factor-chapter{padding:15px}.report-facet-card{padding:13px}#report .report-panel{padding:17px;margin:12px 0}.report-facet-cards{gap:9px}}
 
-/* Clean public-facing percentile report */
+/* Reference-score distribution visuals: x-axis is the 1-7 score, y-axis is relative group size. */
 #report .percentile-panel{margin:20px 0}
-.percentile-section-title{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:18px}
-#report .percentile-section-title .report-section-desc{margin:5px 0 0;max-width:650px;color:#7a8a99;font-size:13px}
-.percentile-bell-hero{display:grid;grid-template-columns:minmax(206px,.8fr) minmax(0,1.65fr);gap:12px;background:linear-gradient(120deg,#eef8f6,#fff 65%,#f9fcfd);border:1px solid #e3eeec;border-radius:19px;padding:24px;align-items:center;overflow:hidden}
-.percentile-summary{padding:10px 9px 10px 10px}
-.percentile-summary .eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:#3c9381}
-.percentile-summary h4{font-size:23px;color:#234558;line-height:1.35;margin:7px 0 22px;letter-spacing:-.3px}
-.percentile-summary .small-label{display:block;color:#7992a1;font-size:12px;font-weight:700;margin-bottom:3px}
-.percentile-total-raw{display:flex;align-items:baseline;gap:6px;margin:0 0 14px;color:#2b5362;font-size:47px;line-height:1;font-weight:840;font-variant-numeric:tabular-nums;letter-spacing:-1.7px}
-.percentile-total-raw small{font-size:14px;font-weight:650;color:#91a2ac;letter-spacing:0}
-.percentile-total-rank{display:flex;align-items:baseline;gap:6px;color:#248e77;font-weight:850;font-variant-numeric:tabular-nums;line-height:1;font-size:54px;letter-spacing:-1.5px}
-.percentile-total-rank span{font-size:15px;letter-spacing:0;font-weight:750;color:#6b8891}
-.percentile-plot{min-width:0;padding:10px 6px 7px 12px}
-.percentile-plot-caption{font-size:13px;font-weight:770;color:#627b87;margin:0 0 6px;display:flex;align-items:center;gap:8px}
-.percentile-plot-caption:before{content:'';width:9px;height:9px;border-radius:50%;background:#2b9c88}
-.percentile-plot svg{display:block;width:100%;height:auto;overflow:visible}
-.percentile-plot svg .bell-user-line{stroke:#1a9881;stroke-width:3;stroke-dasharray:6 5}
-.percentile-plot svg .bell-user-point{fill:white;stroke:#168f7a;stroke-width:5}
-.percentile-plot svg .bell-mean-line{stroke:#bccbd0;stroke-width:1.5;stroke-dasharray:4 7}
-.percentile-plot svg .bell-outline{fill:none;stroke:#4d8e91;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.percentile-plot svg .bell-axis-line{stroke:#cbd9de;stroke-width:2}
-.bell-position-caption{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:11px;color:#95a7ad;margin-top:-5px;padding:0 1px}
-.bell-position-caption span:nth-child(2){font-weight:750;color:#5c7f8c}
-.bell-undertext{color:#7a909b;font-size:12px;margin:14px 0 0!important;line-height:1.7}
-.percentile-factor-header{margin:30px 0 13px;font-size:17px;font-weight:810;color:#2a4c5b}
-.percentile-factor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.percentile-factor-card{--factor-accent:#329e85;min-width:0;border:1px solid #e2e9ec;background:#fff;border-radius:16px;padding:20px 21px 19px;box-shadow:0 4px 18px #183d4e07;break-inside:avoid;position:relative;overflow:hidden}
-.percentile-factor-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--factor-accent)}
-.percentile-factor-card h5{font-size:16px;color:#294455;margin:0 0 15px;font-weight:780}
-.percentile-factor-values{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.percentile-factor-values .value-block{min-width:0;display:flex;flex-direction:column;gap:5px}
-.percentile-factor-values .value-block+.value-block{border-left:1px solid #e6ebed;padding-left:18px}
-.percentile-factor-values small{font-size:12px;font-weight:650;color:#8598a5}
-.percentile-factor-values strong{font-size:31px;color:#2a4f5d;font-variant-numeric:tabular-nums;font-weight:850;letter-spacing:-.7px;line-height:1.2;white-space:nowrap}
-.percentile-factor-values strong.rank{color:var(--factor-accent)}
-.percentile-factor-values strong em{font-size:12px;font-style:normal;color:#97a6b0;letter-spacing:0;font-weight:650}
-@media(max-width:740px){.percentile-bell-hero{grid-template-columns:1fr;padding:19px 16px;gap:0}.percentile-summary{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:4px 2px 3px;align-items:end}.percentile-summary .eyebrow,.percentile-summary h4{grid-column:span 2}.percentile-summary h4{font-size:20px;margin:4px 0 16px}.percentile-total-raw{font-size:39px;margin-bottom:0}.percentile-total-rank{font-size:42px}.percentile-summary .small-label{font-size:11px}.percentile-plot{padding:22px 0 4px}}
-@media(max-width:480px){.percentile-factor-card{padding:18px}.percentile-factor-grid{grid-template-columns:1fr;gap:10px}.percentile-factor-values strong{font-size:29px}.percentile-plot-caption{font-size:12px}.percentile-factor-header{margin-top:24px}.percentile-plot{padding-top:15px}}
-@media print{.percentile-bell-hero,.percentile-factor-card,.percentile-plot{break-inside:avoid}.percentile-plot svg path,.percentile-plot svg circle,.percentile-plot svg line,.percentile-factor-card:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}.percentile-factor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.percentile-bell-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.percentile-section-title{margin-bottom:16px}
+#report .percentile-section-title .report-section-desc{margin:5px 0 0;color:#718594;font-size:13px;line-height:1.7}
+.percentile-bell-hero{display:grid;grid-template-columns:minmax(166px,.73fr) minmax(0,1.5fr);gap:18px;background:linear-gradient(125deg,#eef8f6,#fff 74%);border:1px solid #e2edeb;border-radius:19px;padding:22px 24px;align-items:center}
+.percentile-summary{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:6px 4px}
+.percentile-summary .eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:#3d9684}
+.percentile-summary h4{font-size:22px;color:#264957;line-height:1.3;margin:0 0 5px}
+.percentile-summary .small-label{display:block;color:#81949c;font-size:12px;font-weight:700;margin:0 0 4px}
+.percentile-total-raw{display:flex;align-items:baseline;gap:5px;color:#28505e;font-size:43px;line-height:1.1;font-weight:840;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.percentile-total-raw small{font-size:14px;font-weight:650;letter-spacing:0;color:#8da2aa}
+.percentile-total-rank{display:flex;align-items:baseline;gap:3px;color:#178e76;font-weight:850;font-variant-numeric:tabular-nums;line-height:1;font-size:44px;letter-spacing:-1px;white-space:nowrap}
+.percentile-total-rank span:last-child{font-size:35px;letter-spacing:0}
+.percentile-plot{min-width:0;padding:5px 0 2px}
+.percentile-plot-caption{font-size:12px;color:#69818c;font-weight:760;margin:0 0 2px}
+.percentile-plot svg{display:block;width:100%;height:auto;max-height:275px;overflow:visible}
+.bell-caption{color:#788f97;font-size:11px;margin:3px 0 0!important;line-height:1.6}
+.percentile-factor-header{margin:25px 0 12px;font-size:17px;font-weight:810;color:#2a4c5b}
+.percentile-factor-grid{display:flex;flex-direction:column;gap:9px}
+.percentile-factor-row{--factor-accent:#379d88;display:grid;grid-template-columns:minmax(82px,1fr) 72px 101px minmax(205px,2.5fr);gap:16px;align-items:center;min-width:0;border:1px solid #e3ebee;background:#fff;border-radius:14px;padding:10px 19px;box-shadow:0 3px 15px #1b42500a;break-inside:avoid;position:relative;overflow:hidden}
+.percentile-factor-row:before{content:'';position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--factor-accent)}
+.percentile-factor-name{font-size:15px;font-weight:810;color:#2a4a5a;line-height:1.35;white-space:nowrap}
+.percentile-factor-score,.percentile-factor-rank{display:flex;flex-direction:column;gap:2px;min-width:0}
+.percentile-factor-score small,.percentile-factor-rank small{font-size:11px;font-weight:640;color:#95a5ae}
+.percentile-factor-score strong{font-size:26px;font-weight:820;letter-spacing:-.6px;color:#2b5362;font-variant-numeric:tabular-nums}
+.percentile-factor-rank strong{font-size:27px;font-weight:840;letter-spacing:-.6px;color:var(--factor-accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.percentile-factor-mini{display:block;width:100%;height:auto;max-height:92px;overflow:visible;min-width:0}
+.bell-axis-number{font-size:14px;font-weight:650;fill:#95a5af;font-family:inherit}
+.bell-axis-title{font-size:14px;font-weight:740;fill:#7a919a;font-family:inherit}
+.bell-outline{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.bell-user-line{stroke-width:2.5;stroke-dasharray:5 4}
+.bell-user-point{fill:#fff;stroke-width:4}
+.bell-axis-line{stroke:#cfdce0;stroke-width:1.8}
+.bell-grid-line{stroke:#e9eff0;stroke-width:1;stroke-dasharray:4 5}
+@media(max-width:750px){.percentile-bell-hero{grid-template-columns:1fr;gap:10px;padding:18px}.percentile-summary{display:grid;grid-template-columns:1fr 1fr;align-items:end;column-gap:14px;row-gap:7px;padding:0 1px}.percentile-summary .eyebrow,.percentile-summary h4{grid-column:1/-1}.percentile-summary h4{font-size:20px;margin:0}.percentile-total-raw{font-size:36px}.percentile-total-rank{font-size:37px}.percentile-total-rank span:last-child{font-size:30px}.percentile-plot{padding-top:10px}.percentile-factor-row{grid-template-columns:minmax(73px,1fr) 61px 87px minmax(120px,2fr);gap:9px;padding:10px 12px}.percentile-factor-score strong,.percentile-factor-rank strong{font-size:23px}}
+@media(max-width:480px){#report .percentile-panel{padding:17px 12px}.percentile-bell-hero{padding:15px 12px}.percentile-factor-row{grid-template-columns:61px 45px 70px minmax(58px,1fr);gap:5px;padding:10px 7px}.percentile-factor-name{font-size:13px}.percentile-factor-score strong,.percentile-factor-rank strong{font-size:20px;letter-spacing:-.3px}.percentile-factor-score small,.percentile-factor-rank small{font-size:10px}.percentile-factor-mini{max-height:72px}.percentile-factor-header{margin-top:21px}.bell-caption{font-size:10px}}
+@media(max-width:355px){#report .percentile-panel{padding:14px 9px}.percentile-factor-row{grid-template-columns:51px 42px 62px minmax(48px,1fr);gap:3px;padding:9px 6px}.percentile-factor-name{font-size:12px}.percentile-factor-score strong,.percentile-factor-rank strong{font-size:18px}.percentile-total-raw{font-size:32px}.percentile-total-rank{font-size:32px}.percentile-total-rank span:last-child{font-size:26px}}
+@media print{.percentile-bell-hero,.percentile-factor-row{break-inside:avoid}.percentile-factor-grid{gap:5px}.percentile-bell-hero,.percentile-factor-row{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head>
 <body>
 <header class="header"><div class="shell h-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>情绪特质探索</h1><small>情绪与人际特质 · 中文自评</small></div></div><div class="head-right"><span class="header-status">153 道情绪特质题目</span><span class="tag">本地保存</span></div></div></header>
@@ -212,23 +210,22 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
   <div class="report-mast-text"><div class="report-kicker"><span class="report-kicker-dot"></span> PERSONAL INSIGHT REPORT · 个人探索报告</div><h2>你的情绪特质画像</h2><p>从一次完整的自我评估出发，观察你与情绪、压力、关系和变化相处的方式。</p><div class="report-meta-pills"><span>153 道题已完成</span><span>4 个核心因子</span><span>15 个细分维度</span></div></div>
   <div class="report-head-decoration" aria-hidden="true"><div class="dec-ring ring-a"></div><div class="dec-ring ring-b"></div><div class="dec-ring ring-c"></div><div class="dec-center"></div></div>
 </div>
-<nav class="report-jump screen-only" aria-label="报告章节导航"><a href="#reportOverview">总体概览</a><a href="#reportPercentiles">参考百分位</a><a href="#reportMap">全维度概览</a><a href="#reportDeep">逐项解读</a><a href="#reportQuality">作答参考</a></nav>
+<nav class="report-jump screen-only" aria-label="报告章节导航"><a href="#reportOverview">总体概览</a><a href="#reportPercentiles">分布位置</a><a href="#reportMap">全维度概览</a><a href="#reportDeep">逐项解读</a><a href="#reportQuality">作答参考</a></nav>
 <section class="report-overview" id="reportOverview">
- <div class="report-panel report-overview-copy"><div class="report-section-kicker">01 / OVERVIEW</div><h3>总体特质情绪智力</h3><p id="globalIntro" class="report-lead"></p><div class="overview-number-row"><div><span class="overview-metric-label">总体探索指标 · 15 个维度等权均值</span><div class="overview-main-number"><span id="overallScore">—</span><small>/ 7.00</small></div></div><div class="overview-minor"><span>辅助参考 · 144 道计分题等权均值</span><strong id="itemAverage">—</strong></div></div><div class="overview-scale"><div class="overview-scale-fill" id="overviewScaleFill"></div></div><div class="overview-scale-labels"><span>1 分</span><span>4 分</span><span>7 分</span></div><p class="report-meta-note">这里显示的是 1–7 分的自评均值；下方「参考百分位」展示由这些均值换算出的估算位置。</p></div>
+ <div class="report-panel report-overview-copy"><div class="report-section-kicker">01 / OVERVIEW</div><h3>总体特质情绪智力</h3><p id="globalIntro" class="report-lead"></p><div class="overview-number-row"><div><span class="overview-metric-label">总体探索指标 · 15 个维度等权均值</span><div class="overview-main-number"><span id="overallScore">—</span><small>/ 7.00</small></div></div><div class="overview-minor"><span>辅助参考 · 144 道计分题等权均值</span><strong id="itemAverage">—</strong></div></div><div class="overview-scale"><div class="overview-scale-fill" id="overviewScaleFill"></div></div><div class="overview-scale-labels"><span>1 分</span><span>4 分</span><span>7 分</span></div><p class="report-meta-note">这里显示的是 1–7 分的自评均值；下方的分布图展示你在参考人群中的相对位置。</p></div>
  <div class="report-panel report-wheel-card"><div class="wheel-head"><strong>15 维度画像</strong><span>维度颜色与报告章节对应</span></div><svg id="profileWheel" viewBox="0 0 440 440" role="img" aria-label="15 个维度的环形画像，按 1–7 分量尺显示各维度分值"></svg><div class="wheel-legend"><span><i style="--legend:#e5a069"></i>幸福感</span><span><i style="--legend:#ddb34e"></i>自我控制</span><span><i style="--legend:#4aab84"></i>情绪性</span><span><i style="--legend:#8b78b9"></i>社交性</span><span><i style="--legend:#b781af"></i>独立维度</span></div></div>
 </section>
 <section class="report-panel percentile-panel" id="reportPercentiles">
-  <div class="report-section-kicker">02 / PERCENTILE</div>
-  <div class="percentile-section-title"><div><h3>百分位概览</h3><p class="report-section-desc">从整体到四个核心领域，看看自己的情绪特质分布。</p></div></div>
+  <div class="report-section-kicker">02 / SCORE DISTRIBUTION</div>
+  <div class="percentile-section-title"><h3>情绪智力分布</h3><p class="report-section-desc">钟形曲线呈现参考人群的分数分布；竖线标出你的个人位置。</p></div>
   <div class="percentile-bell-hero">
     <div class="percentile-summary"><div class="eyebrow">GLOBAL TRAIT EI</div><h4>总体情绪智力</h4>
-      <div><span class="small-label">总体均分</span><div class="percentile-total-raw"><span id="globalPercentileRaw">—</span><small>/ 7</small></div></div>
-      <div><span class="small-label">参考百分位</span><div class="percentile-total-rank"><span id="globalPercentileValue">—</span><span>百分位</span></div></div>
+      <div><span class="small-label">均分 · 满分 7</span><div class="percentile-total-raw"><span id="globalPercentileRaw">—</span><small>/ 7</small></div></div>
+      <div><span class="small-label">参考位置</span><div class="percentile-total-rank"><span id="globalPercentileValue">—</span></div></div>
     </div>
-    <div class="percentile-plot"><div class="percentile-plot-caption">你在分布中的位置</div>
-      <svg id="globalBellCurve" viewBox="0 0 900 300" role="img" aria-label="正态分布曲线，突出显示你的百分位位置"></svg>
-      <div class="bell-position-caption"><span>较低</span><span>中位</span><span>较高</span></div>
-      <p class="bell-undertext" id="globalPercentileInterpretation"></p>
+    <div class="percentile-plot"><div class="percentile-plot-caption">分数分布与个人位置</div>
+      <svg id="globalBellCurve" viewBox="0 0 760 275" role="img" aria-label="钟形分数分布及个人分数位置"></svg>
+      <p class="bell-caption" id="globalPercentileInterpretation">横轴为 1–7 分，纵轴为相对人数。</p>
     </div>
   </div>
   <h4 class="percentile-factor-header">四个核心因子</h4>
@@ -239,7 +236,7 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 <section id="reportQuality" class="report-panel report-quality-panel"><div class="report-section-kicker">05 / RESPONSE NOTES</div><h3>作答参考</h3><div class="honesty-report"><div class="honesty-report-score"><span>诚实度参考</span><strong id="honestyScore">—</strong><small>/ 100</small></div><div><p>根据 9 道特定题目的回答方向汇总，仅反映这组自我陈述中的回答倾向，并非对个人诚信的判断。</p><div class="honesty-score-track" role="meter" aria-label="诚实度参考评分" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="honestyScoreMeter"><div id="honestyScoreFill"></div></div></div></div>
 <details class="quality-details"><summary>查看完整答题分布与作答记录</summary><div class="quality-stats"><div class="quality-stat"><span>作答完整度</span><strong id="qualityComplete">—</strong><small>题目已全部填写</small></div><div class="quality-stat"><span>最长连续相同选项</span><strong id="qualityLongest">—</strong><small>描述性指标</small></div><div class="quality-stat"><span>使用过的选项</span><strong id="qualityVariety">—</strong><small>七个可选等级</small></div></div><div class="distribution-head"><strong>答案分布</strong><span>按原始选择统计（7 → 1 分）</span></div><div id="qualityDistribution" class="quality-distribution"></div></details></section>
 <div class="report-actions screen-only"><button class="btn primary" id="printReport" type="button">打印 / 保存为 PDF</button><button class="btn" id="downloadReportCsv" type="button">导出答题明细</button><button class="btn" id="returnQuiz" type="button">返回修改答案</button><button class="btn" id="reportHome" type="button">返回首页</button></div>
-<div class="report-credit">维度介绍参考所提供的 TEIQue 样本报告并作中文整理。参考百分位另按使用者提供的均值、标准差进行正态换算，不沿用报告样本人物的分数。</div>
+<div class="report-credit">维度介绍依据 TEIQue 样本报告整理；分布曲线与排名位置用于个人自我了解。</div>
 </section>
 </main><footer><div class="shell footer-inner"><div><div class="footer-strong">情绪特质探索 · 你的个人答题空间</div><div>答题信息保留在当前浏览器，你可以随时导出原始答案与个人结果。</div></div><div class="footer-links">本地运行 · 无账号 · 无数据上传</div></div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -248,20 +245,66 @@ const questions=["我通常能够控制别人的行为。","我平时不太留�
 const scoringKey=[{"number":1,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":2,"facet":"情绪知觉","factor":"情绪性","direction":"-","code":"PER"},{"number":3,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":4,"facet":"乐观","factor":"幸福感","direction":"-","code":"OPT"},{"number":5,"facet":"乐观","factor":"幸福感","direction":"-","code":"OPT"},{"number":6,"facet":"快乐","factor":"幸福感","direction":"-","code":"HAP"},{"number":7,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":8,"facet":"乐观","factor":"幸福感","direction":"+","code":"OPT"},{"number":9,"facet":"情绪知觉","factor":"情绪性","direction":"-","code":"PER"},{"number":10,"facet":"社会觉察","factor":"社交性","direction":"-","code":"SOC"},{"number":11,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":12,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":13,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":14,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":15,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":16,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":17,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":18,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":19,"facet":"他人情绪管理","factor":"社交性","direction":"-","code":"MAN"},{"number":20,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":21,"facet":"乐观","factor":"幸福感","direction":"+","code":"OPT"},{"number":22,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":23,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":24,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":25,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":26,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":27,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":28,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":29,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":30,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":31,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":32,"facet":"情绪知觉","factor":"情绪性","direction":"-","code":"PER"},{"number":33,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":34,"facet":"自信表达","factor":"社交性","direction":"+","code":"ASS"},{"number":35,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":36,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":37,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":38,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":39,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":40,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":41,"facet":"乐观","factor":"幸福感","direction":"-","code":"OPT"},{"number":42,"facet":"共情","factor":"情绪性","direction":"-","code":"EMP"},{"number":43,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":44,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":45,"facet":"情绪知觉","factor":"情绪性","direction":"-","code":"PER"},{"number":46,"facet":"他人情绪管理","factor":"社交性","direction":"-","code":"MAN"},{"number":47,"facet":"社会觉察","factor":"社交性","direction":"-","code":"SOC"},{"number":48,"facet":"压力管理","factor":"自我控制","direction":"-","code":"STR"},{"number":49,"facet":"共情","factor":"情绪性","direction":"-","code":"EMP"},{"number":50,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":51,"facet":"适应能力","factor":"独立维度","direction":"+","code":"ADA"},{"number":52,"facet":"他人情绪管理","factor":"社交性","direction":"-","code":"MAN"},{"number":53,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":54,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":55,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":56,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":57,"facet":"共情","factor":"情绪性","direction":"-","code":"EMP"},{"number":58,"facet":"乐观","factor":"幸福感","direction":"+","code":"OPT"},{"number":59,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":60,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":61,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":62,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":63,"facet":"乐观","factor":"幸福感","direction":"-","code":"OPT"},{"number":64,"facet":"社会觉察","factor":"社交性","direction":"-","code":"SOC"},{"number":65,"facet":"适应能力","factor":"独立维度","direction":"+","code":"ADA"},{"number":66,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":67,"facet":"人际关系","factor":"情绪性","direction":"+","code":"REL"},{"number":68,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":69,"facet":"适应能力","factor":"独立维度","direction":"+","code":"ADA"},{"number":70,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":71,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":72,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":73,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":74,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":75,"facet":"快乐","factor":"幸福感","direction":"+","code":"HAP"},{"number":76,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":77,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":78,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":79,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":80,"facet":"社会觉察","factor":"社交性","direction":"-","code":"SOC"},{"number":81,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":82,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":83,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":84,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":85,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":86,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":87,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":88,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":89,"facet":"快乐","factor":"幸福感","direction":"-","code":"HAP"},{"number":90,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":91,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":92,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":93,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":94,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":95,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":96,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":97,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":98,"facet":"乐观","factor":"幸福感","direction":"+","code":"OPT"},{"number":99,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":100,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":101,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":102,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":103,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":104,"facet":"快乐","factor":"幸福感","direction":"+","code":"HAP"},{"number":105,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":106,"facet":"自信表达","factor":"社交性","direction":"+","code":"ASS"},{"number":107,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":108,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":109,"facet":"冲动控制","factor":"自我控制","direction":"+","code":"IMP"},{"number":110,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":111,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":112,"facet":"压力管理","factor":"自我控制","direction":"-","code":"STR"},{"number":113,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":114,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":115,"facet":"自信表达","factor":"社交性","direction":"+","code":"ASS"},{"number":116,"facet":"快乐","factor":"幸福感","direction":"-","code":"HAP"},{"number":117,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":118,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":119,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":120,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":121,"facet":"冲动控制","factor":"自我控制","direction":"+","code":"IMP"},{"number":122,"facet":"共情","factor":"情绪性","direction":"-","code":"EMP"},{"number":123,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":124,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":125,"facet":"人际关系","factor":"情绪性","direction":"+","code":"REL"},{"number":126,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":127,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":128,"facet":"快乐","factor":"幸福感","direction":"+","code":"HAP"},{"number":129,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":130,"facet":"人际关系","factor":"情绪性","direction":"+","code":"REL"},{"number":131,"facet":"快乐","factor":"幸福感","direction":"+","code":"HAP"},{"number":132,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":133,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":134,"facet":"快乐","factor":"幸福感","direction":"-","code":"HAP"},{"number":135,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":136,"facet":"压力管理","factor":"自我控制","direction":"-","code":"STR"},{"number":137,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":138,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":139,"facet":"压力管理","factor":"自我控制","direction":"-","code":"STR"},{"number":140,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":141,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":142,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":143,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":144,"facet":"自信表达","factor":"社交性","direction":"+","code":"ASS"},{"number":145,"facet":"适应能力","factor":"独立维度","direction":"+","code":"ADA"},{"number":146,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":147,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":148,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":149,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":150,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":151,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":152,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":153,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"}];
 const facetOrder=['乐观','快乐','自尊','情绪调节','冲动控制','压力管理','情绪知觉','情绪表达','人际关系','共情','他人情绪管理','自信表达','社会觉察','适应能力','自我激励'];
 const factorGroups=[{name:'幸福感',facets:['乐观','快乐','自尊']},{name:'自我控制',facets:['情绪调节','冲动控制','压力管理']},{name:'情绪性',facets:['情绪知觉','情绪表达','人际关系','共情']},{name:'社交性',facets:['他人情绪管理','自信表达','社会觉察']}];
-// Five reference parameters supplied by the user. The estimate is not a validated score conversion for this adapted questionnaire.
-const PERCENTILE_NORMS={总体:{mu:5.11,sd:0.89},幸福感:{mu:5.43,sd:0.88},自我控制:{mu:4.58,sd:0.91},情绪性:{mu:5.12,sd:0.78},社交性:{mu:4.72,sd:0.87}};
-function standardNormalCdf(z){
- const a=Math.abs(z),t=1/(1+0.2316419*a);
- const polynomial=t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
- const right=1-Math.exp(-a*a/2)/Math.sqrt(2*Math.PI)*polynomial;
- return Math.max(0,Math.min(1,z>=0?right:1-right));
+// 参考百分位表：按用户提供的分数→百分位锚点直接换算，并据此绘制分布曲线。
+const PERCENTILE_TABLES={
+ 总体:[{p:1,x:3.04},{p:5,x:3.65},{p:10,x:3.97},{p:20,x:4.36},{p:30,x:4.64},{p:40,x:4.88},{p:50,x:5.11},{p:60,x:5.34},{p:70,x:5.58},{p:80,x:5.86},{p:90,x:6.25},{p:95,x:6.57},{p:99,x:7.00}],
+ 幸福感:[{p:1,x:3.38},{p:5,x:3.98},{p:10,x:4.30},{p:20,x:4.69},{p:30,x:4.97},{p:40,x:5.21},{p:50,x:5.43},{p:60,x:5.65},{p:70,x:5.89},{p:80,x:6.17},{p:90,x:6.56},{p:95,x:6.88},{p:99,x:7.00}],
+ 自我控制:[{p:1,x:2.46},{p:5,x:3.08},{p:10,x:3.41},{p:20,x:3.81},{p:30,x:4.10},{p:40,x:4.35},{p:50,x:4.58},{p:60,x:4.81},{p:70,x:5.06},{p:80,x:5.35},{p:90,x:5.75},{p:95,x:6.08},{p:99,x:6.70}],
+ 情绪性:[{p:1,x:3.31},{p:5,x:3.84},{p:10,x:4.12},{p:20,x:4.46},{p:30,x:4.71},{p:40,x:4.92},{p:50,x:5.12},{p:60,x:5.32},{p:70,x:5.53},{p:80,x:5.78},{p:90,x:6.12},{p:95,x:6.40},{p:99,x:6.93}],
+ 社交性:[{p:1,x:2.69},{p:5,x:3.29},{p:10,x:3.61},{p:20,x:3.99},{p:30,x:4.26},{p:40,x:4.50},{p:50,x:4.72},{p:60,x:4.94},{p:70,x:5.18},{p:80,x:5.45},{p:90,x:5.83},{p:95,x:6.15},{p:99,x:6.75}]
+};
+function percentileFromScore(score,name){
+ const table=PERCENTILE_TABLES[name];if(!table||!Number.isFinite(score))throw Error('缺少百分位换算参数：'+name);
+ const x=Math.max(1,Math.min(7,score));
+ if(x<=table[0].x){
+  const a=table[0],b=table[1];
+  const t=(x-a.x)/(b.x-a.x);
+  return Math.max(1,a.p+t*(b.p-a.p));
+ }
+ for(let i=1;i<table.length;i++){
+  const a=table[i-1],b=table[i];
+  if(x<=b.x){
+   const t=(x-a.x)/(b.x-a.x);
+   return a.p+t*(b.p-a.p);
+  }
+ }
+ const a=table[table.length-2],b=table[table.length-1];
+ const t=(x-a.x)/(b.x-a.x);
+ return Math.min(99,a.p+t*(b.p-a.p));
+}
+function distributionProfile(name){
+ const table=PERCENTILE_TABLES[name];
+ const anchors=[{x:1,y:0}];
+ const dens=[];
+ for(let i=0;i<table.length;i++){
+  let density;
+  if(i===0){density=(table[1].p-table[0].p)/(table[1].x-table[0].x);}
+  else if(i===table.length-1){density=(table[i].p-table[i-1].p)/(table[i].x-table[i-1].x);}
+  else{density=(table[i+1].p-table[i-1].p)/(table[i+1].x-table[i-1].x);}
+  dens.push(density);
+ }
+ const max=Math.max(...dens,1);
+ table.forEach((pt,i)=>anchors.push({x:pt.x,y:dens[i]/max}));
+ anchors.push({x:7,y:0});
+ return anchors;
+}
+function distributionY(score,name){
+ const profile=distributionProfile(name);
+ const x=Math.max(1,Math.min(7,score));
+ for(let i=1;i<profile.length;i++){
+  const a=profile[i-1],b=profile[i];
+  if(x<=b.x){
+   const t=(x-a.x)/(b.x-a.x||1);
+   return a.y+t*(b.y-a.y);
+  }
+ }
+ return 0;
 }
 function normPosition(score,name){
- const n=PERCENTILE_NORMS[name];if(!n||!Number.isFinite(score))throw Error('缺少百分位换算参数：'+name);
- const z=(score-n.mu)/n.sd,exact=standardNormalCdf(z)*100;
+ const exact=percentileFromScore(score,name);
  const percentile=Math.min(99,Math.max(1,Math.round(exact)));
  const band=percentile<=30?'偏低':percentile<=70?'平均范围':'偏高';
- return {name,score,mu:n.mu,sd:n.sd,z,percentile,band,exact};
+ return {name,score,percentile,band,exact};
 }
 
 const pageSize=10,pages=Math.ceil(questions.length/pageSize),keyStore='teiQue_response_153_2026_v2_polished';
@@ -446,7 +489,7 @@ function buildInsightCards(r){
   const factor=r.factors.find(f=>f.name===group);const chapter=reportNode('section','report-factor-chapter');chapter.style.setProperty('--group-color',reportFactorColors[group]);
   const header=reportNode('div','report-factor-head');const left=reportNode('div','report-factor-head-text');left.append(reportNode('div','report-factor-label',group==='独立维度'?'INDEPENDENT FACETS':'CORE FACTOR'));
   left.append(reportNode('h4','report-factor-name',group));left.append(reportNode('p','report-factor-intro',traitIntroductions[group].text));
-  const right=reportNode('div','report-factor-value');if(factor){const pct=normPosition(factor.score,group);right.append(reportNode('span','report-factor-score',factor.score.toFixed(2)),reportNode('small','', ' / 7'));right.append(reportNode('div','report-factor-rank',`第 ${pct.percentile} 百分位 · ${pct.band}`));}else{right.append(reportNode('span','report-independent-icon','↗'));}
+  const right=reportNode('div','report-factor-value');if(factor){const pct=normPosition(factor.score,group);right.append(reportNode('span','report-factor-score',factor.score.toFixed(2)),reportNode('small','', ' / 7'));right.append(reportNode('div','report-factor-rank',`超过 ${pct.percentile}% · ${pct.band}`));}else{right.append(reportNode('span','report-independent-icon','↗'));}
   header.append(left,right);chapter.append(header);
   const facets=reportNode('div','report-facet-cards');for(const f of r.facets.filter(x=>x.factor===group)){
     const card=reportNode('article','report-facet-card');const title=reportNode('div','report-facet-title');title.append(reportNode('h5','',f.name),reportNode('strong','',f.score.toFixed(2)));card.append(title,reportMeter(f.score));
@@ -457,58 +500,67 @@ function buildInsightCards(r){
  }
 }
 function percentileMessage(item){
- const rank=item.percentile;
- if(rank<=30)return `你的得分约处在参考分布的第 ${rank} 百分位，属于偏低区间。它描述的是自我感受的相对位置，不代表个人能力不足。`;
- if(rank<=70)return `你的得分约处在参考分布的第 ${rank} 百分位，属于中间区间。可以结合四个因子的差异，观察自己更突出的情绪特质。`;
- return `你的得分约处在参考分布的第 ${rank} 百分位，属于偏高区间。它表示在相应特质上自评较高，并不意味着所有情境下都更有优势。`;
+  if(item.percentile<=30)return `你的分数大约超过 ${item.percentile}% 的参考人群，目前位于分布的相对靠后位置。`;
+  if(item.percentile<=70)return `你的分数大约超过 ${item.percentile}% 的参考人群，目前位于分布的中间区域。`;
+  return `你的分数大约超过 ${item.percentile}% 的参考人群，目前位于分布的相对靠前位置。`;
 }
-function drawBellCurve(value){
-  const svg=el('globalBellCurve');
-  const left=36,right=864,base=243,peakHeight=186,zMin=-3.35,zMax=3.35;
-  const toX=z=>left+(Math.max(zMin,Math.min(zMax,z))-zMin)/(zMax-zMin)*(right-left);
-  const toY=z=>base-peakHeight*Math.exp(-z*z/2);
+function drawScoreBell(svg, position, accent='#279780', compact=false){
+  // 以 1–7 分为横轴，依据参考百分位表推导相对人数曲线，并标记个人分数位置。
+  const viewW=compact?350:760,viewH=compact?142:275;
+  const left=compact?27:54,right=compact?330:724;
+  const base=compact?108:220,top=compact?13:29;
+  const scoreToX=x=>left+(Math.max(1,Math.min(7,x))-1)/6*(right-left);
+  const scoreToY=x=>base-(base-top)*distributionY(x,position.name);
+  const f=n=>Number(n).toFixed(2);
   const points=[];
-  for(let i=0;i<=220;i++){
-    const z=zMin+(zMax-zMin)*i/220;
-    points.push([toX(z),toY(z)]);
+  for(let i=0;i<=180;i++){
+    const x=1+6*i/180;points.push([scoreToX(x),scoreToY(x)]);
   }
-  const fmt=n=>n.toFixed(2);
-  const curve='M '+points.map(([x,y])=>fmt(x)+','+fmt(y)).join(' L ');
-  const fill='M '+fmt(left)+','+fmt(base)+' L '+points.map(([x,y])=>fmt(x)+','+fmt(y)).join(' L ')+' L '+fmt(right)+','+fmt(base)+' Z';
-  const markerX=toX(value.z),markerY=toY(Math.max(zMin,Math.min(zMax,value.z)));
-  const zero=toX(0);
-  // All geometry is locally generated from numeric values, never from a user-supplied string.
-  svg.innerHTML=`<defs>
-      <linearGradient id="bellBaseFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#daecea" stop-opacity=".85"/><stop offset="100%" stop-color="#f0f6f7" stop-opacity=".5"/></linearGradient>
-      <linearGradient id="bellPositionFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#31a78c" stop-opacity=".63"/><stop offset="100%" stop-color="#b8e2d6" stop-opacity=".33"/></linearGradient>
-      <clipPath id="bellPositionClip"><rect x="0" y="0" width="${fmt(markerX)}" height="290"/></clipPath>
-    </defs>
-    <path d="${fill}" fill="url(#bellBaseFill)"/>
-    <path d="${fill}" fill="url(#bellPositionFill)" clip-path="url(#bellPositionClip)"/>
-    <line x1="${fmt(zero)}" x2="${fmt(zero)}" y1="${fmt(toY(0)-8)}" y2="${fmt(base)}" class="bell-mean-line"/>
-    <path d="${curve}" class="bell-outline"/>
-    <line x1="${fmt(markerX)}" x2="${fmt(markerX)}" y1="${fmt(markerY)}" y2="${fmt(base)}" class="bell-user-line"/>
-    <circle cx="${fmt(markerX)}" cy="${fmt(markerY)}" r="8" class="bell-user-point"/>
-    <line x1="${fmt(left)}" x2="${fmt(right)}" y1="${fmt(base)}" y2="${fmt(base)}" class="bell-axis-line"/>`;
-  svg.setAttribute('aria-label',`钟形参考分布图：你的总体情绪智力位于第 ${value.percentile} 百分位`);
+  const path='M '+points.map(p=>f(p[0])+','+f(p[1])).join(' L ');
+  const fill='M '+f(left)+','+f(base)+' L '+points.map(p=>f(p[0])+','+f(p[1])).join(' L ')+' L '+f(right)+','+f(base)+' Z';
+  const markerX=scoreToX(position.score),markerY=scoreToY(position.score);
+  const ticks=compact?[1,4,7]:[1,2,3,4,5,6,7];
+  const textSize=compact?13:15;
+  const safeAccent=/^#[0-9a-fA-F]{6}$/.test(accent)?accent:'#279780';
+  const uniqueId=svg.id||('curve-'+position.name);
+  const clipId=uniqueId.replace(/[^a-zA-Z0-9-]/g,'')+'-clip';
+  const axisTicks=ticks.map(v=>`<line x1="${f(scoreToX(v))}" y1="${f(base)}" x2="${f(scoreToX(v))}" y2="${f(base+5)}" stroke="#cbd9de" stroke-width="1.4"/><text x="${f(scoreToX(v))}" y="${f(base+(compact?21:23))}" class="bell-axis-number" text-anchor="middle" font-size="${textSize}">${v}</text>`).join('');
+  const grid=compact?'':`<line class="bell-grid-line" x1="${f(left)}" x2="${f(right)}" y1="${f(top+(base-top)/2)}" y2="${f(top+(base-top)/2)}"/>`;
+  const labels=compact?'':`<text x="${f(left)}" y="15" class="bell-axis-title">相对人数</text><text x="${f(right+8)}" y="${f(base+23)}" class="bell-axis-title">分数</text>`;
+  svg.setAttribute('viewBox',`0 0 ${viewW} ${viewH}`);
+  svg.innerHTML=`<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${f(markerX)}" height="${f(viewH)}"/></clipPath></defs>
+    ${grid}
+    <path d="${fill}" fill="#e7f1f0"/>
+    <path d="${fill}" fill="${safeAccent}" opacity=".30" clip-path="url(#${clipId})"/>
+    <path d="${path}" class="bell-outline" stroke="${safeAccent}"/>
+    <line class="bell-user-line" x1="${f(markerX)}" x2="${f(markerX)}" y1="${f(markerY)}" y2="${f(base)}" stroke="${safeAccent}"/>
+    <circle class="bell-user-point" cx="${f(markerX)}" cy="${f(markerY)}" r="${compact?5:7}" stroke="${safeAccent}"/>
+    <line class="bell-axis-line" x1="${f(left)}" y1="${f(base)}" x2="${f(right)}" y2="${f(base)}"/>
+    ${axisTicks}${labels}`;
+  svg.setAttribute('aria-label',`${position.name}：你的分数 ${position.score.toFixed(2)} 分，大约超过 ${position.percentile}% 的参考人群。横轴为分数，纵轴为相对人数。`);
 }
 function renderPercentiles(r){
   const global=normPosition(r.overall,'总体');
-  el('globalPercentileValue').textContent=String(global.percentile);
+  el('globalPercentileValue').textContent=`超过 ${global.percentile}%`;
   el('globalPercentileRaw').textContent=global.score.toFixed(2);
-  el('globalPercentileInterpretation').textContent='曲线下方的着色区域表示得分不高于你的参考比例。';
-  drawBellCurve(global);
+  el('globalPercentileInterpretation').textContent='横轴：分数（1–7）  ·  纵轴：相对人数  ·  竖线：你的分数';
+  drawScoreBell(el('globalBellCurve'),global,'#279780',false);
   const area=el('factorPercentileCards');area.textContent='';
   for(const factor of r.factors){
     const n=normPosition(factor.score,factor.name);
-    const card=reportNode('article','percentile-factor-card');card.style.setProperty('--factor-accent',reportFactorColors[factor.name]);
-    const heading=reportNode('h5','',factor.name);
-    const values=reportNode('div','percentile-factor-values');
-    const score=reportNode('div','value-block');score.append(reportNode('small','','均分'));
-    const scoreNumber=reportNode('strong','');scoreNumber.append(document.createTextNode(n.score.toFixed(2)),reportNode('em','',' / 7'));score.append(scoreNumber);
-    const rank=reportNode('div','value-block');rank.append(reportNode('small','','参考百分位'));
-    const rankNumber=reportNode('strong','rank');rankNumber.append(document.createTextNode(String(n.percentile)),reportNode('em','',' 百分位'));rank.append(rankNumber);
-    values.append(score,rank);card.append(heading,values);area.append(card);
+    const accent=reportFactorColors[factor.name]||'#379d88';
+    const row=reportNode('article','percentile-factor-row');row.style.setProperty('--factor-accent',accent);
+    const name=reportNode('div','percentile-factor-name',factor.name);
+    const score=reportNode('div','percentile-factor-score');
+    score.append(reportNode('small','','均分'),reportNode('strong','',factor.score.toFixed(2)));
+    const rank=reportNode('div','percentile-factor-rank');
+    rank.append(reportNode('small','','参考位置'),reportNode('strong','',`超过 ${n.percentile}%`));
+    const chart=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    chart.id='factorBell-'+n.name;
+    chart.classList.add('percentile-factor-mini');
+    chart.setAttribute('role','img');
+    drawScoreBell(chart,n,accent,true);
+    row.append(name,score,rank,chart);area.append(row);
   }
 }
 function renderProfile(r){
@@ -527,7 +579,7 @@ function payload(){return {title:'TEIQue 153道题：通顺简体中文版',answ
 function csvText(rows){return '\ufeff'+rows.map(row=>row.map(c=>'"'+String(c??'').replaceAll('"','""')+'"').join(',')).join('\r\n')}
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function rawCsv(){const rows=[['题号','原题','选项分值(1-7)','选项描述'],...payload().answers.map(x=>[x.number,x.question,x.choice??'',x.label])];download('TEIQue_作答结果.csv',csvText(rows),'text/csv;charset=utf-8');toast('已导出原始答案')}
-function reportCsv(){const r=calculate();if(!r)return;const rows=[['题号','题目','原始分值','候选因子','候选维度','计分方向','调整后得分'],...r.itemScores.map(x=>[x.number,x.question,x.raw,x.direction==='x'?'诚实度参考':x.factor,x.direction==='x'?'自我陈述':x.facet,x.direction==='x'?'不参与均值':x.direction,x.adjusted]),[],['总体探索指标（15个维度等权均值）',r.overall.toFixed(3)],['辅助参考（144道计分题等权均值）',r.itemEqual.toFixed(3)],['诚实度参考(0-100)',r.honestyReference.score],[],['参考百分位','均分(1-7)','百分位'],...([{name:'总体',score:r.overall},...r.factors].map(x=>{const n=normPosition(x.score,x.name);return [x.name,n.score.toFixed(3),n.percentile]})),[],['维度','分数','题数'],...r.facets.map(x=>[x.name,x.score.toFixed(3),x.count])];download('TEIQue_个人探索报告.csv',csvText(rows),'text/csv;charset=utf-8')}
+function reportCsv(){const r=calculate();if(!r)return;const rows=[['题号','题目','原始分值','候选因子','候选维度','计分方向','调整后得分'],...r.itemScores.map(x=>[x.number,x.question,x.raw,x.direction==='x'?'诚实度参考':x.factor,x.direction==='x'?'自我陈述':x.facet,x.direction==='x'?'不参与均值':x.direction,x.adjusted]),[],['总体探索指标（15个维度等权均值）',r.overall.toFixed(3)],['辅助参考（144道计分题等权均值）',r.itemEqual.toFixed(3)],['诚实度参考(0-100)',r.honestyReference.score],[],['参考位置','均分(1-7)','排名位置'],...([{name:'总体',score:r.overall},...r.factors].map(x=>{const n=normPosition(x.score,x.name);return [x.name,n.score.toFixed(3),'超过 '+n.percentile+'%']})),[],['维度','分数','题数'],...r.facets.map(x=>[x.name,x.score.toFixed(3),x.count])];download('TEIQue_个人探索报告.csv',csvText(rows),'text/csv;charset=utf-8')}
 function parseCsvRecords(text){
  const src=String(text).replace(/^\ufeff/,'');
  const rows=[];let row=[],field='',quoted=false,closed=false,started=false;
