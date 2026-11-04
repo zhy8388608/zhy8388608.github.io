@@ -164,7 +164,7 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 <div class="question-list" id="questions"></div>
 <div class="finish-panel" id="finishPanel" hidden role="status"><div class="finish-mark" aria-hidden="true">✓</div><div class="finish-copy"><strong>全部 153 道题已完成</strong><p>可以检查或修改答案，准备好后再查看你的结果。</p></div><button class="btn primary finish-button" type="button" id="finishReport">查看结果 →</button></div>
 <div class="nav"><div class="nav-side"><button class="btn" id="prev" type="button">← 上一页</button><button class="btn" id="findMissing" type="button">定位未答题</button></div><div class="pager"><label for="pageSelect">页码</label><select id="pageSelect" aria-label="切换问卷页面"></select><span id="pageCount"></span></div><button class="btn primary" id="next" type="button">下一页 →</button></div>
-<div class="bottom-row"><div class="nav-side"><button class="btn" id="downloadRawCsv" type="button">导出答案 CSV</button><button class="btn" id="downloadRawJson" type="button">导出答案 JSON</button><button class="btn" id="importBtn" type="button">导入历史答案</button><input type="file" id="importFile" accept=".json,.csv,application/json,text/csv" hidden></div><button class="btn" id="clearAll" type="button">清空作答</button></div>
+<div class="bottom-row"><div class="nav-side"><button class="btn" id="downloadRawCsv" type="button">导出答案</button><button class="btn" id="importBtn" type="button">导入历史答案</button><input type="file" id="importFile" accept=".csv,text/csv,application/vnd.ms-excel" hidden></div><button class="btn" id="clearAll" type="button">清空作答</button></div>
 </section>
 <section id="report" hidden>
 <div class="report-masthead" id="reportTop">
@@ -180,7 +180,7 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 <section id="reportDeep" class="report-deep"><div class="report-chapter-head"><div class="report-section-kicker">03 / DETAILED INSIGHTS</div><h3>分组解读 · 探索特质背后的含义</h3><p>以下介绍依据你提供的参考报告整理为中文。请结合日常经历阅读，并留意不同维度之间的组合，而非仅看单个数字。</p></div><div id="factorChapters"></div></section>
 <section id="reportQuality" class="report-panel report-quality-panel"><div class="report-section-kicker">04 / RESPONSE NOTES</div><h3>作答参考</h3><div class="honesty-report"><div class="honesty-report-score"><span>诚实度参考</span><strong id="honestyScore">—</strong><small>/ 100</small></div><div><p>根据 9 道特定题目的回答方向汇总，仅反映这组自我陈述中的回答倾向，并非对个人诚信的判断。</p><div class="honesty-score-track" role="meter" aria-label="诚实度参考评分" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="honestyScoreMeter"><div id="honestyScoreFill"></div></div></div></div>
 <details class="quality-details"><summary>查看完整答题分布与作答记录</summary><div class="quality-stats"><div class="quality-stat"><span>作答完整度</span><strong id="qualityComplete">—</strong><small>题目已全部填写</small></div><div class="quality-stat"><span>最长连续相同选项</span><strong id="qualityLongest">—</strong><small>描述性指标</small></div><div class="quality-stat"><span>使用过的选项</span><strong id="qualityVariety">—</strong><small>七个可选等级</small></div></div><div class="distribution-head"><strong>答案分布</strong><span>按原始选择统计（7 → 1 分）</span></div><div id="qualityDistribution" class="quality-distribution"></div></details></section>
-<div class="report-actions screen-only"><button class="btn primary" id="printReport" type="button">打印 / 保存为 PDF</button><button class="btn" id="downloadReportJson" type="button">导出完整 JSON</button><button class="btn" id="downloadReportCsv" type="button">导出逐题 CSV</button><button class="btn" id="returnQuiz" type="button">返回修改答案</button><button class="btn" id="reportHome" type="button">返回首页</button></div>
+<div class="report-actions screen-only"><button class="btn primary" id="printReport" type="button">打印 / 保存为 PDF</button><button class="btn" id="downloadReportCsv" type="button">导出答题明细</button><button class="btn" id="returnQuiz" type="button">返回修改答案</button><button class="btn" id="reportHome" type="button">返回首页</button></div>
 <div class="report-credit">维度介绍参考用户提供的 TEIQue 样本报告并作中文整理。该样本中展示的百分位与个体反馈未用于生成你的结果。</div>
 </section>
 </main><footer><div class="shell footer-inner"><div><div class="footer-strong">情绪特质探索 · 你的个人答题空间</div><div>答题信息保留在当前浏览器，你可以随时导出原始答案与个人结果。</div></div><div class="footer-links">本地运行 · 无账号 · 无数据上传</div></div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -397,20 +397,75 @@ function showReport(){
 function payload(){return {title:'TEIQue 153道题：通顺简体中文版',answered:count(),total:153,completed:count()===153,answers:questions.map((question,i)=>({number:i+1,question,choice:answers[i],label:answers[i]===null?'':choices[answers[i]-1]}))}}
 function csvText(rows){return '\ufeff'+rows.map(row=>row.map(c=>'"'+String(c??'').replaceAll('"','""')+'"').join(',')).join('\r\n')}
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-function rawJson(){download('TEIQue_作答结果.json',JSON.stringify(payload(),null,2),'application/json;charset=utf-8');toast('已导出原始答案')}
 function rawCsv(){const rows=[['题号','原题','选项分值(1-7)','选项描述'],...payload().answers.map(x=>[x.number,x.question,x.choice??'',x.label])];download('TEIQue_作答结果.csv',csvText(rows),'text/csv;charset=utf-8');toast('已导出原始答案')}
-function reportJson(){const r=calculate();if(!r)return;download('TEIQue_个人探索报告.json',JSON.stringify({method:'探索性计分',scoreDefinitions:{overall:'15个维度等权均值（主要总体探索指标）',itemEqual:'144道计分题等权均值（辅助参考）',facetEqual:'15个维度等权均值（兼容字段）'},...r},null,2),'application/json;charset=utf-8')}
 function reportCsv(){const r=calculate();if(!r)return;const rows=[['题号','题目','原始分值','候选因子','候选维度','计分方向','调整后得分'],...r.itemScores.map(x=>[x.number,x.question,x.raw,x.direction==='x'?'诚实度参考':x.factor,x.direction==='x'?'自我陈述':x.facet,x.direction==='x'?'不参与均值':x.direction,x.adjusted]),[],['总体探索指标（15个维度等权均值）',r.overall.toFixed(3)],['辅助参考（144道计分题等权均值）',r.itemEqual.toFixed(3)],['诚实度参考(0-100)',r.honestyReference.score],[],['维度','分数','题数'],...r.facets.map(x=>[x.name,x.score.toFixed(3),x.count])];download('TEIQue_个人探索报告.csv',csvText(rows),'text/csv;charset=utf-8')}
-function importAnswers(text){let vals;try{const d=JSON.parse(text);const a=Array.isArray(d)?d:Array.isArray(d.answers)?d.answers:Array.isArray(d.items)?d.items:null;if(a)vals=a.map(x=>typeof x==='object'?x.choice??x.raw:x)}catch(e){}
- if(!vals&&text.includes(',')){const lines=text.replace(/^\ufeff/,'').trim().split(/\r?\n/).slice(1);vals=lines.map(line=>{const m=line.match(/^"?(\d+)"?,"(?:[^"]|"")*","?(\d?)"?/);return m?(m[2]===''?null:Number(m[2])):null})}
- if(!vals||vals.length!==153||vals.some(x=>x!==null&&(!Number.isInteger(Number(x))||Number(x)<1||Number(x)>7))){toast('无法识别 153 题答案，请导入本问卷导出的文件');return}
- answers=vals.map(x=>x===null||x===''?null:Number(x));persist();view(0);toast('答案已导入：'+count()+' / 153');
+function parseCsvRecords(text){
+ const src=String(text).replace(/^\ufeff/,'');
+ const rows=[];let row=[],field='',quoted=false,closed=false,started=false;
+ for(let i=0;i<src.length;i++){
+  const c=src[i];
+  if(quoted){
+   if(c==='"'&&src[i+1]==='"'){field+='"';i++;}
+   else if(c==='"'){quoted=false;closed=true;}
+   else field+=c;
+  }else if(c===','){
+   row.push(field);field='';closed=false;started=false;
+  }else if(c==='\n'||c==='\r'){
+   row.push(field);
+   if(row.some(cell=>cell.trim()!=='')) rows.push(row);
+   row=[];field='';closed=false;started=false;
+   if(c==='\r'&&src[i+1]==='\n')i++;
+  }else if(c==='"'&&!started&&!closed&&field===''){
+   quoted=true;started=true;
+  }else{
+   if(closed&&!/\s/.test(c))throw new Error('表格文件格式有误');
+   field+=c;started=true;
+  }
+ }
+ if(quoted)throw new Error('表格文件格式有误：引号未闭合');
+ if(field!==''||row.length){row.push(field);if(row.some(cell=>cell.trim()!==''))rows.push(row)}
+ return rows;
+}
+function importAnswers(text){
+ try{
+  const rows=parseCsvRecords(text);
+  if(!rows.length)throw new Error('表格文件没有内容');
+  // Only use raw responses: never read the reversed/adjusted scores or the aggregate results.
+  const normalize=h=>String(h).replace(/^\ufeff/,'').toLowerCase().replace(/[\s\u00a0\-_()（）\[\]【】:/：]/g,'').replace(/[–—－]/g,'-');
+  const idHeaders=new Set(['题号','题目编号','序号','题目序号','item','itemnumber','questionnumber','number','no']);
+  const rawHeaders=new Set(['选项分值17','选项分值1-7','选项分数17','原始分值','原始作答','原始作答17','原始作答1-7','原始得分','原始答案','作答分值','回答分值','选项分值','choice','raw','rawscore','rawresponse','answer','response']);
+  let headerIndex=-1,indexCol=-1,rawCol=-1;
+  for(let i=0;i<Math.min(rows.length,15);i++){
+   const hs=rows[i].map(normalize);
+   const item=hs.findIndex(h=>idHeaders.has(h));
+   const raw=hs.findIndex(h=>rawHeaders.has(h));
+   if(item>=0&&raw>=0&&item!==raw){headerIndex=i;indexCol=item;rawCol=raw;break}
+  }
+  if(headerIndex<0)throw new Error('没有找到“题号”和“原始分值/选项分值”列；评分列不能用于恢复答案');
+  const imported=Array(153).fill(null),seen=new Set();
+  for(let i=headerIndex+1;i<rows.length;i++){
+   const row=rows[i];
+   const idtext=String(row[indexCol]??'').trim();
+   if(!/^\d+$/.test(idtext))continue; // ignore score summary and dimension tables
+   const id=Number(idtext);
+   if(id<1||id>153)continue;
+   if(seen.has(id))throw new Error('题号 '+id+' 重复，无法确定原始答案');
+   const raw=String(row[rawCol]??'').trim();
+   if(raw!==''&&!/^[1-7]$/.test(raw))throw new Error('第 '+id+' 题的原始答案不在 1–7 范围内');
+   seen.add(id);imported[id-1]=raw===''?null:Number(raw);
+   if(seen.size===153)break; // everything following may be computed scores
+  }
+  if(seen.size!==153)throw new Error('只识别到 '+seen.size+' 道题；需要含全部 153 个题号的答案文件');
+  cancelAutoJump();answers=imported;persist();view(0);
+  toast('已导入 '+count()+' / 153 道原始答案，文件中的评分均已忽略');
+  return true;
+ }catch(e){toast('导入失败：'+e.message);return false;}
 }
 for(let p=0;p<pages;p++){const o=document.createElement('option');o.value=p;o.textContent=p+1;el('pageSelect').append(o)}
 el('autoAdvance').checked=autoAdvanceEnabled;
 el('autoAdvance').onchange=e=>{autoAdvanceEnabled=e.target.checked;cancelAutoJump();try{localStorage.setItem(autoAdvanceStore,String(autoAdvanceEnabled));}catch(err){}};
 el('prev').onclick=()=>view(Math.max(0,page-1));el('next').onclick=()=>page===pages-1?showReport():view(page+1);el('findMissing').onclick=findMissing;el('pageSelect').onchange=e=>view(Number(e.target.value));el('clearAll').onclick=()=>{if(confirm('确认清空全部 153 题的作答吗？此操作无法恢复。')){answers.fill(null);persist();view(0)}};
-el('downloadRawCsv').onclick=rawCsv;el('downloadRawJson').onclick=rawJson;el('downloadReportJson').onclick=reportJson;el('downloadReportCsv').onclick=reportCsv;el('printReport').onclick=()=>print();el('returnQuiz').onclick=()=>view(pages-1);el('reportHome').onclick=home;el('backHome').onclick=home;el('viewComplete').onclick=showReport;el('finishReport').onclick=showReport;el('startQuiz').onclick=()=>{const i=answers.findIndex(a=>a===null);if(i<0){showReport();return;}view(Math.floor(i/pageSize));};
-el('importBtn').onclick=()=>el('importFile').click();el('importFile').onchange=async e=>{const f=e.target.files?.[0];if(f){importAnswers(await f.text());e.target.value=''}};
+el('downloadRawCsv').onclick=rawCsv;el('downloadReportCsv').onclick=reportCsv;el('printReport').onclick=()=>print();el('returnQuiz').onclick=()=>view(pages-1);el('reportHome').onclick=home;el('backHome').onclick=home;el('viewComplete').onclick=showReport;el('finishReport').onclick=showReport;el('startQuiz').onclick=()=>{const i=answers.findIndex(a=>a===null);if(i<0){showReport();return;}view(Math.floor(i/pageSize));};
+el('importBtn').onclick=()=>el('importFile').click();el('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(!/\.csv$/i.test(f.name))throw new Error('请选择表格文件');importAnswers(await f.text());}catch(err){toast('导入失败：'+err.message);}finally{e.target.value='';}};
 render();setScreen('landing');
 </script></body></html>
