@@ -95,6 +95,60 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 .honesty-score-track{height:13px;border-radius:99px;background:#dceae4;overflow:hidden;min-width:160px;flex:1}
 .honesty-score-track>div{height:100%;background:linear-gradient(90deg,#79bca2,#288566);border-radius:99px;transition:width .2s}
 @media(max-width:430px){.honesty-score-wrap{align-items:stretch;gap:12px;flex-direction:column}.honesty-score-track{min-width:0;flex:auto;width:100%}}
+
+/* -------------------------------------------------------------------------
+   TEIQue report-inspired reading experience. Score axis is 1–7, not normed.
+   ------------------------------------------------------------------------- */
+#report{--report-ink:#243e50;--report-muted:#748597;--report-border:#e2e9ec;color:var(--report-ink);padding-bottom:8px}
+#report .report-masthead{margin-top:12px;position:relative;min-height:238px;overflow:hidden;border-radius:22px;background:linear-gradient(115deg,#f5faf8 0%,#f0f7fa 62%,#e9f0f7 100%);border:1px solid #dbe7e9;padding:36px 39px;display:flex;align-items:center}
+.report-mast-text{position:relative;z-index:2;max-width:710px}
+.report-kicker{font-size:11px;letter-spacing:.12em;font-weight:780;color:#3d9687;display:flex;align-items:center;gap:8px}
+.report-kicker-dot{width:9px;height:9px;border-radius:50%;background:#2d9a82}
+#report .report-masthead h2{font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-1.4px;margin:13px 0 11px;color:#223a4c;font-weight:850}
+#report .report-masthead p{font-size:14px;line-height:1.8;color:#60798a;margin:0;max-width:560px}
+.report-meta-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}
+.report-meta-pills span{font-size:11px;border:1px solid #dce9e7;background:#ffffffb8;color:#55777c;border-radius:99px;padding:7px 12px;font-weight:660}
+.report-head-decoration{position:absolute;right:-12px;top:-28px;width:285px;height:285px;opacity:.64;transform:rotate(-15deg)}.report-head-decoration .dec-ring{border-radius:50%;position:absolute;border:28px solid #d1e7e3}.report-head-decoration .ring-a{inset:5px;border-top-color:#eac39d;border-right-color:#c4dfcf;border-bottom-color:#d0c4e3;border-left-color:#d7e7ed}.report-head-decoration .ring-b{inset:57px;border-width:24px;border-top-color:#e5bc86;border-right-color:#8fcba8;border-bottom-color:#b5b1d9;border-left-color:#d7ddda}.report-head-decoration .ring-c{inset:105px;border:19px solid #e7f2ee}.report-head-decoration .dec-center{position:absolute;inset:140px;background:#fff;border-radius:50%}
+.report-jump{display:flex;gap:8px;flex-wrap:wrap;padding:17px 0 2px}.report-jump a{font-size:12px;font-weight:720;display:inline-flex;align-items:center;text-decoration:none;color:#4e7582;border:1px solid #dfe9ea;border-radius:9px;padding:10px 15px;background:#fff}.report-jump a:hover{background:#eff8f5;border-color:#cfe3df}
+#report .report-panel{background:#fff;border:1px solid var(--report-border);border-radius:18px;padding:26px 27px;box-shadow:0 5px 22px #20384d08}
+.report-section-kicker{font-size:11px;letter-spacing:.12em;color:#6c9c9b;font-weight:790;margin-bottom:9px}
+#report .report-panel h3,#report .report-chapter-head h3{font-size:24px;line-height:1.28;letter-spacing:-.7px;color:#2e4657;margin:0 0 11px}
+#report .report-panel p.report-section-desc{font-size:13px;line-height:1.8;color:#718594;margin:0 0 18px}
+.report-overview{display:grid;grid-template-columns:1.06fr 1fr;gap:15px;margin:18px 0}
+#report .report-overview-copy{display:flex;flex-direction:column;justify-content:center;gap:2px}
+#report .report-overview-copy .report-lead{font-size:14px;line-height:1.92;color:#607687;margin:0 0 25px}
+.overview-number-row{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.overview-metric-label{display:block;font-size:12px;color:#557f74;font-weight:720}
+.overview-main-number{display:flex;align-items:baseline;gap:6px;font-weight:840;letter-spacing:-1.6px;color:#2a806c;font-size:clamp(50px,6vw,73px);line-height:1.2;font-variant-numeric:tabular-nums}.overview-main-number small{font-size:15px;color:#7b9892;font-weight:650;letter-spacing:0}
+.overview-minor{max-width:145px;display:flex;flex-direction:column;gap:3px;color:#758796;font-size:11px}.overview-minor strong{font-size:22px;color:#4b6e80;font-weight:770;font-variant-numeric:tabular-nums}
+.overview-scale{height:11px;position:relative;border-radius:16px;background:linear-gradient(90deg,#e9eef1,#e7f3ed);margin-top:19px;overflow:hidden}.overview-scale-fill{display:block;background:linear-gradient(90deg,#8ccbbb,#279c80);height:100%;border-radius:16px;width:0}
+.overview-scale-labels{display:flex;justify-content:space-between;font-size:11px;color:#8897a3;margin:7px 0 14px}
+#report p.report-meta-note{margin:0;color:#8192a0;font-size:11px;line-height:1.7}
+#report .report-wheel-card{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.wheel-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#476474}.wheel-head strong{font-size:15px}.wheel-head span{font-size:11px;color:#8797a1}
+#profileWheel{display:block;width:min(100%,390px);aspect-ratio:1;max-height:370px;margin:6px auto 0}
+.wheel-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 13px;margin-top:3px}.wheel-legend span{display:flex;align-items:center;gap:5px;color:#6f8190;font-size:11px;white-space:nowrap}.wheel-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--legend)}
+#report .report-map-card{margin:16px 0}.map-ruler,.report-map-row{display:grid;grid-template-columns:minmax(130px,1.5fr) minmax(150px,3fr) 60px;gap:15px;align-items:center}.map-ruler{margin:20px 0 8px;color:#8b9aa5;font-size:11px;border-bottom:1px solid #e7edf0;padding-bottom:10px}.map-ruler-scale{display:flex;justify-content:space-between}
+.report-map-group{--group-color:#679d8b;margin:13px 0 21px}.report-map-group:last-child{margin-bottom:0}.report-map-group-name{margin:0 0 10px;color:var(--group-color);font-size:15px;font-weight:800}
+.report-map-row{padding:6px 0;font-size:12px}.report-map-factor{background:#f7f9fb;border-radius:8px;padding:10px 5px;margin-bottom:4px;font-weight:800}.report-map-label{color:#5d7180}.report-map-score{text-align:right;color:var(--group-color);font-size:13px;font-variant-numeric:tabular-nums}
+.report-meter{height:10px;border-radius:10px;background:#edf1f4;overflow:hidden;position:relative}.report-meter::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:#cdd9dd;z-index:1}.report-meter-fill{display:block;height:100%;width:0;border-radius:10px;background:var(--group-color,#56a58b);position:relative;z-index:2}
+.report-chapter-head{margin:36px 3px 22px}.report-chapter-head p{color:#738695;font-size:13px;line-height:1.8;margin:0}
+.report-factor-chapter{--group-color:#48a888;background:#fff;border:1px solid var(--report-border);border-radius:18px;padding:26px;margin:17px 0 20px;box-shadow:0 5px 20px #20384d08;break-inside:avoid}
+.report-factor-head{display:flex;align-items:start;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid #edf0f3}.report-factor-head-text{max-width:720px}.report-factor-label{color:var(--group-color);font-size:11px;font-weight:820;letter-spacing:.1em}
+.report-factor-name{margin:6px 0 8px;color:var(--group-color);font-size:26px;letter-spacing:-.5px}.report-factor-intro{font-size:13px;color:#607688;line-height:1.87;margin:0}
+.report-factor-value{white-space:nowrap;color:var(--group-color);padding:8px 0}.report-factor-score{font-size:39px;font-weight:850;letter-spacing:-1.2px;line-height:1}.report-factor-value small{font-size:12px;color:#8193a3}.report-independent-icon{font-size:36px;font-weight:700}
+.report-facet-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:19px}.report-facet-card{background:#f9fbfc;border:1px solid #e9eef1;border-radius:13px;padding:20px;min-width:0;break-inside:avoid}
+.report-facet-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:13px}.report-facet-title h5{color:#3a5666;font-size:16px;font-weight:790;margin:0}.report-facet-title strong{color:var(--group-color);font-size:22px;font-variant-numeric:tabular-nums}
+#report .report-facet-card .report-facet-description{font-size:12px;line-height:1.87;color:#5e7180;margin:16px 0 13px}
+#report .report-facet-card .report-facet-reflection{font-size:12px;color:#638b87;line-height:1.75;border-top:1px solid #e5ecef;margin:0;padding-top:12px}
+#report .report-quality-panel{margin-top:20px}.honesty-report{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;border:1px solid #dceae5;border-radius:13px;padding:20px;background:#f5faf8}.honesty-report-score{display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}.honesty-report-score span{width:100%;font-size:12px;font-weight:740;color:#5f877f}.honesty-report-score strong{font-size:47px;font-weight:840;letter-spacing:-1.5px;color:#2c8872;font-variant-numeric:tabular-nums}.honesty-report-score small{font-size:12px;color:#78958d}
+#report .honesty-report p{font-size:12px;line-height:1.8;color:#618078;margin:0 0 13px}.honesty-score-track{border-radius:99px;background:#e3ece8;height:11px;overflow:hidden}.honesty-score-track>div{height:100%;background:#42a687;border-radius:99px;width:0}
+.quality-details{border-top:1px solid #e8edf0;margin-top:21px;padding-top:18px}.quality-details summary{color:#4e6e7a;font-size:13px;font-weight:770;cursor:pointer;padding:2px 0}.quality-details summary:hover{color:#2e8e74}.quality-details .quality-stats{margin-top:15px}
+.report-credit{text-align:center;margin:24px 0 2px;font-size:11px;color:#9ba7b0;line-height:1.8}
+#report .report-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start;padding:20px 0 0}
+@media(max-width:820px){.report-overview{grid-template-columns:1fr}.report-head-decoration{opacity:.3}.report-wheel-card{min-height:0}}
+@media(max-width:600px){#report .report-masthead{min-height:0;padding:27px 22px}.report-head-decoration{transform:scale(.72) rotate(-15deg);transform-origin:top right;opacity:.26}#report .report-masthead h2{font-size:31px}#report .report-masthead p{font-size:12px}.report-meta-pills{gap:6px;margin-top:18px}.report-meta-pills span{font-size:10px;padding:6px 9px}.report-jump{gap:6px}.report-jump a{font-size:11px;padding:9px 11px}#report .report-panel{padding:21px 16px}.report-overview{gap:11px}.report-wheel-card svg{max-height:310px}.map-ruler,.report-map-row{grid-template-columns:minmax(85px,1.7fr) minmax(80px,2fr) 42px;gap:8px}.report-map-row{font-size:11px}.report-map-score{font-size:12px}.report-factor-chapter{padding:20px 15px}.report-factor-head{gap:12px}.report-factor-name{font-size:22px}.report-factor-intro{font-size:12px}.report-factor-score{font-size:31px}.report-facet-cards{grid-template-columns:1fr}.report-facet-card{padding:16px}.report-chapter-head{margin-top:29px}.honesty-report{grid-template-columns:1fr;gap:10px;padding:16px}.honesty-report-score{gap:6px}.honesty-report-score span{width:auto;margin-right:10px}.honesty-report-score strong{font-size:37px}}
+@media print{#report{color:#253e4d}#report .report-masthead,#report .report-panel,#report .report-factor-chapter{box-shadow:none}.report-jump{display:none!important}.report-overview{grid-template-columns:1fr 1fr}.report-factor-chapter,.report-facet-card,.report-map-group,.honesty-report{break-inside:avoid}.report-masthead,.report-meter-fill,.report-kicker-dot,.wheel-legend i,.overview-scale-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}.quality-details{display:none!important}#report .report-masthead{padding:22px}.report-factor-chapter{padding:15px}.report-facet-card{padding:13px}#report .report-panel{padding:17px;margin:12px 0}.report-facet-cards{gap:9px}}
 </style></head>
 <body>
 <header class="header"><div class="shell h-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>情绪特质探索</h1><small>情绪与人际特质 · 中文自评</small></div></div><div class="head-right"><span class="header-status">153 道情绪特质题目</span><span class="tag">本地保存</span></div></div></header>
@@ -113,18 +167,21 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 <div class="bottom-row"><div class="nav-side"><button class="btn" id="downloadRawCsv" type="button">导出答案 CSV</button><button class="btn" id="downloadRawJson" type="button">导出答案 JSON</button><button class="btn" id="importBtn" type="button">导入历史答案</button><input type="file" id="importFile" accept=".json,.csv,application/json,text/csv" hidden></div><button class="btn" id="clearAll" type="button">清空作答</button></div>
 </section>
 <section id="report" hidden>
-<div class="report-head"><p class="eyebrow">PERSONAL PROFILE · 你的探索报告</p><h2>你的情绪特质画像</h2><p>你已完成全部 153 道题。下面是本次作答的情绪特质概览与答案分布。</p></div>
-<div class="summary"><div class="bigscore"><div class="score-label">总体探索指标 · 15 个维度等权均值</div><div class="score-num"><span id="overallScore">—</span><small> / 7.00</small></div><div class="micro">每个维度权重相同 · 1–7 分</div></div><div class="summary-note"><div>辅助参考 · 144 道计分题等权均值<br><strong id="itemAverage">—</strong></div><div>每道计分题权重相同 · 1–7 分</div></div></div>
-<div class="report-card"><h3>四个核心因子</h3><p>因子分数由各维度均值汇总，分值范围为 1–7。</p><div class="factor-grid" id="factors"></div></div>
-<div class="report-card"><h3>15 个细分维度</h3><p>各维度展示对应题目的平均分，分值范围为 1–7。</p><div id="facets"></div></div>
-<div class="report-card quality-card"><div class="quality-heading"><div><h3>作答质量概览</h3><p>展示完成情况与作答习惯，不根据单个答案判断是否诚实或有效。</p></div><span class="quality-tag">作答记录</span></div>
-<div class="quality-stats"><div class="quality-stat"><span>作答完整度</span><strong id="qualityComplete">—</strong><small>题目已全部填写</small></div><div class="quality-stat"><span>最长连续相同选项</span><strong id="qualityLongest">—</strong><small>仅作描述，不代表异常</small></div><div class="quality-stat"><span>使用过的选项</span><strong id="qualityVariety">—</strong><small>七个可选等级</small></div></div>
-<div class="distribution-head"><strong>答案分布</strong><span>按原始选择统计（7 → 1 分）</span></div><div id="qualityDistribution" class="quality-distribution"></div>
-<div class="honesty-panel"><div class="honesty-heading"><div><h4>诚实度参考</h4><p>基于 9 道特定题目的自我陈述计算</p></div><span class="honesty-pill">参考指标</span></div>
-<div class="honesty-score-wrap"><div class="honesty-score-value"><strong id="honestyScore">—</strong><span> / 100 分</span></div><div class="honesty-score-track" role="meter" aria-label="诚实度参考评分" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="honestyScoreMeter"><div id="honestyScoreFill"></div></div></div>
-<p class="honesty-note">数值越高表示在这组题目中越倾向于承认不完美的经历或表现；不代表实际诚信水平。</p></div>
+<div class="report-masthead" id="reportTop">
+  <div class="report-mast-text"><div class="report-kicker"><span class="report-kicker-dot"></span> PERSONAL INSIGHT REPORT · 个人探索报告</div><h2>你的情绪特质画像</h2><p>从一次完整的自我评估出发，观察你与情绪、压力、关系和变化相处的方式。</p><div class="report-meta-pills"><span>153 道题已完成</span><span>4 个核心因子</span><span>15 个细分维度</span></div></div>
+  <div class="report-head-decoration" aria-hidden="true"><div class="dec-ring ring-a"></div><div class="dec-ring ring-b"></div><div class="dec-ring ring-c"></div><div class="dec-center"></div></div>
 </div>
+<nav class="report-jump screen-only" aria-label="报告章节导航"><a href="#reportOverview">总体概览</a><a href="#reportMap">全维度概览</a><a href="#reportDeep">逐项解读</a><a href="#reportQuality">作答参考</a></nav>
+<section class="report-overview" id="reportOverview">
+ <div class="report-panel report-overview-copy"><div class="report-section-kicker">01 / OVERVIEW</div><h3>总体特质情绪智力</h3><p id="globalIntro" class="report-lead"></p><div class="overview-number-row"><div><span class="overview-metric-label">总体探索指标 · 15 个维度等权均值</span><div class="overview-main-number"><span id="overallScore">—</span><small>/ 7.00</small></div></div><div class="overview-minor"><span>辅助参考 · 144 道计分题等权均值</span><strong id="itemAverage">—</strong></div></div><div class="overview-scale"><div class="overview-scale-fill" id="overviewScaleFill"></div></div><div class="overview-scale-labels"><span>1 分</span><span>4 分</span><span>7 分</span></div><p class="report-meta-note">分数为 1–7 量尺上的自评均值，不是常模百分位；主要用于观察不同特质之间的差异。</p></div>
+ <div class="report-panel report-wheel-card"><div class="wheel-head"><strong>15 维度画像</strong><span>维度颜色与报告章节对应</span></div><svg id="profileWheel" viewBox="0 0 440 440" role="img" aria-label="15 个维度的环形画像，按 1–7 分量尺显示各维度分值"></svg><div class="wheel-legend"><span><i style="--legend:#e5a069"></i>幸福感</span><span><i style="--legend:#ddb34e"></i>自我控制</span><span><i style="--legend:#4aab84"></i>情绪性</span><span><i style="--legend:#8b78b9"></i>社交性</span><span><i style="--legend:#b781af"></i>独立维度</span></div></div>
+</section>
+<section class="report-panel report-map-card" id="reportMap"><div class="report-section-kicker">02 / PROFILE MAP</div><h3>全维度概览</h3><p class="report-section-desc">按参考报告的四大因子与独立维度分组。横条展示你在 1–7 分量尺上的位置，不代表人群排名。</p><div class="map-ruler"><span>维度名称</span><span class="map-ruler-scale"><span>1</span><span>4</span><span>7</span></span><span>分数</span></div><div id="profileMap"></div></section>
+<section id="reportDeep" class="report-deep"><div class="report-chapter-head"><div class="report-section-kicker">03 / DETAILED INSIGHTS</div><h3>分组解读 · 探索特质背后的含义</h3><p>以下介绍依据你提供的参考报告整理为中文。请结合日常经历阅读，并留意不同维度之间的组合，而非仅看单个数字。</p></div><div id="factorChapters"></div></section>
+<section id="reportQuality" class="report-panel report-quality-panel"><div class="report-section-kicker">04 / RESPONSE NOTES</div><h3>作答参考</h3><div class="honesty-report"><div class="honesty-report-score"><span>诚实度参考</span><strong id="honestyScore">—</strong><small>/ 100</small></div><div><p>根据 9 道特定题目的回答方向汇总，仅反映这组自我陈述中的回答倾向，并非对个人诚信的判断。</p><div class="honesty-score-track" role="meter" aria-label="诚实度参考评分" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="honestyScoreMeter"><div id="honestyScoreFill"></div></div></div></div>
+<details class="quality-details"><summary>查看完整答题分布与作答记录</summary><div class="quality-stats"><div class="quality-stat"><span>作答完整度</span><strong id="qualityComplete">—</strong><small>题目已全部填写</small></div><div class="quality-stat"><span>最长连续相同选项</span><strong id="qualityLongest">—</strong><small>描述性指标</small></div><div class="quality-stat"><span>使用过的选项</span><strong id="qualityVariety">—</strong><small>七个可选等级</small></div></div><div class="distribution-head"><strong>答案分布</strong><span>按原始选择统计（7 → 1 分）</span></div><div id="qualityDistribution" class="quality-distribution"></div></details></section>
 <div class="report-actions screen-only"><button class="btn primary" id="printReport" type="button">打印 / 保存为 PDF</button><button class="btn" id="downloadReportJson" type="button">导出完整 JSON</button><button class="btn" id="downloadReportCsv" type="button">导出逐题 CSV</button><button class="btn" id="returnQuiz" type="button">返回修改答案</button><button class="btn" id="reportHome" type="button">返回首页</button></div>
+<div class="report-credit">维度介绍参考用户提供的 TEIQue 样本报告并作中文整理。该样本中展示的百分位与个体反馈未用于生成你的结果。</div>
 </section>
 </main><footer><div class="shell footer-inner"><div><div class="footer-strong">情绪特质探索 · 你的个人答题空间</div><div>答题信息保留在当前浏览器，你可以随时导出原始答案与个人结果。</div></div><div class="footer-links">本地运行 · 无账号 · 无数据上传</div></div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -270,11 +327,73 @@ function renderQuality(){
  el('honestyScoreMeter').setAttribute('aria-valuenow',String(reference.score));
 }
 
-function showReport(){if(count()!==153){findMissing();toast('全部答完后才能生成报告');return}const r=calculate();setScreen('report');el('overallScore').textContent=r.overall.toFixed(2);el('itemAverage').textContent=r.itemEqual.toFixed(2)+' / 7';
- const factorArea=el('factors');factorArea.textContent='';for(const f of r.factors){const card=document.createElement('div');card.className='factor-card';const top=document.createElement('div');top.className='measure-top';const n=document.createElement('span');n.textContent=f.name;const val=document.createElement('strong');val.textContent=f.score.toFixed(2);top.append(n,val);const micro=document.createElement('div');micro.className='micro';micro.textContent=f.count+' 道计分题';card.append(top,meter(f.score),micro);factorArea.append(card)}
- const facetArea=el('facets');facetArea.textContent='';for(const g of [...factorGroups.map(f=>f.name),'独立维度']){const box=document.createElement('div');box.className='facet-group';const h=document.createElement('h4');h.textContent=g==='独立维度'?'独立维度（不纳入四因子）':g;box.append(h);for(const f of r.facets.filter(x=>x.factor===g)){const row=document.createElement('div');row.className='facet-row';const name=document.createElement('div');name.className='name';name.append(document.createTextNode(f.name));const small=document.createElement('small');small.textContent=f.count+' 道题';name.append(small);const score=document.createElement('div');score.className='score';score.textContent=f.score.toFixed(2);row.append(name,meter(f.score),score);box.append(row)}facetArea.append(box)}
- renderQuality();scrollTo({top:0,behavior:'instant'});
+
+const traitIntroductions={"总体":{"text":"总体特质情绪智力概括了你在日常生活中理解、处理和运用情绪信息的自我感受。它关注的是你如何看待自己的情绪运作方式，而不等同于智力测试或能力测验中的客观表现。自我认知会影响你的选择、关系和生活体验；觉察这些认知，是进一步理解自己的起点。","q":"你最希望先了解自己在情绪生活中的哪一种习惯？"},"幸福感":{"text":"幸福感综合了快乐、乐观与自尊三个维度，反映你对当前生活、未来发展及自我价值的整体体验。这三个方面相互联系，也可能呈现不同的强弱组合。","q":"你的生活满意感、未来期待和自我评价，是否经常保持一致？"},"自我控制":{"text":"自我控制涵盖情绪调节、冲动控制与压力管理，关注你如何在情绪波动、即时冲动和现实压力之间保持平衡。有效的自控并不是压制所有情绪，而是在必要时做出适合情境的反应。","q":"面对压力或强烈情绪时，你通常会给自己多少调整空间？"},"情绪性":{"text":"情绪性综合了共情、情绪知觉、情绪表达及人际关系。它描述你觉察和理解情绪、与他人分享感受，以及在亲密关系中建立情感联系的方式。","q":"你是否容易觉察自己的感受，并向重要的人表达出来？"},"社交性":{"text":"社交性由他人情绪管理、自信表达和社会觉察组成，强调你在社交情境中的互动方式、表达立场的能力，以及对群体氛围和他人需求的关注。它与情绪性相互联系，但更侧重公开的人际互动与社会影响。","q":"在群体中，你更习惯主动表达，还是先观察再参与？"},"独立维度":{"text":"适应能力与自我激励是两个独立于四大核心因子的维度，但同样参与总体探索指标。前者关注面对变化时的灵活性，后者关注支撑行动和目标追求的内部动力。","q":"面对变化与长期任务时，哪一种特质更值得你关注？"},"快乐":{"text":"快乐关注你对当前生活状况的总体愉悦感，而不仅是某一段关系、工作或健康状况带来的满足。它与对过去的生活满意度、对未来的乐观期待有所区别，是主观幸福体验的重要方面。","q":"哪些日常体验最能影响你此刻对生活的感受？"},"乐观":{"text":"乐观是一种面向未来的倾向，主要反映你是否期待生活朝积极方向发展。合理的积极预期有助于行动，但也需要结合现实信息与风险判断，避免忽略潜在问题。","q":"你能否既看到机会，也认真估计其中的难点？"},"自尊":{"text":"自尊是你对自身价值、能力、已取得的成绩与实现目标潜力的总体评价。稳定而现实的自我认识既可以支撑信心，也需要容纳局限与改进空间。","q":"你的自我评价是否同时包含优点和可以改进的地方？"},"情绪调节":{"text":"情绪调节描述你认为自己能在多大程度上调整情绪和心境，并从情绪挫折中恢复。调节不等于一味压抑消极情绪；允许自己体验完整的情绪，也是健康应对的一部分。","q":"情绪起伏时，你更倾向于理解它，还是立即让它消失？"},"冲动控制":{"text":"冲动控制涉及行动前思考、做决定前反省，以及在需要时克制一时欲望的能力。快速行动可能帮助把握机会，审慎思考则有助于规避风险，关键在于两者的平衡。","q":"你是否能根据事情的重要性，调整决策速度？"},"压力管理":{"text":"压力是对生活变化和挑战的自然反应，无法也不必完全消除。压力管理关注的是：当压力出现时，你是否能采用有效方式应对，并把压力转化为行动动力，而非仅仅回避。","q":"面对压力时，哪些具体做法能够帮助你重新获得主动感？"},"共情":{"text":"共情的核心是换位思考：愿意从他人的视角理解他们的观点、需求与愿望。这是理解和关怀他人的基础，同时也需要保持适度的个人边界，避免过度承担他人的情绪。","q":"你能理解别人的立场，同时保留自己的判断吗？"},"情绪知觉":{"text":"情绪知觉关注你是否能识别自己和他人的感受，并理解这些感受从何而来。对情绪信号与原因的觉察，往往会影响情绪表达、共情和后续的情绪调节。","q":"当一种情绪出现时，你能辨认它背后的原因吗？"},"情绪表达":{"text":"情绪表达描述你通过语言、文字、表情或身体语言向他人传递心情的流畅程度。表达可以是有意识的沟通，也可能是自然流露；适度而清楚的表达有助于关系与合作。","q":"你能选择适合的方式，让对方理解你的真实感受吗？"},"人际关系":{"text":"人际关系主要关注亲近的人际联系，而不只是一般社交。爱、支持和信任构成了亲密关系的重要基础；它们可以带来归属和意义，也可能成为情绪波动的来源。","q":"在重要关系中，你如何表达支持，又如何提出自己的需要？"},"他人情绪管理":{"text":"他人情绪管理关注你认为自己能否安慰、鼓励和支持他人，帮助他们处理困难，并营造有利于合作的氛围。有效的支持也需要尊重对方的自主性，避免越界干预。","q":"当别人心情不好时，你能提供帮助而不替他们做决定吗？"},"自信表达":{"text":"自信表达反映你是否能坦率、清楚地表达观点与信念，并在必要时坚持自己的立场。它不同于攻击性；坚定与尊重并存，通常比一味退让或强势压人更有帮助。","q":"当你不同意别人时，能否清楚表达，同时保持尊重？"},"社会觉察":{"text":"社会觉察涉及你对社交机会、他人存在及群体互动的敏感度，也关系到建立一般社会联系的主动性。积极互动有助于扩展支持网络，但也需要留出独处和专注的空间。","q":"你能在参与社交与保持独立专注之间找到平衡吗？"},"适应能力":{"text":"适应能力衡量你在工作和生活中面对新人、新环境或新条件时的灵活程度。它不仅意味着愿意变化，也意味着能够在变化发生时调整自己的计划与行为。","q":"遇到意外变化时，你最容易调整的是什么，最难放下的又是什么？"},"自我激励":{"text":"自我激励关注你追求目标的内在动力。为了活动本身的意义或兴趣而行动，属于内在激励；为了外部奖励或避免惩罚而行动，属于外在激励。两者都可能发挥作用，但动力来源会影响持续性。","q":"哪些事情即使没有奖励，你也愿意投入时间和精力？"}};
+const reportFactorColors={'幸福感':'#e5a069','自我控制':'#ddb34e','情绪性':'#4aab84','社交性':'#8b78b9','独立维度':'#b781af'};
+function scorePhrase(value){return value<3?'在本次答题中的相应认同程度较低':value>5?'在本次答题中的相应认同程度较高':'在本次答题中的相应认同程度居于量尺中段';}
+function scorePercentage(value){return Math.max(0,Math.min(100,(value-1)/6*100));}
+function reportNode(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;}
+function reportMeter(score){const track=reportNode('div','report-meter');track.setAttribute('role','meter');track.setAttribute('aria-valuemin','1');track.setAttribute('aria-valuemax','7');track.setAttribute('aria-valuenow',score.toFixed(2));const fill=reportNode('span','report-meter-fill');fill.style.width=scorePercentage(score)+'%';track.append(fill);return track;}
+function buildWheel(facets,overall){
+ const svg=el('profileWheel');while(svg.firstChild)svg.removeChild(svg.firstChild);
+ const ns='http://www.w3.org/2000/svg';const create=(tag,attrs,content)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,String(v));if(content!==undefined)n.textContent=String(content);svg.append(n);return n;};
+ const polar=(r,a)=>{const rad=(a-90)*Math.PI/180;return [220+r*Math.cos(rad),220+r*Math.sin(rad)];};
+ const wedge=(r0,r1,a0,a1)=>{const [x0,y0]=polar(r1,a0),[x1,y1]=polar(r1,a1),[x2,y2]=polar(r0,a1),[x3,y3]=polar(r0,a0);return `M ${x0} ${y0} A ${r1} ${r1} 0 0 1 ${x1} ${y1} L ${x2} ${y2} A ${r0} ${r0} 0 0 0 ${x3} ${y3} Z`;};
+ for(const radius of [110,150,187])create('circle',{cx:220,cy:220,r:radius,fill:'none',stroke:'#e2eaf0','stroke-width':1});
+ const ordered=[...factorGroups.map(x=>x.name),'独立维度'].flatMap(f=>facets.filter(x=>x.factor===f));
+ const span=360/ordered.length;
+ ordered.forEach((f,i)=>{const start=i*span+0.6,end=(i+1)*span-0.6,inner=76,outer=180,color=reportFactorColors[f.factor];
+  create('path',{d:wedge(inner,outer,start,end),fill:'#f0f3f6'});
+  const r=inner+(outer-inner)*scorePercentage(f.score)/100;
+  if(r>inner+0.5){const path=create('path',{d:wedge(inner,r,start,end),fill:color,opacity:0.88});const title=document.createElementNS(ns,'title');title.textContent=f.name+'：'+f.score.toFixed(2)+' / 7';path.append(title);}
+  create('path',{d:wedge(187,202,start,end),fill:color,opacity:0.9});
+ });
+ create('circle',{cx:220,cy:220,r:69,fill:'#fff',stroke:'#e3ebee','stroke-width':1.5});
+ create('text',{x:220,y:205,'text-anchor':'middle',fill:'#7d8e9a','font-size':15,'font-weight':600},'总体探索指标');
+ create('text',{x:220,y:243,'text-anchor':'middle',fill:'#233b4b','font-size':42,'font-weight':800},overall.toFixed(2));
+ create('text',{x:220,y:262,'text-anchor':'middle',fill:'#8a9aa5','font-size':13},'分 / 7');
 }
+function buildProfileMap(r){
+ const area=el('profileMap');area.textContent='';
+ for(const group of [...factorGroups.map(f=>f.name),'独立维度']){
+  const section=reportNode('section','report-map-group');section.style.setProperty('--group-color',reportFactorColors[group]);
+  const title=reportNode('h4','report-map-group-name',group);section.append(title);
+  const factor=r.factors.find(f=>f.name===group);
+  if(factor){const row=reportNode('div','report-map-row report-map-factor');row.append(reportNode('span','report-map-label',group+'（因子）'),reportMeter(factor.score),reportNode('strong','report-map-score',factor.score.toFixed(2)));section.append(row);}
+  for(const facet of r.facets.filter(f=>f.factor===group)){
+    const row=reportNode('div','report-map-row');row.append(reportNode('span','report-map-label',facet.name),reportMeter(facet.score),reportNode('strong','report-map-score',facet.score.toFixed(2)));section.append(row);
+  }
+  area.append(section);
+ }
+}
+function buildInsightCards(r){
+ const area=el('factorChapters');area.textContent='';
+ for(const group of [...factorGroups.map(f=>f.name),'独立维度']){
+  const factor=r.factors.find(f=>f.name===group);const chapter=reportNode('section','report-factor-chapter');chapter.style.setProperty('--group-color',reportFactorColors[group]);
+  const header=reportNode('div','report-factor-head');const left=reportNode('div','report-factor-head-text');left.append(reportNode('div','report-factor-label',group==='独立维度'?'INDEPENDENT FACETS':'CORE FACTOR'));
+  left.append(reportNode('h4','report-factor-name',group));left.append(reportNode('p','report-factor-intro',traitIntroductions[group].text));
+  const right=reportNode('div','report-factor-value');if(factor){right.append(reportNode('span','report-factor-score',factor.score.toFixed(2)),reportNode('small','', ' / 7'));}else{right.append(reportNode('span','report-independent-icon','↗'));}
+  header.append(left,right);chapter.append(header);
+  const facets=reportNode('div','report-facet-cards');for(const f of r.facets.filter(x=>x.factor===group)){
+    const card=reportNode('article','report-facet-card');const title=reportNode('div','report-facet-title');title.append(reportNode('h5','',f.name),reportNode('strong','',f.score.toFixed(2)));card.append(title,reportMeter(f.score));
+    card.append(reportNode('p','report-facet-description',traitIntroductions[f.name].text));
+    card.append(reportNode('p','report-facet-reflection','思考一下：'+traitIntroductions[f.name].q));
+    facets.append(card);
+  }chapter.append(facets);area.append(chapter);
+ }
+}
+function renderProfile(r){
+ el('globalIntro').textContent=traitIntroductions['总体'].text;
+ el('overallScore').textContent=r.overall.toFixed(2);
+ el('itemAverage').textContent=r.itemEqual.toFixed(2)+' / 7';
+ el('overviewScaleFill').style.width=scorePercentage(r.overall)+'%';
+ buildWheel(r.facets,r.overall);buildProfileMap(r);buildInsightCards(r);
+}
+function showReport(){
+ if(count()!==153){findMissing();toast('全部答完后才能生成报告');return;}
+ const r=calculate();setScreen('report');renderProfile(r);renderQuality();window.scrollTo({top:0,behavior:'instant'});
+}
+
 function payload(){return {title:'TEIQue 153道题：通顺简体中文版',answered:count(),total:153,completed:count()===153,answers:questions.map((question,i)=>({number:i+1,question,choice:answers[i],label:answers[i]===null?'':choices[answers[i]-1]}))}}
 function csvText(rows){return '\ufeff'+rows.map(row=>row.map(c=>'"'+String(c??'').replaceAll('"','""')+'"').join(',')).join('\r\n')}
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
