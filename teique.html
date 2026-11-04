@@ -244,7 +244,7 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 </section>
 <section class="report-panel percentile-panel" id="reportPercentiles">
   <div class="report-section-kicker">02 / SCORE DISTRIBUTION</div>
-  <div class="percentile-section-title"><h3>你的分数与参考位置</h3><p class="report-section-desc">“前 X%”表示从高分到低分的相对位置；曲线展示参考分布趋势。</p></div>
+  <div class="percentile-section-title"><h3>你的分数与参考位置</h3><p class="report-section-desc">“前X%”表示从高分到低分的相对位置；曲线展示参考分布趋势。</p></div>
   <div class="percentile-bell-hero">
     <div class="percentile-summary"><h4>总体情绪智力</h4>
       <div><span class="small-label">均分</span><div class="percentile-total-raw"><span id="globalPercentileRaw">—</span><small>/ 7</small></div></div>
@@ -478,7 +478,7 @@ function buildInsightCards(r){
   const factor=r.factors.find(f=>f.name===group);const chapter=reportNode('section','report-factor-chapter');chapter.style.setProperty('--group-color',reportFactorColors[group]);
   const header=reportNode('div','report-factor-head');const left=reportNode('div','report-factor-head-text');left.append(reportNode('div','report-factor-label',group==='独立维度'?'INDEPENDENT FACETS':'CORE FACTOR'));
   left.append(reportNode('h4','report-factor-name',group));left.append(reportNode('p','report-factor-intro',traitIntroductions[group].text));
-  const right=reportNode('div','report-factor-value');if(factor){const pct=normPosition(factor.score,group);right.append(reportNode('span','report-factor-score',factor.score.toFixed(2)),reportNode('small','', ' / 7'));right.append(reportNode('div','report-factor-rank',`前 ${100-pct.percentile}% · ${pct.band}`));}else{right.append(reportNode('span','report-independent-icon','↗'));}
+  const right=reportNode('div','report-factor-value');if(factor){const pct=normPosition(factor.score,group);right.append(reportNode('span','report-factor-score',factor.score.toFixed(2)),reportNode('small','', ' / 7'));right.append(reportNode('div','report-factor-rank',`前${100-pct.percentile}% · ${pct.band}`));}else{right.append(reportNode('span','report-independent-icon','↗'));}
   header.append(left,right);chapter.append(header);
   const facets=reportNode('div','report-facet-cards');for(const f of r.facets.filter(x=>x.factor===group)){
     const card=reportNode('article','report-facet-card');const title=reportNode('div','report-facet-title');title.append(reportNode('h5','',f.name),reportNode('strong','',f.score.toFixed(2)));card.append(title,reportMeter(f.score));
@@ -490,7 +490,7 @@ function buildInsightCards(r){
 }
 function percentileMessage(item){
  const rank=100-item.percentile;
- return `按参考分数从高到低排列，约处于前 ${rank}% 的位置。`;
+ return `按参考分数从高到低排列，约处于前${rank}% 的位置。`;
 }
 function drawScoreBell(svg,position,accent='#279780',compact=false){
   // 与排名换算共用同一组 mu/sd；所有区域、个人位置标记使用相同的坐标映射。
@@ -525,11 +525,11 @@ function drawScoreBell(svg,position,accent='#279780',compact=false){
     <circle class="bell-user-point" cx="${userX}" cy="${userY}" r="${compact?5:7}" stroke="${safeAccent}"/>
     <line class="bell-axis-line" x1="${fixed(left)}" y1="${fixed(base)}" x2="${fixed(right)}" y2="${fixed(base)}"/>
     ${axisTicks}${labels}`;
-  svg.setAttribute('aria-label',`${position.name}：你的分数 ${position.score.toFixed(2)} 分，参考排名前 ${100-position.percentile}%。横轴是分数，曲线表示正态分布模型的相对密度，深色区域止于你的分数位置。`);
+  svg.setAttribute('aria-label',`${position.name}：你的分数 ${position.score.toFixed(2)} 分，参考排名前${100-position.percentile}%。横轴是分数，曲线表示正态分布模型的相对密度，深色区域止于你的分数位置。`);
 }
 function renderPercentiles(r){
   const global=normPosition(r.overall,'总体');
-  el('globalPercentileValue').textContent=`前 ${100-global.percentile}%`;
+  el('globalPercentileValue').textContent=`前${100-global.percentile}%`;
   el('globalPercentileRaw').textContent=global.score.toFixed(2);
   el('globalPercentileInterpretation').textContent='横轴 1–7 分 · 虚线标记你的分数';
   drawScoreBell(el('globalBellCurve'),global,'#279780',false);
@@ -542,7 +542,7 @@ function renderPercentiles(r){
     const score=reportNode('div','percentile-factor-score');
     score.append(reportNode('small','','均分'),reportNode('strong','',factor.score.toFixed(2)));
     const rank=reportNode('div','percentile-factor-rank');
-    rank.append(reportNode('small','','参考排名'),reportNode('strong','',`前 ${100-n.percentile}%`));
+    rank.append(reportNode('small','','参考排名'),reportNode('strong','',`前${100-n.percentile}%`));
     const chart=document.createElementNS('http://www.w3.org/2000/svg','svg');
     chart.id='factorBell-'+n.name;
     chart.classList.add('percentile-factor-mini');
@@ -567,7 +567,7 @@ function payload(){return {title:'TEIQue 153道题：通顺简体中文版',answ
 function csvText(rows){return '\ufeff'+rows.map(row=>row.map(c=>'"'+String(c??'').replaceAll('"','""')+'"').join(',')).join('\r\n')}
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function rawCsv(){const rows=[['题号','原题','选项分值(1-7)','选项描述'],...payload().answers.map(x=>[x.number,x.question,x.choice??'',x.label])];download('TEIQue_作答结果.csv',csvText(rows),'text/csv;charset=utf-8');toast('已导出原始答案')}
-function reportCsv(){const r=calculate();if(!r)return;const rows=[['题号','题目','原始分值','候选因子','候选维度','计分方向','调整后得分'],...r.itemScores.map(x=>[x.number,x.question,x.raw,x.direction==='x'?'诚实度参考':x.factor,x.direction==='x'?'自我陈述':x.facet,x.direction==='x'?'不参与均值':x.direction,x.adjusted]),[],['总体探索指标（15个维度等权均值）',r.overall.toFixed(3)],['辅助参考（144道计分题等权均值）',r.itemEqual.toFixed(3)],['诚实度参考(0-100)',r.honestyReference.score],[],['参考位置','均分(1-7)','排名位置'],...([{name:'总体',score:r.overall},...r.factors].map(x=>{const n=normPosition(x.score,x.name);return [x.name,n.score.toFixed(3),'前 '+(100-n.percentile)+'%']})),[],['维度','分数','题数'],...r.facets.map(x=>[x.name,x.score.toFixed(3),x.count])];download('TEIQue_个人探索报告.csv',csvText(rows),'text/csv;charset=utf-8')}
+function reportCsv(){const r=calculate();if(!r)return;const rows=[['题号','题目','原始分值','候选因子','候选维度','计分方向','调整后得分'],...r.itemScores.map(x=>[x.number,x.question,x.raw,x.direction==='x'?'诚实度参考':x.factor,x.direction==='x'?'自我陈述':x.facet,x.direction==='x'?'不参与均值':x.direction,x.adjusted]),[],['总体探索指标（15个维度等权均值）',r.overall.toFixed(3)],['辅助参考（144道计分题等权均值）',r.itemEqual.toFixed(3)],['诚实度参考(0-100)',r.honestyReference.score],[],['参考位置','均分(1-7)','排名位置'],...([{name:'总体',score:r.overall},...r.factors].map(x=>{const n=normPosition(x.score,x.name);return [x.name,n.score.toFixed(3),'前'+(100-n.percentile)+'%']})),[],['维度','分数','题数'],...r.facets.map(x=>[x.name,x.score.toFixed(3),x.count])];download('TEIQue_个人探索报告.csv',csvText(rows),'text/csv;charset=utf-8')}
 function parseCsvRecords(text){
  const src=String(text).replace(/^\ufeff/,'');
  const rows=[];let row=[],field='',quoted=false,closed=false,started=false;
