@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="description" content="153道情绪特质自评题目，自动保存、中文详细报告和分布位置分析。无需注册，离线可用。"><meta name="theme-color" content="#f7f8fa"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23edf7f3%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23268f73%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%239676a8%22%20stroke-width%3D%225%22/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="情绪特质探索 · 153题自评体验"><meta property="og:description" content="153 道题，自由作答，探索情绪、关系和日常反应。答案本地保存。"><title>情绪特质探索｜153题简体中文自评问卷</title>
+<meta name="color-scheme" content="light"><meta name="description" content="30题快速版与153题完整版情绪特质问卷，分别保存进度，提供自评结果。"><meta name="theme-color" content="#f7f8fa"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23edf7f3%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23268f73%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%239676a8%22%20stroke-width%3D%225%22/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="情绪特质探索 · 30题与153题双版本"><meta property="og:description" content="可选择30题快速版或153题完整版，答案独立本地保存。"><title>情绪特质探索｜30题快速版与153题完整版</title>
 <style>
 :root{--bg:#f7f8fa;--surface:#fff;--surface-soft:#f2f6f7;--ink:#243047;--muted:#728196;--line:#e7ebf0;--green:#289979;--green-dark:#177354;--purple:#946daa;--neutral:#a6afbb;--shadow:0 12px 32px rgba(33,50,72,.045);--focus:#4c8eeb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -221,24 +221,108 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 .hero .restart-cta:hover{background:#e9f6ef;border-color:#a4d5bd}
 .hero .restart-cta:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:600px){.hero-actions{column-gap:9px;row-gap:10px}.hero .restart-cta{padding:11px 13px}.hero .quiet{flex-basis:100%}}
+
+/* Two independent entry points */
+.version-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 18px}
+.version-card{position:relative;overflow:hidden;background:#fff;border:1px solid #dfe9e8;border-radius:20px;padding:25px 27px 20px;box-shadow:var(--shadow);min-width:0}
+.version-card:before{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:#2a9c7a}
+.version-full:before{background:#9277b6}.version-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.version-flag{font-size:10px;font-weight:820;letter-spacing:.12em;color:#23886c}.version-full .version-flag{color:#8569af}
+.version-duration{font-size:11px;color:#82909a;background:#f3f6f7;border-radius:20px;padding:4px 9px}
+.version-card h3{font-size:27px;line-height:1.25;color:#284451;letter-spacing:-.6px;margin:14px 0 10px}
+.version-card h3 span{font-size:12px;font-weight:700;letter-spacing:0;color:#93a1ab;margin-left:5px;vertical-align:middle}
+.version-description{font-size:13px;color:#758596;line-height:1.8;margin:0 0 16px;min-height:47px}
+.version-points{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 21px}
+.version-points span{font-size:11px;color:#687b87;background:#f3f7f8;border-radius:7px;padding:5px 8px}
+.version-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.version-start{background:#238e71;color:white;padding:11px 16px;border:0;border-radius:10px;font-size:13px;font-weight:780;min-height:43px}
+.version-full .version-start{background:#8369a7}.version-start:hover{filter:brightness(.93)}
+.version-restart{border:1px solid #dbe4e7;color:#71818f;background:white;padding:10px 13px;border-radius:10px;font-size:12px;font-weight:690;min-height:43px}
+.version-restart:hover{background:#f3f7f8}
+.version-progress{font-size:11px;color:#8997a3;margin:14px 0 0}
+.hero{min-height:245px}.hero-copy{padding:31px 40px 34px}.hero h2{margin:11px 0 13px}.hero-hint{margin-top:10px!important;color:#368570!important;font-size:12px!important}
+/* 30题版采用与153题版一致的总体曲线、四因子行与报告排版。 */
+#report.short-mode > :not(#shortReport):not(.report-actions){display:none!important}
+#report:not(.short-mode)>#shortReport{display:none!important}
+.short-report{display:block}
+#report .short-report-masthead{margin-bottom:17px}
+#report .short-percentile-panel{margin-top:0}
+#report .short-factor-insights{margin:17px 0}
+.short-factor-insights h3{font-size:23px;margin:7px 0 17px;color:#294c5a}
+.short-factor-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.short-factor-note{--factor-accent:#279780;min-width:0;padding:19px 20px;border:1px solid #e2e9ed;background:#fff;border-radius:14px;position:relative;overflow:hidden;break-inside:avoid}
+.short-factor-note:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--factor-accent)}
+.short-factor-note-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.short-factor-note-title h4{font-size:17px;font-weight:820;color:var(--factor-accent);margin:0}
+.short-factor-note-title strong{font-size:20px;color:#365c68;font-weight:820;font-variant-numeric:tabular-nums;white-space:nowrap}
+.short-factor-note p{font-size:12px;color:#647b88;line-height:1.9;margin:0}
+@media(max-width:700px){.version-list{grid-template-columns:1fr;gap:11px}.version-description{min-height:0}.short-factor-notes{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{min-height:0}.hero-copy{padding:25px 23px}.version-card{padding:20px 20px 17px}.version-card h3{font-size:23px}.version-points{margin-bottom:16px}.short-factor-insights h3{font-size:21px}.short-factor-note{padding:17px 16px}}
+@media print{.version-list{display:none!important}.short-factor-note{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 </style></head>
 <body>
-<header class="header"><div class="shell h-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>情绪特质探索</h1><small>情绪与人际特质 · 中文自评</small></div></div><div class="head-right"><span class="header-status">153 道情绪特质题目</span><span class="tag">本地保存</span></div></div></header>
+<header class="header"><div class="shell h-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><h1>情绪特质探索</h1><small>情绪与人际特质 · 中文自评</small></div></div><div class="head-right"><span class="header-status" id="headerVersion">30 / 153 题双版本</span><span class="tag">本地保存</span></div></div></header>
 <div class="progressbox" id="progressBox" hidden><div class="shell progress-inner"><div class="progress-meta"><strong id="progressText" aria-live="polite">已作答 0 / 153</strong><div class="progress-right"><span id="statusText">答案仅保存于当前设备</span><button id="viewComplete" class="view-report" type="button" hidden>查看报告 ↗</button></div></div><div class="track" role="progressbar" aria-label="作答进度" aria-valuemin="0" aria-valuemax="153" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div></div></div>
 <main class="shell">
 <section id="landing">
-<div class="hero"><div class="hero-copy"><div class="eyebrow">TRAIT EMOTIONAL INTELLIGENCE</div><h2>认识情绪，<br>也认识自己。</h2><p>通过一系列关于情绪、关系与日常反应的陈述，探索你的个人情绪特质。按真实感受回答，不必追求所谓的“正确答案”。</p><div class="hero-metrics"><div class="hero-metric"><strong>153</strong><span>道自评题目</span></div><div class="hero-metric"><strong>7</strong><span>级态度量表</span></div><div class="hero-metric"><strong>15</strong><span>个探索维度</span></div></div><div class="hero-actions"><button class="cta" id="startQuiz" type="button">开始作答　→</button><button class="restart-cta" id="restartQuiz" type="button" title="清空此前答案并从第一题重新作答">重新作答</button><span class="quiet" id="landingStatus">无需注册 · 答案保留在本机</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div><div class="orb orb-d"></div><div class="orb orb-e"></div><div class="orb orb-f"></div></div></div>
+<div class="hero"><div class="hero-copy"><div class="eyebrow">TRAIT EMOTIONAL INTELLIGENCE</div><h2>认识情绪，<br>也认识自己。</h2><p>通过一系列关于情绪、关系与日常反应的陈述，探索你的个人情绪特质。按真实感受回答，不必追求所谓的“正确答案”。</p><p class="hero-hint">选择适合你的问卷版本。两版进度独立保存，随时可以返回继续。</p></div><div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div><div class="orb orb-d"></div><div class="orb orb-e"></div><div class="orb orb-f"></div></div></div>
+
+<div class="version-list" aria-label="选择问卷版本">
+ <article class="version-card version-short">
+  <div class="version-card-top"><span class="version-flag">QUICK · 快速探索</span><span class="version-duration">约 5 分钟</span></div>
+  <h3>30题快速版 <span>TEIQue-SF</span></h3>
+  <p class="version-description">快速了解总体情绪智力与四个核心因子，适合初次体验。</p>
+  <div class="version-points"><span>30 道题</span><span>4 个核心因子</span><span>参考分布图</span></div>
+  <div class="version-actions"><button id="startShort" class="version-start" type="button">开始快速版 →</button><button id="restartShort" class="version-restart" type="button" hidden>重新作答</button></div>
+  <p class="version-progress" id="statusShort">尚未开始 · 进度保存在本机</p>
+ </article>
+ <article class="version-card version-full">
+  <div class="version-card-top"><span class="version-flag">FULL · 深入探索</span><span class="version-duration">约 25 分钟</span></div>
+  <h3>153题完整版 <span>详细报告</span></h3>
+  <p class="version-description">深入探索十五个细分维度，获得更完整的中文结果报告。</p>
+  <div class="version-points"><span>153 道题</span><span>15 个维度</span><span>参考分布图</span></div>
+  <div class="version-actions"><button id="startFull" class="version-start" type="button">开始完整版 →</button><button id="restartFull" class="version-restart" type="button" hidden>重新作答</button></div>
+  <p class="version-progress" id="statusFull">尚未开始 · 进度保存在本机</p>
+ </article>
+</div>
+
 <div class="intro-strip"><div class="intro-part"><span class="intro-icon" aria-hidden="true">①</span><div><strong>按真实状态选择</strong><p>想想自己平时的样子，而非理想中的自己。</p></div></div><div class="intro-part"><span class="intro-icon" aria-hidden="true">②</span><div><strong>同意在左，不同意在右</strong><p>绿色为同意，紫色为不同意，中间为中立。</p></div></div><div class="intro-part"><span class="intro-icon" aria-hidden="true">③</span><div><strong>随时暂停，继续作答</strong><p>浏览器允许时会自动保存，也可以手动导出。</p></div></div></div>
 <div class="landing-disclaimer"><strong>使用说明</strong>：本问卷题目参考 TEIQue 情绪智力量表，测评结果仅供个人自我了解，不作为专业心理评估依据。本网页仅供学习交流，未经相关权利人授权不得用于商业用途。</div>
 </section>
 <section id="quiz" hidden>
-<div class="question-title-row" id="questionAnchor"><div class="quiz-heading"><button class="back-home" id="backHome" type="button" aria-label="返回开始页">← 首页</button><h2>问卷题目</h2></div><div class="quiz-tools"><label class="auto-option" for="autoAdvance"><input type="checkbox" id="autoAdvance" checked><span class="toggle-track" aria-hidden="true"></span><span>答后自动跳题</span></label><span id="pageHint">每页 10 道 · 第 1 / 16 页</span></div></div>
+<div class="question-title-row" id="questionAnchor"><div class="quiz-heading"><button class="back-home" id="backHome" type="button" aria-label="返回开始页">← 首页</button><h2 id="quizTitle">问卷题目</h2></div><div class="quiz-tools"><label class="auto-option" for="autoAdvance"><input type="checkbox" id="autoAdvance" checked><span class="toggle-track" aria-hidden="true"></span><span>答后自动跳题</span></label><span id="pageHint">每页 10 道 · 第 1 / 16 页</span></div></div>
 <div class="question-list" id="questions"></div>
-<div class="finish-panel" id="finishPanel" hidden role="status"><div class="finish-mark" aria-hidden="true">✓</div><div class="finish-copy"><strong>全部 153 道题已完成</strong><p>可以检查或修改答案，准备好后再查看你的结果。</p></div><button class="btn primary finish-button" type="button" id="finishReport">查看结果 →</button></div>
+<div class="finish-panel" id="finishPanel" hidden role="status"><div class="finish-mark" aria-hidden="true">✓</div><div class="finish-copy"><strong id="finishTitle">全部 153 道题已完成</strong><p>可以检查或修改答案，准备好后再查看你的结果。</p></div><button class="btn primary finish-button" type="button" id="finishReport">查看结果 →</button></div>
 <div class="nav"><div class="nav-side"><button class="btn" id="prev" type="button">← 上一页</button><button class="btn" id="findMissing" type="button">定位未答题</button></div><div class="pager"><label for="pageSelect">页码</label><select id="pageSelect" aria-label="切换问卷页面"></select><span id="pageCount"></span></div><button class="btn primary" id="next" type="button">下一页 →</button></div>
 <div class="bottom-row"><div class="nav-side"><button class="btn" id="downloadRawCsv" type="button">导出答案</button><button class="btn" id="importBtn" type="button">导入答案</button><input type="file" id="importFile" accept=".csv,text/csv,application/vnd.ms-excel" hidden></div></div>
 </section>
 <section id="report" hidden>
+<section id="shortReport" class="short-report" aria-label="30题快速版结果">
+ <div class="report-masthead short-report-masthead">
+  <div class="report-mast-text"><div class="report-kicker"><span class="report-kicker-dot"></span> PERSONAL INSIGHT REPORT · 30题快速版</div><h2>你的情绪特质画像</h2><p>从总体分数到四个核心因子，看看你的情绪特质呈现出怎样的组合。</p><div class="report-meta-pills"><span>30 道题已完成</span><span>4 个核心因子</span><span>个人结果报告</span></div></div>
+  <div class="report-head-decoration" aria-hidden="true"><div class="dec-ring ring-a"></div><div class="dec-ring ring-b"></div><div class="dec-ring ring-c"></div><div class="dec-center"></div></div>
+ </div>
+ <section class="report-panel percentile-panel short-percentile-panel" id="shortDistribution">
+  <div class="report-section-kicker">01 / SCORE DISTRIBUTION</div>
+  <div class="percentile-section-title"><h3>你的分数与参考位置</h3></div>
+  <div class="percentile-bell-hero">
+    <div class="percentile-summary"><h4>总体情绪智力</h4>
+      <div><span class="small-label">均分</span><div class="percentile-total-raw"><span id="shortGlobalPercentileRaw">—</span><small>/ 7</small></div></div>
+      <div><span class="small-label">参考排名</span><div class="percentile-total-rank"><span id="shortGlobalPercentileValue">—</span></div></div>
+    </div>
+    <div class="percentile-plot"><svg id="shortGlobalBellCurve" viewBox="0 0 760 275" role="img" aria-label="总体情绪智力分数分布及你的分数位置"></svg><p class="bell-caption" id="shortGlobalPercentileInterpretation">横轴 1–7 分 · 虚线标记你的分数</p></div>
+  </div>
+  <h4 class="percentile-factor-header">四个核心因子</h4>
+  <div class="percentile-factor-grid" id="shortFactorResults"></div>
+ </section>
+ <section class="report-panel short-factor-insights" aria-label="因子解读">
+  <div class="report-section-kicker">02 / CORE FACTORS</div>
+  <h3>因子解读</h3>
+  <div class="short-factor-notes" id="shortFactorNotes"></div>
+ </section>
+</section>
+
 <div class="report-masthead" id="reportTop">
   <div class="report-mast-text"><div class="report-kicker"><span class="report-kicker-dot"></span> PERSONAL INSIGHT REPORT · 个人探索报告</div><h2>你的情绪特质画像</h2><p>从一次完整的自我评估出发，观察你与情绪、压力、关系和变化相处的方式。</p><div class="report-meta-pills"><span>153 道题已完成</span><span>4 个核心因子</span><span>15 个细分维度</span></div></div>
   <div class="report-head-decoration" aria-hidden="true"><div class="dec-ring ring-a"></div><div class="dec-ring ring-b"></div><div class="dec-ring ring-c"></div><div class="dec-center"></div></div>
@@ -274,7 +358,16 @@ footer{border-top:1px solid #e2e8eb;padding:25px 0 38px;color:#8895a3;background
 </main><footer><div class="shell footer-inner"><div><div class="footer-strong">情绪特质探索 · 你的个人答题空间</div><div>答题信息保留在当前浏览器，你可以导出原始答案，或打印保存个人报告。</div></div><div class="footer-links">本地运行 · 无账号 · 无数据上传</div></div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
-const questions=["我通常能够控制别人的行为。","我平时不太留意别人的情绪。","接触到新奇的信息后，我常常很难迅速平静下来。","面对机会时，我更容易看到其中的困难，而不是在困难中发现机会。","总体来说，我经常往坏处想。","回想过去，我没有多少快乐的回忆。","我能轻松理解别人的需求和期待。","我通常相信自己的人生会一帆风顺。","我经常弄不清自己究竟是什么情绪。","我不太擅长与人交往。","即使想表达对别人的爱，我也常常说不出口。","别人认为我很懂得放松自己。","我很少想起以前的朋友。","我能很自然地告诉别人，他们对我有多重要。","通常要有一定的压力，我才会认真努力地工作。","我常常参与一些事情，事后却又想抽身。","我很容易看出别人的感受，就像读一本摊开的书一样。","我经常能够影响别人的情绪。","我通常很难让正在生气的人平静下来。","我常常觉得家里的事情不受自己掌控。","我通常期待事情会有好结果。","有人告诉过我，他们很欣赏我的正直。","我真的不喜欢听朋友诉苦。","我通常能设身处地地体会别人的情绪。","我觉得自己有很多弱点。","我很难放下已经熟悉并喜欢的事物。","我总能找到方式表达自己对别人的感情。","我认为自己有不少优点。","我做事常常急于行动，没有事先好好计划。","即使面对知心朋友，我也很难说出内心的感受。","我觉得自己做得不如大多数人好。","我总是不太确定自己究竟是什么感受。","我通常能把心里的情绪表达出来。","当我不同意别人的看法时，通常能够坦然说出来。","我经常很难保持做事的动力。","我知道怎样让自己摆脱不好的情绪。","总体来说，我很难用语言描述自己的感受。","听到别人遭遇不幸时，我很难不感到难过。","遇到让我惊讶的事情，我很难不去反复想它。","我经常停下来想一想自己此刻的感受。","看见半杯水时，我更容易想到“只剩半杯”，而不是“还有半杯”。","我经常很难从别人的角度看问题。","比起带头，我更习惯跟随别人。","亲近的人经常抱怨我对他们不公平。","很多时候，我弄不清自己正在经历什么情绪。","即使我想，也很难影响别人的情绪。","如果我嫉妒一个人，就很难友善地对待对方。","有时候，别人觉得自在的场合却会让我感到紧张。","我很难对别人的困境产生同情。","我曾经把别人的工作成果说成是自己的功劳。","总体来说，我能够很好地应对变化。","我似乎完全不擅长调节别人的情绪。","我总能找到坚持下去、不半途而废的理由。","即使事情不太重要，我也会尽量把它做好。","做错事时，我通常会承担责任。","我很容易改变主意。","和别人争论时，我往往只看得到自己的观点。","我相信事情最终总会顺利解决。","与别人意见不合时，我通常选择沉默，以免把矛盾闹大。","只要我想，就能轻易让别人不开心。","我觉得自己是个冷静的人。","我常常觉得很难向亲近的人表达爱意。","我有很多理由相信，人生中最糟糕的事情总会发生。","我经常很难把自己的意思说清楚。","我不介意经常改变日常生活的安排。","我觉得很多人都比我更受欢迎。","亲近的人很少抱怨我对待他们的方式。","我通常很难表达出自己想表达的情绪。","我通常能适应新的环境。","我常常觉得很难根据情况调整自己的生活方式。","我认为自己很善于谈判。","我能很好地与别人交往。","总体来说，我是个很有干劲的人。","我小时候曾经偷过东西。","总体来说，我对自己的生活感到满意。","在特别高兴的时候，我有时也很难控制自己。","有时候，我似乎不费多少力气就能把工作做好。","做出决定后，我通常确信自己的决定是对的。","如果我和一位不认识的异性约会，我觉得对方会对我的外貌失望。","当我需要为了身边的人而调整自己的行为时，通常会觉得很难。","总体来说，我很容易和别人打成一片。","我会设法调整自己承受的压力，避免过度紧张。","我不觉得自己是个没用的人。","我通常很难调节自己的情绪。","面对许多难题时，我都能保持冷静、沉着应对。","只要我想，就能轻易惹别人生气。","总体来说，我喜欢自己。","我相信自己有很多长处。","我通常不觉得生活是快乐的。","和别人争吵后，我通常能很快平静下来。","即使特别兴奋、开心，我也能保持冷静。","别人心情不好时，我通常不太会安慰他们。","我通常能妥善处理冲突和纠纷。","我永远不会把娱乐放在工作或事业之前。","我能轻松站在别人的立场上看问题。","为了不惹麻烦，我必须花很大力气克制自己。","我很容易找到合适的词语来形容自己的感受。","我相信自己未来的大部分日子都会过得快乐。","我是一个普通的人。","我很容易失去自我控制。","我经常努力摆脱消极的想法，寻找事情积极的一面。","我不喜欢提前做计划。","只要观察一个人，我通常就能知道对方的感受。","我觉得生活是美好的。","受到惊吓后，我通常能很快平静下来。","我希望把所有事情都掌握在自己手中。","我经常觉得很难改变别人的看法。","一般来说，我很擅长与人聊天。","对我来说，控制自己的冲动并不难。","我真的不喜欢自己的身材。","我通常能够把话说得清楚、得体。","总体来说，我不满意自己应对紧张情绪的方式。","很多时候，我很清楚自己为什么会有某种感受。","遇到让我吃惊的事，我很难平静下来。","总体来说，我认为自己坚强而自信。","总体来说，我不是一个快乐的人。","即使有人冒犯我，我通常也能保持冷静。","大多数我做得好的事情，都需要我付出很多努力。","我从来不会为了安慰别人而说善意的谎言。","即使是亲近的人，我也很难和他们建立深厚的联系。","做决定之前，我会权衡各种利弊。","别人需要安慰时，我往往不知道怎样才能让对方好受一些。","我经常觉得很难改变自己的态度和看法。","别人说我很少谈起自己的感受。","总体来说，我对自己与亲近之人的关系感到满意。","当情绪刚刚出现时，我就能察觉到它。","总体来说，我更愿意把别人的利益放在自己的利益之前。","大多数日子里，我都觉得活着是一件快乐的事。","哪怕只做好一件小事，我也会感到很满足。","与所有亲朋好友保持良好关系，对我来说很重要。","我经常会想到令人开心的事情。","我和亲近的人经常发生激烈争论。","我能轻松用语言表达自己的情绪。","我觉得生活中很难找到乐趣。","我经常能够影响别人。","承受压力时，我往往会失去冷静。","我经常觉得很难改变自己的行为方式。","别人通常很尊重我。","别人说我很容易紧张。","只要我愿意，通常都能找到办法调节自己的情绪。","我相信自己会成为一名成功的销售人员。","我很容易对正在做的事情失去兴趣。","总体来说，我是个习惯按固定方式生活的人。","即使面对很有地位的人，我通常也会坚持表达自己的观点。","我认为自己是个能灵活应变的人。","通常要有很多外在激励，我才能尽全力做好事情。","即使正在和别人争论，我也常能理解并接受对方的观点。","总体来说，我能应对压力。","我会尽量避开那些可能给我带来压力的人。","我经常只顾一时痛快，没有考虑后果。","即使知道自己是对的，我也倾向于让步。","我常常觉得工作上的事情不受自己掌控。","在这份问卷中，我并不是每一道题都百分之百诚实作答。"];
+const fullQuestions=["我通常能够控制别人的行为。","我平时不太留意别人的情绪。","接触到新奇的信息后，我常常很难迅速平静下来。","面对机会时，我更容易看到其中的困难，而不是在困难中发现机会。","总体来说，我经常往坏处想。","回想过去，我没有多少快乐的回忆。","我能轻松理解别人的需求和期待。","我通常相信自己的人生会一帆风顺。","我经常弄不清自己究竟是什么情绪。","我不太擅长与人交往。","即使想表达对别人的爱，我也常常说不出口。","别人认为我很懂得放松自己。","我很少想起以前的朋友。","我能很自然地告诉别人，他们对我有多重要。","通常要有一定的压力，我才会认真努力地工作。","我常常参与一些事情，事后却又想抽身。","我很容易看出别人的感受，就像读一本摊开的书一样。","我经常能够影响别人的情绪。","我通常很难让正在生气的人平静下来。","我常常觉得家里的事情不受自己掌控。","我通常期待事情会有好结果。","有人告诉过我，他们很欣赏我的正直。","我真的不喜欢听朋友诉苦。","我通常能设身处地地体会别人的情绪。","我觉得自己有很多弱点。","我很难放下已经熟悉并喜欢的事物。","我总能找到方式表达自己对别人的感情。","我认为自己有不少优点。","我做事常常急于行动，没有事先好好计划。","即使面对知心朋友，我也很难说出内心的感受。","我觉得自己做得不如大多数人好。","我总是不太确定自己究竟是什么感受。","我通常能把心里的情绪表达出来。","当我不同意别人的看法时，通常能够坦然说出来。","我经常很难保持做事的动力。","我知道怎样让自己摆脱不好的情绪。","总体来说，我很难用语言描述自己的感受。","听到别人遭遇不幸时，我很难不感到难过。","遇到让我惊讶的事情，我很难不去反复想它。","我经常停下来想一想自己此刻的感受。","看见半杯水时，我更容易想到“只剩半杯”，而不是“还有半杯”。","我经常很难从别人的角度看问题。","比起带头，我更习惯跟随别人。","亲近的人经常抱怨我对他们不公平。","很多时候，我弄不清自己正在经历什么情绪。","即使我想，也很难影响别人的情绪。","如果我嫉妒一个人，就很难友善地对待对方。","有时候，别人觉得自在的场合却会让我感到紧张。","我很难对别人的困境产生同情。","我曾经把别人的工作成果说成是自己的功劳。","总体来说，我能够很好地应对变化。","我似乎完全不擅长调节别人的情绪。","我总能找到坚持下去、不半途而废的理由。","即使事情不太重要，我也会尽量把它做好。","做错事时，我通常会承担责任。","我很容易改变主意。","和别人争论时，我往往只看得到自己的观点。","我相信事情最终总会顺利解决。","与别人意见不合时，我通常选择沉默，以免把矛盾闹大。","只要我想，就能轻易让别人不开心。","我觉得自己是个冷静的人。","我常常觉得很难向亲近的人表达爱意。","我有很多理由相信，人生中最糟糕的事情总会发生。","我经常很难把自己的意思说清楚。","我不介意经常改变日常生活的安排。","我觉得很多人都比我更受欢迎。","亲近的人很少抱怨我对待他们的方式。","我通常很难表达出自己想表达的情绪。","我通常能适应新的环境。","我常常觉得很难根据情况调整自己的生活方式。","我认为自己很善于谈判。","我能很好地与别人交往。","总体来说，我是个很有干劲的人。","我小时候曾经偷过东西。","总体来说，我对自己的生活感到满意。","在特别高兴的时候，我有时也很难控制自己。","有时候，我似乎不费多少力气就能把工作做好。","做出决定后，我通常确信自己的决定是对的。","如果我和一位不认识的异性约会，我觉得对方会对我的外貌失望。","当我需要为了身边的人而调整自己的行为时，通常会觉得很难。","总体来说，我很容易和别人打成一片。","我会设法调整自己承受的压力，避免过度紧张。","我不觉得自己是个没用的人。","我通常很难调节自己的情绪。","面对许多难题时，我都能保持冷静、沉着应对。","只要我想，就能轻易惹别人生气。","总体来说，我喜欢自己。","我相信自己有很多长处。","我通常不觉得生活是快乐的。","和别人争吵后，我通常能很快平静下来。","即使特别兴奋、开心，我也能保持冷静。","别人心情不好时，我通常不太会安慰他们。","我通常能妥善处理冲突和纠纷。","我永远不会把娱乐放在工作或事业之前。","我能轻松站在别人的立场上看问题。","为了不惹麻烦，我必须花很大力气克制自己。","我很容易找到合适的词语来形容自己的感受。","我相信自己未来的大部分日子都会过得快乐。","我是一个普通的人。","我很容易失去自我控制。","我经常努力摆脱消极的想法，寻找事情积极的一面。","我不喜欢提前做计划。","只要观察一个人，我通常就能知道对方的感受。","我觉得生活是美好的。","受到惊吓后，我通常能很快平静下来。","我希望把所有事情都掌握在自己手中。","我经常觉得很难改变别人的看法。","一般来说，我很擅长与人聊天。","对我来说，控制自己的冲动并不难。","我真的不喜欢自己的身材。","我通常能够把话说得清楚、得体。","总体来说，我不满意自己应对紧张情绪的方式。","很多时候，我很清楚自己为什么会有某种感受。","遇到让我吃惊的事，我很难平静下来。","总体来说，我认为自己坚强而自信。","总体来说，我不是一个快乐的人。","即使有人冒犯我，我通常也能保持冷静。","大多数我做得好的事情，都需要我付出很多努力。","我从来不会为了安慰别人而说善意的谎言。","即使是亲近的人，我也很难和他们建立深厚的联系。","做决定之前，我会权衡各种利弊。","别人需要安慰时，我往往不知道怎样才能让对方好受一些。","我经常觉得很难改变自己的态度和看法。","别人说我很少谈起自己的感受。","总体来说，我对自己与亲近之人的关系感到满意。","当情绪刚刚出现时，我就能察觉到它。","总体来说，我更愿意把别人的利益放在自己的利益之前。","大多数日子里，我都觉得活着是一件快乐的事。","哪怕只做好一件小事，我也会感到很满足。","与所有亲朋好友保持良好关系，对我来说很重要。","我经常会想到令人开心的事情。","我和亲近的人经常发生激烈争论。","我能轻松用语言表达自己的情绪。","我觉得生活中很难找到乐趣。","我经常能够影响别人。","承受压力时，我往往会失去冷静。","我经常觉得很难改变自己的行为方式。","别人通常很尊重我。","别人说我很容易紧张。","只要我愿意，通常都能找到办法调节自己的情绪。","我相信自己会成为一名成功的销售人员。","我很容易对正在做的事情失去兴趣。","总体来说，我是个习惯按固定方式生活的人。","即使面对很有地位的人，我通常也会坚持表达自己的观点。","我认为自己是个能灵活应变的人。","通常要有很多外在激励，我才能尽全力做好事情。","即使正在和别人争论，我也常能理解并接受对方的观点。","总体来说，我能应对压力。","我会尽量避开那些可能给我带来压力的人。","我经常只顾一时痛快，没有考虑后果。","即使知道自己是对的，我也倾向于让步。","我常常觉得工作上的事情不受自己掌控。","在这份问卷中，我并不是每一道题都百分之百诚实作答。"];
+
+// Short Form v1.50: item order follows the published 30-item instrument.
+// All but item 10 reuse Chinese wording already present in the supplied long-form questionnaire.
+const shortQuestionSources=[133,42,73,84,134,72,56,45,28,null,18,5,44,70,148,62,24,35,140,75,71,16,40,88,151,46,58,120,69,12];
+const shortQuestions=shortQuestionSources.map(n=>n?fullQuestions[n-1]:'我经常很难维护自己的正当权益。');
+const SHORT_REVERSE=new Set([2,4,5,7,8,10,12,13,14,16,18,22,25,26,28]);
+const SHORT_FACTOR_ITEMS={幸福感:[5,9,12,20,24,27],自我控制:[4,7,15,19,22,30],情绪性:[1,2,8,13,16,17,23,28],社交性:[6,10,11,21,25,26]};
+let questions=fullQuestions;
+
 const scoringKey=[{"number":1,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":2,"facet":"情绪知觉","factor":"情绪性","direction":"-","code":"PER"},{"number":3,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":4,"facet":"乐观","factor":"幸福感","direction":"-","code":"OPT"},{"number":5,"facet":"乐观","factor":"幸福感","direction":"-","code":"OPT"},{"number":6,"facet":"快乐","factor":"幸福感","direction":"-","code":"HAP"},{"number":7,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":8,"facet":"乐观","factor":"幸福感","direction":"+","code":"OPT"},{"number":9,"facet":"情绪知觉","factor":"情绪性","direction":"-","code":"PER"},{"number":10,"facet":"社会觉察","factor":"社交性","direction":"-","code":"SOC"},{"number":11,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":12,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":13,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":14,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":15,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":16,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":17,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":18,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":19,"facet":"他人情绪管理","factor":"社交性","direction":"-","code":"MAN"},{"number":20,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":21,"facet":"乐观","factor":"幸福感","direction":"+","code":"OPT"},{"number":22,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":23,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":24,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":25,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":26,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":27,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":28,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":29,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":30,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":31,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":32,"facet":"情绪知觉","factor":"情绪性","direction":"-","code":"PER"},{"number":33,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":34,"facet":"自信表达","factor":"社交性","direction":"+","code":"ASS"},{"number":35,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":36,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":37,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":38,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":39,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":40,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":41,"facet":"乐观","factor":"幸福感","direction":"-","code":"OPT"},{"number":42,"facet":"共情","factor":"情绪性","direction":"-","code":"EMP"},{"number":43,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":44,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":45,"facet":"情绪知觉","factor":"情绪性","direction":"-","code":"PER"},{"number":46,"facet":"他人情绪管理","factor":"社交性","direction":"-","code":"MAN"},{"number":47,"facet":"社会觉察","factor":"社交性","direction":"-","code":"SOC"},{"number":48,"facet":"压力管理","factor":"自我控制","direction":"-","code":"STR"},{"number":49,"facet":"共情","factor":"情绪性","direction":"-","code":"EMP"},{"number":50,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":51,"facet":"适应能力","factor":"独立维度","direction":"+","code":"ADA"},{"number":52,"facet":"他人情绪管理","factor":"社交性","direction":"-","code":"MAN"},{"number":53,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":54,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":55,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":56,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":57,"facet":"共情","factor":"情绪性","direction":"-","code":"EMP"},{"number":58,"facet":"乐观","factor":"幸福感","direction":"+","code":"OPT"},{"number":59,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":60,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":61,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":62,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":63,"facet":"乐观","factor":"幸福感","direction":"-","code":"OPT"},{"number":64,"facet":"社会觉察","factor":"社交性","direction":"-","code":"SOC"},{"number":65,"facet":"适应能力","factor":"独立维度","direction":"+","code":"ADA"},{"number":66,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":67,"facet":"人际关系","factor":"情绪性","direction":"+","code":"REL"},{"number":68,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":69,"facet":"适应能力","factor":"独立维度","direction":"+","code":"ADA"},{"number":70,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":71,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":72,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":73,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":74,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":75,"facet":"快乐","factor":"幸福感","direction":"+","code":"HAP"},{"number":76,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":77,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":78,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":79,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":80,"facet":"社会觉察","factor":"社交性","direction":"-","code":"SOC"},{"number":81,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":82,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":83,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":84,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":85,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":86,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":87,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":88,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":89,"facet":"快乐","factor":"幸福感","direction":"-","code":"HAP"},{"number":90,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":91,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":92,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":93,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":94,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":95,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":96,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":97,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":98,"facet":"乐观","factor":"幸福感","direction":"+","code":"OPT"},{"number":99,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":100,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":101,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":102,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":103,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":104,"facet":"快乐","factor":"幸福感","direction":"+","code":"HAP"},{"number":105,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":106,"facet":"自信表达","factor":"社交性","direction":"+","code":"ASS"},{"number":107,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":108,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":109,"facet":"冲动控制","factor":"自我控制","direction":"+","code":"IMP"},{"number":110,"facet":"自尊","factor":"幸福感","direction":"-","code":"EST"},{"number":111,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":112,"facet":"压力管理","factor":"自我控制","direction":"-","code":"STR"},{"number":113,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":114,"facet":"情绪调节","factor":"自我控制","direction":"-","code":"ERG"},{"number":115,"facet":"自信表达","factor":"社交性","direction":"+","code":"ASS"},{"number":116,"facet":"快乐","factor":"幸福感","direction":"-","code":"HAP"},{"number":117,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":118,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":119,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":120,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":121,"facet":"冲动控制","factor":"自我控制","direction":"+","code":"IMP"},{"number":122,"facet":"共情","factor":"情绪性","direction":"-","code":"EMP"},{"number":123,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":124,"facet":"情绪表达","factor":"情绪性","direction":"-","code":"EXP"},{"number":125,"facet":"人际关系","factor":"情绪性","direction":"+","code":"REL"},{"number":126,"facet":"情绪知觉","factor":"情绪性","direction":"+","code":"PER"},{"number":127,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"},{"number":128,"facet":"快乐","factor":"幸福感","direction":"+","code":"HAP"},{"number":129,"facet":"自我激励","factor":"独立维度","direction":"+","code":"MOT"},{"number":130,"facet":"人际关系","factor":"情绪性","direction":"+","code":"REL"},{"number":131,"facet":"快乐","factor":"幸福感","direction":"+","code":"HAP"},{"number":132,"facet":"人际关系","factor":"情绪性","direction":"-","code":"REL"},{"number":133,"facet":"情绪表达","factor":"情绪性","direction":"+","code":"EXP"},{"number":134,"facet":"快乐","factor":"幸福感","direction":"-","code":"HAP"},{"number":135,"facet":"他人情绪管理","factor":"社交性","direction":"+","code":"MAN"},{"number":136,"facet":"压力管理","factor":"自我控制","direction":"-","code":"STR"},{"number":137,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":138,"facet":"自尊","factor":"幸福感","direction":"+","code":"EST"},{"number":139,"facet":"压力管理","factor":"自我控制","direction":"-","code":"STR"},{"number":140,"facet":"情绪调节","factor":"自我控制","direction":"+","code":"ERG"},{"number":141,"facet":"社会觉察","factor":"社交性","direction":"+","code":"SOC"},{"number":142,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":143,"facet":"适应能力","factor":"独立维度","direction":"-","code":"ADA"},{"number":144,"facet":"自信表达","factor":"社交性","direction":"+","code":"ASS"},{"number":145,"facet":"适应能力","factor":"独立维度","direction":"+","code":"ADA"},{"number":146,"facet":"自我激励","factor":"独立维度","direction":"-","code":"MOT"},{"number":147,"facet":"共情","factor":"情绪性","direction":"+","code":"EMP"},{"number":148,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":149,"facet":"压力管理","factor":"自我控制","direction":"+","code":"STR"},{"number":150,"facet":"冲动控制","factor":"自我控制","direction":"-","code":"IMP"},{"number":151,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":152,"facet":"自信表达","factor":"社交性","direction":"-","code":"ASS"},{"number":153,"facet":"候选控制题","factor":"不计分","direction":"x","code":"CTRL"}];
 const facetOrder=['乐观','快乐','自尊','情绪调节','冲动控制','压力管理','情绪知觉','情绪表达','人际关系','共情','他人情绪管理','自信表达','社会觉察','适应能力','自我激励'];
 const factorGroups=[{name:'幸福感',facets:['乐观','快乐','自尊']},{name:'自我控制',facets:['情绪调节','冲动控制','压力管理']},{name:'情绪性',facets:['情绪知觉','情绪表达','人际关系','共情']},{name:'社交性',facets:['他人情绪管理','自信表达','社会觉察']}];
@@ -302,19 +395,46 @@ function normPosition(score,name){
   const band=percentile<=30?'偏低':percentile<=70?'平均范围':'偏高';
   return {name,score,mu:n.mu,sd:n.sd,z,exact,percentile,band};
 }
-const pageSize=10,pages=Math.ceil(questions.length/pageSize),keyStore='teiQue_response_153_2026_v2_polished';
+const pageSize=10;
+const STORAGE_KEYS={full:'teiQue_response_153_2026_v2_polished',short:'teiQue_response_30_sf_2026_v1'};
+function loadResponseSet(key,total){try{const v=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(v)&&v.length===total)return v.map(x=>(Number.isInteger(x)&&x>=1&&x<=7)?x:null);}catch(e){}return Array(total).fill(null);}
+const responseSets={full:loadResponseSet(STORAGE_KEYS.full,153),short:loadResponseSet(STORAGE_KEYS.short,30)};
+let activeMode='full',keyStore=STORAGE_KEYS.full,pages=Math.ceil(fullQuestions.length/pageSize);
 const choices=['非常不同意','比较不同意','有点不同意','既不同意也不反对','有点同意','比较同意','非常同意'];
-let answers=Array(153).fill(null),page=0,reportOpen=false,activeScreen='landing';
+let answers=responseSets.full,page=0,reportOpen=false,activeScreen='landing';
 const autoAdvanceStore='teiQue_auto_advance_153_v1';
 let autoAdvanceEnabled=true,autoJumpTimer=null,scrollAnimationFrame=null;
 try{const savedAuto=localStorage.getItem(autoAdvanceStore);if(savedAuto!==null)autoAdvanceEnabled=savedAuto==='true';}catch(e){}
 const el=id=>document.getElementById(id);
-try {const v=JSON.parse(localStorage.getItem(keyStore)||'null');if(Array.isArray(v)&&v.length===153){answers=v.map(x=>(Number.isInteger(x)&&x>=1&&x<=7)?x:null)}}catch(e){}
+function setMode(mode){
+ if(mode!=='short'&&mode!=='full')throw Error('未知问卷版本');
+ cancelAutoJump();activeMode=mode;
+ questions=mode==='short'?shortQuestions:fullQuestions;
+ answers=responseSets[mode];keyStore=STORAGE_KEYS[mode];pages=Math.ceil(questions.length/pageSize);page=0;
+ el('pageSelect').textContent='';
+ for(let p=0;p<pages;p++){const option=document.createElement('option');option.value=p;option.textContent=p+1;el('pageSelect').append(option)}
+ el('quizTitle').textContent=mode==='short'?'30题快速版':'153题完整版';
+ el('finishTitle').textContent=`全部 ${questions.length} 道题已完成`;
+ el('headerVersion').textContent=mode==='short'?'30题快速版':'153题完整版';
+ el('progressBar').setAttribute('aria-valuemax',questions.length);
+ el('report').classList.toggle('short-mode',mode==='short');
+ updateLanding();
+}
+function startMode(mode){setMode(mode);const i=answers.findIndex(a=>a===null);if(i<0)showReport();else view(Math.floor(i/pageSize));}
+function restartMode(mode){setMode(mode);restartQuiz();}
 function toast(s){el('toast').textContent=s;el('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el('toast').classList.remove('show'),2400)}
 function persist(){try{localStorage.setItem(keyStore,JSON.stringify(answers));el('statusText').textContent='已保存于当前浏览器'}catch(e){el('statusText').textContent='浏览器未开放本地存储，请导出备份'}}
 function count(){return answers.filter(x=>x!==null).length}
-function progress(){const n=count();el('progressText').textContent=`已作答 ${n} / 153 · ${Math.round(100*n/153)}%`;el('progressFill').style.width=`${n/153*100}%`;el('progressBar').setAttribute('aria-valuenow',n);el('viewComplete').hidden=(n!==153||activeScreen!=='quiz');el('finishPanel').hidden=(n!==153||activeScreen!=='quiz');updateLanding();}
-function updateLanding(){const n=count();el('startQuiz').textContent=n===153?'查看我的报告　→':n>0?`继续作答（${n}/153）　→`:'开始作答　→';el('landingStatus').textContent=n===153?'所有题目已完成，可查看结果':n>0?`已完成 ${n} 道题，进度保存在本机`:'无需注册 · 答案保留在本机';}
+function progress(){const n=count(),total=questions.length;el('progressText').textContent=`已作答 ${n} / ${total} · ${Math.round(100*n/total)}%`;el('progressFill').style.width=`${n/total*100}%`;el('progressBar').setAttribute('aria-valuenow',n);el('viewComplete').hidden=(n!==total||activeScreen!=='quiz');el('finishPanel').hidden=(n!==total||activeScreen!=='quiz');updateLanding();}
+function updateLanding(){
+ for(const mode of ['short','full']){
+  const total=mode==='short'?30:153,n=responseSets[mode].filter(x=>x!==null).length;
+  const suffix=mode==='short'?'Short':'Full';
+  el('start'+suffix).textContent=n===total?'查看结果 →':n>0?`继续作答（${n}/${total}）→`:`开始${mode==='short'?'快速版':'完整版'} →`;
+  el('status'+suffix).textContent=n===total?'全部完成 · 可查看个人结果':n>0?`已作答 ${n} / ${total} · 进度保存在本机`:'尚未开始 · 进度保存在本机';
+  el('restart'+suffix).hidden=(n===0);
+ }
+}
 function setScreen(name){cancelAutoJump();activeScreen=name;reportOpen=name==='report';el('landing').hidden=name!=='landing';el('quiz').hidden=name!=='quiz';el('report').hidden=name!=='report';el('progressBox').hidden=name!=='quiz';progress();}
 function restartQuiz(){
  const answered=count();
@@ -326,7 +446,7 @@ function restartQuiz(){
  view(0);
  toast('已开始全新作答');
 }
-function home(){setScreen('landing');window.scrollTo({top:0,behavior:'instant'});}
+function home(){setScreen('landing');el('headerVersion').textContent='30 / 153 题双版本';window.scrollTo({top:0,behavior:'instant'});}
 function view(p){page=Math.max(0,Math.min(pages-1,p));setScreen('quiz');render();window.scrollTo({top:0,behavior:'instant'});const openedPage=page;requestAnimationFrame(()=>{if(activeScreen==='quiz'&&page===openedPage)window.scrollTo({top:0,behavior:'instant'});});}
 function cancelAutoJump(){if(autoJumpTimer!==null){clearTimeout(autoJumpTimer);autoJumpTimer=null;}if(scrollAnimationFrame!==null){cancelAnimationFrame(scrollAnimationFrame);scrollAnimationFrame=null;}}
 // Keep the *seven choice circles* at the identical viewport Y after each new answer.
@@ -363,16 +483,16 @@ function alignChoiceRows(nextIndex,previousTop){
  }
  scrollAnimationFrame=requestAnimationFrame(tick);
 }
-function nextUnansweredAfter(index){const start=page*pageSize,end=Math.min(153,start+pageSize);
+function nextUnansweredAfter(index){const start=page*pageSize,end=Math.min(questions.length,start+pageSize);
   for(let i=index+1;i<end;i++)if(answers[i]===null)return i;
   for(let i=start;i<=index;i++)if(answers[i]===null)return i;
-  for(let i=end;i<153;i++)if(answers[i]===null)return i;
+  for(let i=end;i<questions.length;i++)if(answers[i]===null)return i;
   for(let i=0;i<start;i++)if(answers[i]===null)return i;
   return -1;
 }
 function scheduleAutoAdvance(index,wasAnswered){cancelAutoJump();if(activeScreen!=='quiz'||wasAnswered)return;
  if(!autoAdvanceEnabled)return;
- if(count()===153){
+ if(count()===questions.length){
   // All questions answered: show the manual report buttons in normal flow.
   // No auto-scrolling, no extra space, and no forced alignment to the submit area.
   return;
@@ -390,9 +510,9 @@ function scheduleAutoAdvance(index,wasAnswered){cancelAutoJump();if(activeScreen
  const previousTop=choiceRowTop(index);
  alignChoiceRows(nextIndex,previousTop);
 }
-function render(){const area=el('questions');area.textContent='';for(let i=page*pageSize;i<Math.min(153,(page+1)*pageSize);i++){
+function render(){const area=el('questions');area.textContent='';for(let i=page*pageSize;i<Math.min(questions.length,(page+1)*pageSize);i++){
  const section=document.createElement('section');section.className='question'+(answers[i]!==null?' answered':'');section.id='question-'+(i+1);
- const meta=document.createElement('div');meta.className='qmeta';meta.innerHTML='<span>第 '+(i+1)+' / 153 题</span><span class="done">✓ 已作答</span>';
+ const meta=document.createElement('div');meta.className='qmeta';meta.innerHTML='<span>第 '+(i+1)+' / '+questions.length+' 题</span><span class="done">✓ 已作答</span>';
  const title=document.createElement('h2');title.className='qtext';title.id='question-title-'+i;title.textContent=questions[i];title.tabIndex=-1;
  const scale=document.createElement('div');scale.className='choices';scale.setAttribute('role','radiogroup');scale.setAttribute('aria-labelledby',title.id);
  for(let v=7;v>=1;v--){
@@ -543,13 +663,21 @@ function drawScoreBell(svg,position,accent='#279780',compact=false){
     ${axisTicks}${labels}`;
   svg.setAttribute('aria-label',`${position.name}：你的分数 ${position.score.toFixed(2)} 分，参考排名前${100-position.percentile}%。横轴是分数，曲线表示正态分布模型的相对密度，深色区域止于你的分数位置。`);
 }
-function renderPercentiles(r){
+function renderPercentiles(r, targets={}){
+  const id={
+    globalValue:targets.globalValue||'globalPercentileValue',
+    globalRaw:targets.globalRaw||'globalPercentileRaw',
+    globalDescription:targets.globalDescription||'globalPercentileInterpretation',
+    globalChart:targets.globalChart||'globalBellCurve',
+    factorArea:targets.factorArea||'factorPercentileCards',
+    factorPrefix:targets.factorPrefix||'factorBell'
+  };
   const global=normPosition(r.overall,'总体');
-  el('globalPercentileValue').textContent=`前${100-global.percentile}%`;
-  el('globalPercentileRaw').textContent=global.score.toFixed(2);
-  el('globalPercentileInterpretation').textContent='横轴 1–7 分 · 虚线标记你的分数';
-  drawScoreBell(el('globalBellCurve'),global,'#279780',false);
-  const area=el('factorPercentileCards');area.textContent='';
+  el(id.globalValue).textContent=`前${100-global.percentile}%`;
+  el(id.globalRaw).textContent=global.score.toFixed(2);
+  el(id.globalDescription).textContent='横轴 1–7 分 · 虚线标记你的分数';
+  drawScoreBell(el(id.globalChart),global,'#279780',false);
+  const area=el(id.factorArea);area.textContent='';
   for(const factor of r.factors){
     const n=normPosition(factor.score,factor.name);
     const accent=reportFactorColors[factor.name]||'#379d88';
@@ -560,7 +688,7 @@ function renderPercentiles(r){
     const rank=reportNode('div','percentile-factor-rank');
     rank.append(reportNode('small','','参考排名'),reportNode('strong','',`前${100-n.percentile}%`));
     const chart=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    chart.id='factorBell-'+n.name;
+    chart.id=id.factorPrefix+'-'+n.name;
     chart.classList.add('percentile-factor-mini');
     chart.setAttribute('role','img');
     drawScoreBell(chart,n,accent,true);
@@ -574,15 +702,45 @@ function renderProfile(r){
  el('overviewScaleFill').style.width=scorePercentage(r.overall)+'%';
  buildWheel(r.facets,r.overall);buildProfileMap(r);buildInsightCards(r);renderPercentiles(r);
 }
-function showReport(){
- if(count()!==153){findMissing();toast('全部答完后才能生成报告');return;}
- const r=calculate();setScreen('report');renderProfile(r);renderQuality();window.scrollTo({top:0,behavior:'instant'});
+
+function calculateShort(){
+ if(activeMode!=='short'||count()!==30)return null;
+ const adjusted=answers.map((raw,i)=>SHORT_REVERSE.has(i+1)?8-raw:raw);
+ const average=values=>values.reduce((sum,n)=>sum+n,0)/values.length;
+ const factors=Object.entries(SHORT_FACTOR_ITEMS).map(([name,items])=>({name,count:items.length,score:average(items.map(n=>adjusted[n-1]))}));
+ return {overall:average(adjusted),factors,adjusted};
+}
+function renderShortProfile(result){
+  renderPercentiles(result,{
+    globalValue:'shortGlobalPercentileValue',
+    globalRaw:'shortGlobalPercentileRaw',
+    globalDescription:'shortGlobalPercentileInterpretation',
+    globalChart:'shortGlobalBellCurve',
+    factorArea:'shortFactorResults',
+    factorPrefix:'shortFactorBell'
+  });
+  const notes=el('shortFactorNotes');notes.textContent='';
+  for(const factor of result.factors){
+    const card=reportNode('article','short-factor-note');
+    card.style.setProperty('--factor-accent',reportFactorColors[factor.name]);
+    const heading=reportNode('div','short-factor-note-title');
+    heading.append(reportNode('h4','',factor.name),reportNode('strong','',factor.score.toFixed(2)+' / 7'));
+    card.append(heading,reportNode('p','',traitIntroductions[factor.name].text));
+    notes.append(card);
+  }
 }
 
-function payload(){return {title:'TEIQue 153道题：通顺简体中文版',answered:count(),total:153,completed:count()===153,answers:questions.map((question,i)=>({number:i+1,question,choice:answers[i],label:answers[i]===null?'':choices[answers[i]-1]}))}}
+function showReport(){
+ if(count()!==questions.length){findMissing();toast('全部答完后才能生成报告');return;}
+ if(activeMode==='short'){const result=calculateShort();setScreen('report');renderShortProfile(result);}
+ else{const result=calculate();setScreen('report');renderProfile(result);renderQuality();}
+ window.scrollTo({top:0,behavior:'instant'});
+}
+
+function payload(){return {title:`TEIQue ${questions.length}道题：简体中文版`,answered:count(),total:questions.length,completed:count()===questions.length,answers:questions.map((question,i)=>({number:i+1,question,choice:answers[i],label:answers[i]===null?'':choices[answers[i]-1]}))}}
 function csvText(rows){return '\ufeff'+rows.map(row=>row.map(c=>'"'+String(c??'').replaceAll('"','""')+'"').join(',')).join('\r\n')}
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-function rawCsv(){const rows=[['题号','原题','选项分值(1-7)','选项描述'],...payload().answers.map(x=>[x.number,x.question,x.choice??'',x.label])];download('TEIQue_作答结果.csv',csvText(rows),'text/csv;charset=utf-8');toast('已导出原始答案')}
+function rawCsv(){const rows=[['题号','原题','选项分值(1-7)','选项描述'],...payload().answers.map(x=>[x.number,x.question,x.choice??'',x.label])];download(`TEIQue_${questions.length}题_答案.csv`,csvText(rows),'text/csv;charset=utf-8');toast('已导出原始答案')}
 function parseCsvRecords(text){
  const src=String(text).replace(/^\ufeff/,'');
  const rows=[];let row=[],field='',quoted=false,closed=false,started=false;
@@ -626,30 +784,28 @@ function importAnswers(text){
    if(item>=0&&raw>=0&&item!==raw){headerIndex=i;indexCol=item;rawCol=raw;break}
   }
   if(headerIndex<0)throw new Error('没有找到“题号”和“原始分值/选项分值”列；评分列不能用于恢复答案');
-  const imported=Array(153).fill(null),seen=new Set();
+  const total=questions.length,imported=Array(total).fill(null),seen=new Set();
   for(let i=headerIndex+1;i<rows.length;i++){
    const row=rows[i];
    const idtext=String(row[indexCol]??'').trim();
    if(!/^\d+$/.test(idtext))continue; // ignore score summary and dimension tables
    const id=Number(idtext);
-   if(id<1||id>153)continue;
+   if(id<1)continue;if(id>total&&id<=153)throw new Error('答案文件属于其他题数的问卷，请切换对应版本导入');if(id>total)continue;
    if(seen.has(id))throw new Error('题号 '+id+' 重复，无法确定原始答案');
    const raw=String(row[rawCol]??'').trim();
    if(raw!==''&&!/^[1-7]$/.test(raw))throw new Error('第 '+id+' 题的原始答案不在 1–7 范围内');
    seen.add(id);imported[id-1]=raw===''?null:Number(raw);
-   if(seen.size===153)break; // everything following may be computed scores
   }
-  if(seen.size!==153)throw new Error('只识别到 '+seen.size+' 道题；需要含全部 153 个题号的答案文件');
-  cancelAutoJump();answers=imported;persist();view(0);
-  toast('已导入 '+count()+' / 153 道原始答案，文件中的评分均已忽略');
+  if(seen.size!==total)throw new Error('只识别到 '+seen.size+' 道题；当前版本需要全部 '+total+' 个题号的答案文件');
+  cancelAutoJump();answers.splice(0,answers.length,...imported);persist();view(0);
+  toast('已导入 '+count()+' / '+total+' 道原始答案，文件中的评分均已忽略');
   return true;
  }catch(e){toast('导入失败：'+e.message);return false;}
 }
-for(let p=0;p<pages;p++){const o=document.createElement('option');o.value=p;o.textContent=p+1;el('pageSelect').append(o)}
 el('autoAdvance').checked=autoAdvanceEnabled;
 el('autoAdvance').onchange=e=>{autoAdvanceEnabled=e.target.checked;cancelAutoJump();try{localStorage.setItem(autoAdvanceStore,String(autoAdvanceEnabled));}catch(err){}};
 el('prev').onclick=()=>view(Math.max(0,page-1));el('next').onclick=()=>page===pages-1?showReport():view(page+1);el('findMissing').onclick=findMissing;el('pageSelect').onchange=e=>view(Number(e.target.value));
-el('downloadRawCsv').onclick=rawCsv;el('printReport').onclick=()=>print();el('returnQuiz').onclick=()=>view(pages-1);el('reportHome').onclick=home;el('backHome').onclick=home;el('viewComplete').onclick=showReport;el('finishReport').onclick=showReport;el('startQuiz').onclick=()=>{const i=answers.findIndex(a=>a===null);if(i<0){showReport();return;}view(Math.floor(i/pageSize));};el('restartQuiz').onclick=restartQuiz;
+el('downloadRawCsv').onclick=rawCsv;el('printReport').onclick=()=>print();el('returnQuiz').onclick=()=>view(pages-1);el('reportHome').onclick=home;el('backHome').onclick=home;el('viewComplete').onclick=showReport;el('finishReport').onclick=showReport;el('startShort').onclick=()=>startMode('short');el('startFull').onclick=()=>startMode('full');el('restartShort').onclick=()=>restartMode('short');el('restartFull').onclick=()=>restartMode('full');
 el('importBtn').onclick=()=>el('importFile').click();el('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(!/\.csv$/i.test(f.name))throw new Error('请选择表格文件');importAnswers(await f.text());}catch(err){toast('导入失败：'+err.message);}finally{e.target.value='';}};
-render();setScreen('landing');
+setMode('full');render();setScreen('landing');el('headerVersion').textContent='30 / 153 题双版本';
 </script></body></html>
