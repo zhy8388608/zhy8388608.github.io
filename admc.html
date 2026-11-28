@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f5f6f9">
+<title>决策力测评 · A-DMC 中文版</title><meta name="description" content="完整中文成人决策能力问卷。134 道正式题、六维度测评报告。">
+<style>
+:root{--bg:#f5f6f9;--surface:#fff;--ink:#182337;--muted:#667487;--subtle:#8793a4;--line:#e0e5ee;--blue:#2758df;--blue-dark:#1641b5;--blue-pale:#eef3ff;--navy:#192d55;--accent:#f5c96e;--shadow:0 12px 36px rgba(24,42,76,.06);--focus:#3169ed;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6795ff;outline-offset:3px}a{color:var(--blue-dark)}[hidden]{display:none!important}.shell{width:min(1110px,calc(100% - 56px));margin:0 auto}.header{background:#fff;border-bottom:1px solid var(--line)}.h-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{border:0;padding:0;background:none;display:flex;align-items:center;text-align:left;gap:13px;color:var(--ink)}.brand-mark{width:39px;height:39px;background:#2657de;border-radius:11px;position:relative;display:grid;place-items:center;overflow:hidden}.brand-mark span{position:absolute;background:#fff;width:5px;height:27px;border-radius:1px;transform:rotate(34deg);left:10px;top:7px}.brand-mark span:nth-child(2){left:19px;height:19px;top:13px;opacity:.8}.brand-mark span:nth-child(3){left:27px;height:11px;top:19px;opacity:.65}.brand-text strong{font-size:20px;font-weight:850;letter-spacing:-.8px;line-height:1;display:block}.brand-text small{display:block;font-size:12px;color:var(--muted);font-weight:620;margin-top:5px;letter-spacing:.03em}.head-right{display:flex;align-items:center;gap:14px}.save-status{font-size:14px;color:var(--muted)}.tag{font-size:13px;color:#354b74;border:1px solid #e1e7f0;padding:7px 13px;border-radius:999px;background:#f8faff;font-weight:700;white-space:nowrap}.tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#28a37d;margin-right:6px;vertical-align:1px}
+main{padding:36px 0 65px;min-height:calc(100vh - 196px)}.hero{background:#fff;border:1px solid var(--line);border-radius:27px;min-height:440px;display:grid;grid-template-columns:1.22fr .88fr;overflow:hidden;box-shadow:var(--shadow)}.hero-copy{padding:43px 48px;display:flex;flex-direction:column;justify-content:center;min-width:0}.eyebrow{display:flex;align-items:center;gap:8px;color:#526b9b;font-size:12px;font-weight:780;letter-spacing:.105em;line-height:1.5}.eyebrow-dot{background:var(--blue);height:9px;width:9px;border-radius:3px}.hero h1{font-size:clamp(47px,6.1vw,76px);letter-spacing:-.082em;line-height:1.14;font-weight:860;margin:21px 0 14px}.hero h1 span{color:var(--blue)}.hero-lead{font-size:19px;color:#36465f;font-weight:700;line-height:1.65;margin:0 0 9px}.hero-desc{color:var(--muted);font-size:16px;line-height:1.9;max-width:520px;margin:0}.hero-actions{display:flex;gap:17px;align-items:center;margin-top:28px;flex-wrap:wrap}.hero-art{background:radial-gradient(circle at 47% 43%,#2f5295,#192d55 80%);display:grid;place-items:center;overflow:hidden}.hero-art svg{width:100%;height:auto;display:block;max-height:500px}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 35px;background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden}.facts>div{padding:21px 24px 21px 30px;border-right:1px solid var(--line)}.facts>div:last-child{border:0}.facts strong{font-size:33px;font-weight:850;color:#24395f;line-height:1.1;letter-spacing:-.04em;display:block;font-variant-numeric:tabular-nums}.facts strong span{font-weight:650;font-size:15px;color:#60738e;letter-spacing:0}.facts small{font-size:14px;color:var(--muted);display:block;margin-top:8px}.landing-info h2{font-size:23px;margin:0 0 15px;letter-spacing:-.025em}.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.info-grid article{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;min-width:0}.info-icon{width:38px;height:38px;display:grid;place-items:center;background:var(--blue-pale);color:var(--blue);font-size:13px;font-weight:800;border-radius:10px;font-variant-numeric:tabular-nums}.info-grid h3{font-size:18px;margin:13px 0 7px}.info-grid p{font-size:15px;color:var(--muted);margin:0}.landing-tools{margin:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.progressbox{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px #203c6910}.progress-inner{padding:13px 0 12px}.progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress-info{display:flex;align-items:baseline;gap:9px;color:var(--muted);font-size:14px;white-space:nowrap}.progress-info strong{font-size:17px;color:#243a61;font-weight:850;font-variant-numeric:tabular-nums}.separator{display:inline-block;align-self:center;height:14px;width:1px;background:var(--line);margin:0 3px}.progress-controls{display:flex;gap:14px;align-items:center;justify-content:flex-end}.toggle{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px;font-weight:660;color:#4f6080;white-space:nowrap;position:relative}.toggle input{position:absolute;opacity:0;width:42px;height:25px;cursor:pointer;z-index:1;margin:0}.switch{display:inline-block;width:37px;height:22px;border-radius:30px;background:#c5cedb;position:relative;transition:background .15s}.switch:after{content:"";position:absolute;width:16px;height:16px;top:3px;left:3px;background:white;border-radius:99px;box-shadow:0 1px 3px #20384c30;transition:transform .15s}.toggle input:checked+.switch{background:var(--blue)}.toggle input:checked+.switch:after{transform:translateX(15px)}.toggle input:focus-visible+.switch{outline:3px solid #6795ff;outline-offset:3px}.text-btn{border:0;background:none;color:#52658b;font-size:14px;font-weight:700;padding:5px 1px;white-space:nowrap}.text-btn:hover{color:var(--blue)}.track{height:5px;background:#e7ebf3;border-radius:99px;overflow:hidden;margin-top:9px}.track div{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .18s ease}
+.quiz-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}.sidebar{position:sticky;top:104px;border:1px solid var(--line);border-radius:17px;background:#fff;padding:25px 21px;align-self:start}.sidebar-kicker,.section-kicker{font-size:12px;font-weight:790;letter-spacing:.13em;color:#66799b;text-transform:uppercase}.sidebar-pagenum{font-size:43px;font-weight:860;color:#264b9c;font-variant-numeric:tabular-nums;line-height:1;margin:19px 0 11px;letter-spacing:-.07em}.sidebar-pagenum span{font-size:17px;color:#8291a9;letter-spacing:0;font-weight:620}.sidebar h3{font-size:17px;color:#273953;line-height:1.5;margin:10px 0 18px}.sidebar-line{height:1px;background:var(--line);margin:15px 0}.sidebar p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 14px}.sidebar-home{width:100%;margin-top:9px}.quiz-main{min-width:0}.question-title-row{scroll-margin-top:100px;display:flex;align-items:end;justify-content:space-between;gap:16px;margin:2px 0 12px}.question-title-row h2{font-size:29px;line-height:1.24;letter-spacing:-.04em;margin:5px 0 0;font-weight:830}.question-title-row>span{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.help{background:#edf2fc;border:1px solid #dfe7f8;border-radius:12px;color:#526788;padding:14px 18px;margin:12px 0 19px;line-height:1.82;font-size:15px}.help strong{color:#365684;font-weight:800}.question-list{display:grid;gap:16px}.question{padding:26px 30px 27px;background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 4px 17px #24365e06;scroll-margin-top:95px;transition:border-color .17s}.question.answered{border-color:#cddbf8}.qmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;color:#6d7d95;font-size:13px;font-weight:750;letter-spacing:.035em}.qmeta>span:first-child{display:flex;align-items:center;gap:9px}.qmeta>span:first-child:before{content:"";width:4px;height:16px;background:#567ce5;border-radius:4px}.done{visibility:hidden;color:#2e65c9;background:#eff4ff;padding:4px 8px;border-radius:99px;font-weight:700;letter-spacing:0}.question.answered .done{visibility:visible}.qtext{font-size:clamp(17px,2.05vw,20px);font-weight:620;line-height:1.82;white-space:pre-line;color:#24334a;margin:0 0 25px;overflow-wrap:anywhere}.qtext strong{font-weight:790}
+.range-field{border:1px solid #e2e8f2;background:#f8faff;border-radius:15px;padding:17px 19px 18px;min-width:0;margin-top:8px}.range-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:29px;margin-bottom:2px}.range-name{font-size:14px;color:#536887;font-weight:720}.range-value{min-width:65px;min-height:30px;display:grid;place-items:center;border-radius:9px;background:#e8efff;color:#2658d2;padding:4px 11px;font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}.range-field[data-empty="true"] .range-value{background:#edf0f7;color:#8390a3;font-weight:650}.range-track{padding:0 11px;margin:9px 0 0}.slider{display:block;width:100%;height:43px;accent-color:var(--blue);appearance:none;-webkit-appearance:none;background:none;margin:0;cursor:ew-resize;touch-action:pan-y;outline:none;--fill:0%;--range-color:#2758df}.slider::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(to right,var(--range-color) 0%,var(--range-color) var(--fill),#dce3ef var(--fill),#dce3ef 100%)}.slider::-moz-range-track{height:7px;border-radius:99px;background:#dce3ef}.slider::-moz-range-progress{height:7px;border-radius:99px;background:var(--range-color)}.slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;border:4px solid white;border-radius:50%;background:var(--blue);box-shadow:0 0 0 1.5px var(--blue),0 4px 10px #1a47b432;margin-top:-10.5px;transition:box-shadow .12s}.slider::-moz-range-thumb{width:23px;height:23px;border:4px solid white;border-radius:50%;background:var(--blue);box-shadow:0 0 0 1.5px var(--blue),0 4px 10px #1a47b432}.slider:active::-webkit-slider-thumb,.slider:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px #b1c8ff,0 4px 10px #1a47b435}.range-field[data-empty="true"] .slider{--range-color:#dce3ef}.range-field[data-empty="true"] .slider::-webkit-slider-thumb{background:#edf0f6;box-shadow:0 0 0 1.5px #a9b7cf}.range-field[data-empty="true"] .slider::-moz-range-thumb{background:#edf0f6;box-shadow:0 0 0 1.5px #a9b7cf}.ticks{display:flex;justify-content:space-between;gap:0;padding:0 14px;margin-top:-1px;align-items:center}.tick{background:none;border:0;color:#647897;min-width:17px;font-size:13px;font-weight:670;padding:4px 0;touch-action:manipulation;text-align:center;position:relative}.tick:before{content:"";display:block;width:1px;height:6px;margin:0 auto 2px;background:#c4cfdf}.ticks button[data-active="true"]{color:var(--blue);font-weight:850}.range-labels{display:flex;justify-content:space-between;gap:16px;margin:10px 0 0;font-size:14px;font-weight:690;color:#4d6287}.range-labels span:last-child{text-align:right}.cal-label{font-size:15px;font-weight:730;color:#405779;margin:20px 0 9px}.option-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.option-row.center{justify-content:center}.pill{position:relative;min-width:66px;flex:1;display:grid;place-items:center;border:1.5px solid #d8e2f1;border-radius:11px;padding:12px;min-height:48px;color:#465c82;font-weight:720;cursor:pointer;text-align:center;background:#fff;transition:background .12s,border .12s}.pill input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}.pill:has(input:checked){background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 5px 11px #2758df20}.pill:has(input:focus-visible){outline:3px solid #6795ff;outline-offset:2px}.pill:hover{border-color:#7797e8}.bin .pill{flex:1;max-width:none}.tablewrap{overflow-x:auto;border:1px solid #dce3ee;border-radius:12px;margin:0 0 19px}.dvd{width:100%;border-collapse:collapse;text-align:center;min-width:420px;font-size:15px;font-variant-numeric:tabular-nums}.dvd th,.dvd td{padding:12px 9px;border-bottom:1px solid #e2e8f1}.dvd th{background:#eff3fb;color:#3a517a;font-weight:750}.dvd td:first-child{font-weight:830;color:#314e83}.dvd tr:last-child td{border:0}.dvd tbody tr:nth-child(even){background:#f7f9fd}.checkhelp{color:var(--muted);font-size:14px;margin-bottom:8px}.selected-count{background:#ebf1ff;color:#2758df;border-radius:7px;padding:3px 7px;margin-left:8px}
+.btn{padding:10px 17px;min-height:44px;border:1px solid #dbe3ee;border-radius:10px;color:#42577c;background:#fff;font-size:14px;font-weight:740;transition:background .12s,border .12s;white-space:nowrap}.btn:hover{background:#eef3fc;border-color:#c5d4ee}.btn.primary{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 5px 12px #2758df20}.btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}.btn.big{font-size:16px;padding:14px 25px;min-height:52px;border-radius:12px}.btn.compact{min-height:34px;padding:6px 10px;font-size:13px;border-radius:8px}.btn:disabled{cursor:not-allowed;opacity:.42}.nav{margin:21px 0 12px;padding:17px 18px;background:white;border:1px solid var(--line);border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.nav-side{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.pager{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px}.pager select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 8 4 4 4-4' fill='none' stroke='%23657590' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center/16px;border:1px solid #dce3ee;border-radius:8px;padding:8px 29px 8px 10px;color:#526488;max-width:240px}.bottom-row{display:flex;justify-content:flex-end;padding:11px 0}.quiet{font-size:14px;color:var(--muted)}.msg{color:#945a30;background:#fff5e7;border:1px solid #eecfa9;padding:13px 16px;border-radius:11px;margin-top:13px;font-size:15px}.notebox{background:#f1f5fc;border:1px solid #dfe7f4;padding:15px 17px;border-radius:13px;color:#52688b;font-size:15px;margin:12px 0 16px}.notebox summary{cursor:pointer;font-weight:750}.notebox p{margin:10px 0}.review-list{display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}.review-list button{min-height:39px;border:1px solid #dce3ee;border-radius:8px;background:#fff;color:#5d6e8b;font-size:14px}.review-list button.answered{border-color:#bdd0fa;background:#e6eeff;color:#2758df}.review-list button.current{outline:1.5px solid #5877c5}
+#report{max-width:1020px;margin:auto}.report-head{border-radius:22px;padding:34px 36px;background:linear-gradient(112deg,#182d56,#284f98);color:white;overflow:hidden;position:relative;box-shadow:var(--shadow)}.report-head:after{content:"";position:absolute;right:-75px;top:-95px;border:29px solid #ffffff10;width:235px;height:235px;border-radius:50%;pointer-events:none}.report-head .eyebrow{color:#bed0fb}.report-head h2{font-size:38px;margin:10px 0 8px;letter-spacing:-.04em;font-weight:830}.report-head p{max-width:770px;color:#d5e0f3;margin:0;font-size:16px;line-height:1.8}.report-metrics{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}.report-metrics span{border:1px solid #ffffff38;background:#ffffff14;padding:6px 12px;border-radius:30px;font-size:14px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.jump a{text-decoration:none;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:9px;color:#4d6287;font-size:14px;font-weight:750}.report-panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:27px;margin-top:19px;box-shadow:var(--shadow);scroll-margin-top:18px}.report-panel h3{font-size:25px;font-weight:800;margin:0 0 7px;letter-spacing:-.025em}.report-panel p{color:#61718a;margin:8px 0}.overview-grid{display:grid;grid-template-columns:minmax(240px,.95fr) minmax(0,1.3fr);gap:23px;align-items:center;margin-top:18px}.radar{padding:12px;background:#f8faff;border:1px solid #e6ebf4;border-radius:16px}.radar svg{width:100%;height:auto;display:block}.radar small{font-size:13px;color:var(--muted);display:block;text-align:center}.score-map{display:grid;gap:17px}.score-row{display:grid;grid-template-columns:minmax(111px,1fr) minmax(65px,1.5fr) 62px;gap:11px;align-items:center;font-size:14px}.sname{font-weight:750;color:#3c5274}.meter{height:12px;border-radius:99px;background:#edf0f6;position:relative;overflow:visible}.fill{height:100%;border-radius:99px}.marker{position:absolute;width:3px;height:18px;background:#263755;top:-3px;border-radius:2px}.snum{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.report-card{--accent:#2758df;border:1px solid var(--line);background:#fff;margin:17px 0;border-radius:18px;padding:25px 27px;box-shadow:0 5px 19px #21376008;break-inside:avoid}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.card-head h4{font-size:24px;font-weight:790;color:var(--accent);margin:4px 0 7px}.card-head small{font-size:13px;color:#7787a0}.card-val{font-size:40px;font-weight:860;color:var(--accent);white-space:nowrap;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.045em}.card-val small{font-size:14px;font-weight:650;color:var(--muted);letter-spacing:0}.report-card p{color:#62728a;margin:10px 0;line-height:1.75}.report-card .meter{margin:18px 0 6px;height:12px}.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.statline{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.statline span{background:#f1f5fc;border:1px solid #e8edf6;padding:8px 11px;border-radius:8px;font-size:14px;color:#486184}.norm-input{display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}.norm-item{display:block;font-size:13px;color:#587096;min-width:0}.norm-item span{display:block;min-height:40px}.norm-input input{width:100%;border:1px solid #d5dfef;border-radius:8px;background:#fff;padding:9px;min-height:40px}.report-actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 4px}.sources{font-size:14px!important}.sources li{margin:8px 0}.foot{border-top:1px solid var(--line);background:#eef1f7;padding:25px 0 30px;color:#75829b;font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:19px}.footer-inner div{max-width:720px}.footer-inner strong{color:#29436a;font-size:17px;letter-spacing:-.5px}
+@media(max-width:900px){.quiz-layout{grid-template-columns:160px minmax(0,1fr);gap:19px}.sidebar{padding:20px 16px}.sidebar-pagenum{font-size:38px}.hero-copy{padding:32px 35px}.hero h1{font-size:60px}.hero{min-height:390px}}
+@media(max-width:720px){.shell{width:calc(100% - 28px)}.h-inner{height:65px}.brand-mark{width:36px;height:36px}.brand-text strong{font-size:18px}.brand-text small{font-size:11px}.save-status{display:none}.head-right .tag{font-size:12px}main{padding:20px 0 40px}.hero{grid-template-columns:1fr;min-height:0;border-radius:21px}.hero-copy{padding:28px 24px 27px}.hero h1{font-size:54px;margin:15px 0 14px}.hero h1 br{display:none}.hero-lead{font-size:18px}.hero-desc{font-size:15px}.hero-art{min-height:130px;max-height:155px}.hero-art svg{width:250px;max-height:none;transform:translateY(-32px)}.hero-actions{margin-top:22px;gap:12px}.facts{margin:15px 0 24px;border-radius:14px}.facts>div{padding:17px 12px}.facts strong{font-size:26px}.facts strong span{font-size:14px}.facts small{font-size:12px;line-height:1.4}.info-grid{grid-template-columns:1fr;gap:10px}.info-grid article{padding:17px 19px;display:grid;grid-template-columns:39px 1fr;column-gap:13px;align-items:center}.info-grid h3{margin:0;font-size:17px}.info-grid p{grid-column:2;margin-top:-4px;font-size:14px}.info-icon{grid-row:1/3}.progress-inner{padding:10px 0 9px}.progress-top{gap:8px}.progress-info{gap:5px;font-size:12px}.progress-info strong{font-size:15px}.progress-controls{gap:9px}.toggle{font-size:13px;gap:5px}.text-btn{font-size:12px}.separator{margin:0 2px}.quiz-layout{display:block}.sidebar{display:none}.question-title-row h2{font-size:25px}.question-title-row>span{font-size:13px}.help{padding:12px 14px;font-size:14px}.question-list{gap:12px}.question{padding:21px 17px 19px;border-radius:15px}.qmeta{margin-bottom:12px;font-size:13px}.qtext{font-size:18px;line-height:1.75;margin-bottom:19px}.range-field{padding:14px 13px;margin-top:4px}.range-name,.range-labels{font-size:13px}.range-value{font-size:14px;min-width:58px}.track div{transition:none}.slider{height:46px}.tick{font-size:12px}.ticks{padding:0 10px}.range-track{padding:0 6px}.range-labels{margin-top:9px}.pill{min-width:43px;font-size:14px;padding:10px 7px}.option-row{gap:6px}.dvd{font-size:13px;min-width:380px}.dvd th,.dvd td{padding:10px 7px}.nav{padding:12px}.pager select{max-width:170px}.overview-grid{grid-template-columns:1fr;gap:20px}.radar{max-width:360px;margin:auto}.report-head{padding:26px 21px}.report-head h2{font-size:30px}.report-card,.report-panel{padding:21px 17px}.report-card h4{font-size:20px}.card-val{font-size:31px}.norm-input{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-inner{display:block}.footer-inner div+div{margin-top:8px}}
+@media(max-width:370px){.brand-text small{display:none}.hero h1{font-size:46px}.progress-info>span:nth-child(2){display:none}.progress-controls{gap:6px}.toggle{font-size:12px}.question{padding:18px 13px}.range-field{padding:12px 9px}.range-labels{font-size:12px}.tick{font-size:11px}.pager select{max-width:142px}}
+@media print{body{background:white}.header,.progressbox,#landing,#quiz,.report-actions,.jump,.foot,.norm-controls,.notebox{display:none!important}main{padding:0}.shell{width:100%}.report-card,.report-panel{box-shadow:none;break-inside:avoid}.report-head,.fill,.marker{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:0s!important;scroll-behavior:auto!important}}
+
+</style></head><body>
+<header class="header"><div class="shell h-inner"><button type="button" id="homeBtn" class="brand" aria-label="返回测评首页"><div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div><div class="brand-text"><strong>A–DMC</strong><small>成人决策能力测评</small></div></button><div class="head-right"><span class="save-status" id="saveStatus">进度本地保存</span><span class="tag"><i></i> 中文完整版</span></div></div></header>
+<div class="progressbox" id="progressbox" hidden><div class="shell progress-inner"><div class="progress-top"><div class="progress-info"><strong id="answeredNum">0 / 134</strong><span>已完成</span><span class="separator"></span><span id="progressPct">0%</span></div><div class="progress-controls"><label class="toggle"><input type="checkbox" id="autoAdvance" checked><span class="switch"></span><span>自动滚动</span></label><button class="text-btn" id="findMissingTop">未答题</button><button class="btn primary compact" id="reportTop" hidden>查看报告</button></div></div><div class="track" role="progressbar" aria-label="测评完成进度" aria-valuemin="0" aria-valuemax="134" aria-valuenow="0"><div id="progressFill"></div></div></div></div>
+<main class="shell">
+<section id="landing"><div class="hero">
+<div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> ADULT DECISION-MAKING COMPETENCE</div>
+<h1>你如何<br>做出<span>决策？</span></h1><p class="hero-lead">不是测试你的选择是什么，而是探索你作出选择的方式。</p><p class="hero-desc">通过真实情境、逻辑规则与概率判断，了解你的成人决策能力结构。问卷依据 A-DMC 原版六维度设计。</p>
+<div class="hero-actions"><button class="btn primary big" id="startBtn">开始测评</button><span class="quiet" id="landingProgress">无需注册，答案仅存于本机</span></div>
+</div>
+<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 480 480" fill="none"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#6981aa" stroke-opacity=".17"/></pattern><linearGradient id="shape" x1="70" y1="30" x2="390" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#749bff"/><stop offset="1" stop-color="#1b53d7"/></linearGradient></defs><rect x="0" y="0" width="480" height="480" fill="url(#grid)"/><g stroke="#829ae3" stroke-opacity=".45"><circle cx="240" cy="240" r="170"/><circle cx="240" cy="240" r="126"/><circle cx="240" cy="240" r="81"/><path d="M240 30V450M30 240H450M91 91L389 389M389 91L91 389"/></g><path d="M240 70L387 155L387 325L240 410L93 325L93 155Z" stroke="#d2deff" stroke-opacity=".68" stroke-width="1.5"/><path d="M240 108L350 177L317 285L240 359L120 310L161 195Z" fill="url(#shape)" fill-opacity=".64" stroke="#afc9ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M240 108L240 240L350 177M240 240L317 285M240 240L240 359M240 240L120 310M240 240L161 195" stroke="#c8d7ff" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="4 5"/><g fill="#e8efff" stroke="#2a59c1" stroke-width="3"><circle cx="240" cy="108" r="7"/><circle cx="350" cy="177" r="7"/><circle cx="317" cy="285" r="7"/><circle cx="240" cy="359" r="7"/><circle cx="120" cy="310" r="7"/><circle cx="161" cy="195" r="7"/></g><circle cx="240" cy="240" r="13" fill="#f6c96c"/><circle cx="240" cy="240" r="26" stroke="#f6c96c" stroke-opacity=".5"/><g fill="#b2c5ec" font-family="system-ui,sans-serif" font-size="13" letter-spacing="2"><text x="34" y="42">DECISION PROFILE</text><text x="34" y="448">6 DIMENSIONS</text></g><text x="446" y="448" fill="#eef3ff" font-family="system-ui,sans-serif" font-size="14" text-anchor="end">A-DMC / 2007</text></svg></div>
+</div>
+<div class="facts"><div><strong>134<span> 题</span></strong><small>原版完整题目</small></div><div><strong>6<span> 维</span></strong><small>决策能力剖面</small></div><div><strong>45<span> 分钟</span></strong><small>参考完成时长</small></div></div>
+<section class="landing-info"><h2>关于这次测评</h2><div class="info-grid"><article><div class="info-icon">01</div><h3>独立作答</h3><p>按照自己的第一判断回答，不查阅答案。不同题型会给出对应说明。</p></article><article><div class="info-icon">02</div><h3>随时继续</h3><p>中途退出也能继续作答，所有答案自动保存在本机。</p></article><article><div class="info-icon">03</div><h3>理解结果</h3><p>完成后获得六维度报告和公开研究样本对照。</p></article></div></section>
+<div class="landing-tools"><span class="quiet">已有答题记录？</span><div class="nav-side"><button class="btn" id="landingImport">导入答题记录</button><button class="btn" id="landingReset" hidden>重新作答</button></div></div></section>
+<section id="quiz" hidden><div class="quiz-layout"><aside class="sidebar"><div class="sidebar-kicker">ASSESSMENT</div><div class="sidebar-pagenum" id="asidePage">01<span> / 24</span></div><h3 id="asideTitle">情境选择</h3><div class="sidebar-line"></div><p>按你的真实判断作答。拖动滑块，松开后即保存；也可点击刻度。是非与多选题点击选项。</p><button class="btn sidebar-home" id="quizHome">暂时退出</button></aside><div class="quiz-main">
+<div class="question-title-row" id="questionTop"><div><div class="section-kicker" id="sectionKicker">测评问卷</div><h2 id="sectionTitle">情境选择</h2></div><span id="pageInfo"></span></div><div class="help" id="instruction"></div><div id="practice"></div>
+<div class="question-list" id="questionList"></div><div class="msg" id="message" role="alert" hidden></div>
+<div class="nav"><div class="nav-side"><button class="btn" id="prevBtn">上一页</button><button class="btn primary" id="nextBtn">下一页</button></div><label class="pager">跳转 <select id="pageSelect" aria-label="跳转页面"></select></label></div>
+<details class="notebox review-box"><summary>查看答题进度与未答题</summary><p>蓝色表示已完成。点击题号可跳转至对应题目。</p><div class="review-list" id="reviewList"></div></details>
+<div class="bottom-row"><div class="nav-side"><button class="btn" id="exportDraft">导出记录</button><button class="btn" id="importDraft">导入记录</button><button class="btn" id="resetBtn">清空答案</button></div></div>
+</div></div></section>
+<section id="report" hidden><div class="report-head"><div class="eyebrow">A-DMC · DECISION PROFILE</div><h2>你的决策能力报告</h2><p>这份报告描述你在六种决策任务中的测评表现，重点是决策过程的一致性、准确性及自我判断，而不是给智商、人格或现实成功下结论。</p><div class="report-metrics"><span>134 / 134 道题完成</span><span id="finishedDate"></span><span>中文版自测</span></div></div>
+<div class="jump"><a href="#overview">能力概览</a><a href="#details">六维解读</a><a href="#reference">计分依据</a></div>
+<div class="report-panel" id="overview"><h3>能力概览</h3><p>各维度按理论分值范围展示。深色刻度为中国大学生研究样本均值，不代表全国常模。</p><div class="overview-grid"><div class="radar" id="radar"></div><div class="score-map" id="scoreMap"></div></div><div class="notebox" id="totalNote"></div></div>
+<div class="question-title-row" id="details"><h2>六个决策能力维度</h2></div><div id="scoreCards"></div>
+<div class="report-panel" id="reference"><h3>计分和研究参考</h3><p>本网页使用 SJDM 公布的原始六维度题本及计分文件。框架效应为 5 减去 14 组配对平均绝对差；自信度为 1 减去平均信心与正确率之差的绝对值；决策规则按整题正确计；风险一致性按 20 项概率关系通过比例计；沉没成本为 10 项评分均值。社会规范为估计比例与真实群体认可比例的 Spearman 秩相关（并列秩取平均）。</p><p>原文 A-DMC 综合指数取六维标准分的等权平均，需要适配的参考样本数据。本页根据公开的中国大学生样本汇总社会规范认可比例，并提供探索性的参考标准分，但不声称其为正式标准化总分或人口百分位。常识题保留原始计分键，部分法律和事实陈述有时代及地区局限；本页参考公开中文题本，保留原版情境并修正部分不等价译法；本网页译本未经独立回译和测量学验证，不用于临床诊断或正式筛选。</p><ul class="sources"><li>Bruine de Bruin, W., Parker, A. M., &amp; Fischhoff, B. (2007). <a href="https://doi.org/10.1037/0022-3514.92.5.938" target="_blank" rel="noopener">Individual differences in adult decision-making competence.</a> Journal of Personality and Social Psychology, 92(5), 938–956.</li><li><a href="https://sjdm.org/dmidi/files/AdultDMCwithoutPathIndep.pdf" target="_blank" rel="noopener">原始六维题本</a> · <a href="https://sjdm.org/dmidi/files/KeyAdultDMCnoPathIndep.txt" target="_blank" rel="noopener">官方计分文件</a></li><li>Liang, S., &amp; Zou, Y. (2018). <a href="https://doi.org/10.1017/S1930297500009268" target="_blank" rel="noopener">Validation of Adult Decision-Making Competence in Chinese college students.</a> 364 名中国西部高校学生，平均年龄 19.7 岁；80.5% 为女性。表 1 均值与标准差仅供参考。<a href="https://sjdm.org/~baron/journal/18/18423/A-DMC-Chinese.docx" target="_blank" rel="noopener">研究中文题本</a>；<a href="https://doi.org/10.1017/S1930297500009268" target="_blank" rel="noopener">公开补充数据来源</a>（本网页仅使用汇总认可比例，绝不包含个人原始记录）。</li></ul></div>
+<div class="report-actions"><button class="btn primary" id="printBtn">打印 / 保存 PDF</button><button class="btn" id="exportReport">导出完整结果 JSON</button><button class="btn" id="backBtn">返回查看答案</button></div></section>
+</main><footer class="foot"><div class="shell footer-inner"><div><strong>A–DMC</strong> · 成人决策能力测评<br>Bruine de Bruin、Parker、Fischhoff (2007)。忠实原版的中文翻译与数字化实施，仅用于个人探索与学习。</div><div>答案仅保存在本机 · 134 题 / 6 维度</div></div></footer>
+<input id="fileInput" type="file" accept=".json,application/json" hidden>
+<script>
+// Translated from the original ADMC questionnaire, SJDM, Bruine de Bruin et al. (2007).
+const groups=[];
+const ab=['一定选择 A','一定选择 B'];
+const yes=['一定不会','一定会'];
+const low=['很低','很高'];
+const like=['非常不可能','非常可能'];
+const fine=['最低罚款','最高罚款'];
+const grade=['非常差','非常好'];
+const surgery=['一定选择手术','一定选择放疗'];
+const pair=(stem,a,b,ask)=>stem+'\n\n'+a+'\n'+b+'\n\n'+ask;
+const r=(text,labels=ab)=>({text,type:'scale',labels});
+const add=(code,title,instruction,items,size=7)=>groups.push({code,title,instruction,items:items.map((q,i)=>({...q,id:code+'_'+(i+1)})),size});
+const choose='请阅读每个情境，在两种选项之间选择最符合你真实倾向的数字（1–6）。';
+const judge='请根据描述对产品或情境作出判断，在 1–6 之间选择最符合你看法的数字。';
+const animal='假设最新证据显示，一种农药正在威胁 1,200 只濒危动物的生命。现有两种应对方案。';
+const tax='由于税法变化，你最多可能获得 1,200 美元的所得税退税。会计师为你设计了两种方案。';
+const school='假设某州预计下一年将有 1,000 名学生辍学。两项应对计划只能实施其中一项。根据其他州的经验，对方案后果作出了如下估计。假定这些估计准确。';
+const disease='假设美国正准备应对一种罕见疾病的暴发，预计该疾病将导致 600 人死亡。目前提出了两种防治方案。假定以下科学估计准确。';
+const cancer='假设医生告诉你，你患有一种必须治疗的癌症。你有以下治疗选择。';
+const stock='假设你的客户在股票市场投资了 6,000 美元。经济正在下行，你可以推荐两种策略来保全客户的本金。';
+const soldiers='假设一家医院正在治疗 32 名伤兵，预计他们都会失去一条腿。有两位医生能够提供帮助，但医院只能聘用其中一位。';
+add('rc1','情境选择（一）',choose,[
+r(pair(animal,'方案 A：确定能挽救 600 只动物。','方案 B：有 75% 的概率挽救 800 只动物，有 25% 的概率一只也救不了。','你推荐采用哪一种方案？')),
+r(pair(tax,'方案 A：你将拿回可能退税的 1,200 美元中的 400 美元。','方案 B：有 33% 的概率拿回全部 1,200 美元，有 67% 的概率一分钱也拿不回。','你会采用哪一种方案？')),
+r(pair(school,'计划 A：1,000 名学生中有 400 名会继续上学。','计划 B：有 40% 的概率 1,000 名学生全部继续上学，有 60% 的概率无人继续上学。','你支持实施哪一种计划？')),
+r(pair(disease,'方案 A：将挽救 200 人的生命。','方案 B：有 33% 的概率挽救 600 人，有 67% 的概率无人获救。','你推荐采用哪一种方案？')),
+r(pair(cancer,'手术：每 100 名接受手术的人中，90 人能挺过手术，5 年后仍有 34 人存活。','放射治疗：每 100 名接受放疗的人中，所有人都能挺过治疗，5 年后仍有 22 人存活。','你会选择哪种治疗方式？'),surgery),
+r(pair(stock,'策略 A：客户将保住 2,000 美元的投资。','策略 B：有 33% 的概率保住全部 6,000 美元，有 67% 的概率一点本金也保不住。','你更倾向哪一种策略？')),
+r(pair(soldiers,'医生 A：20 名伤兵将保住双腿。','医生 B：有 63% 的概率所有伤兵都能保住双腿，有 37% 的概率无人能保住双腿。','你推荐聘用哪位医生？'))
+]);
+const fund='你是研发经理。一个项目组要求追加 100,000 美元，资助你几个月前启动的项目。项目已延期且超支，但团队仍相信能够成功完成。你尚有 500,000 美元未分配的预算，需要支撑本财年剩余时间。再拨款 100,000 美元可能影响你应对其他机会的灵活性。\n\n你评估认为，项目有相当的可能失败，追加资金届时将损失；如果成功，这笔投入则值得。';
+const meat='你邀请一位重要的朋友共进晚餐，准备做你最喜欢的牛肉千层面。室友去商店为你买了一包牛肉末。';
+const survey='最近一项面向即将毕业的大四学生的保密调查显示，';
+const park='假设一名女子违规停车。与她交谈后，';
+const technique='假设当地医院有一种治疗某类癌症的新技术。';
+add('a1','情境判断（一）',judge,[
+r('假设某种安全套的成功率为 95%。即与 HIV 感染者发生性关系时，有 95% 的概率避免接触 HIV。\n\n政府是否应允许将这种安全套宣传为“降低艾滋病风险的有效方法”？',yes),
+r(meat+'标签显示瘦肉含量为 80%。\n\n你认为这包牛肉末的质量如何？',low),
+r(survey+'35% 的受访者表示他们在大学期间从未作弊。\n\n根据调查结果，你认为你所在大学的作弊发生率如何？',low),
+r(fund+'你还发现，该团队最近承担的 50 个项目中有 30 个成功。\n\n你有多大可能同意拨款？',like),
+r('假设一名学生期中考试答对了 90%，期末考试答对了 70%。\n\n你如何评价这名学生的表现？',grade),
+r(park+'你认为有 20% 的概率她不知道自己违规停车。\n\n你认为应当对她处以多重的罚款？',fine),
+r(technique+'该技术的成功率为 50%。你的一位直系亲属正在这家医院接受这种癌症的治疗。\n\n你会鼓励他/她采用这种技术吗？',yes)
+]);
+const norms=['在某些情况下偷东西','吸烟','实施可能导致入狱的犯罪行为','把在街上捡到的东西据为己有','尝试吸食大麻','用拳头解决冲突','酒后驾车','通过大喊大叫和争吵解决冲突','不给别人扶门','目睹犯罪却不告知警方','不给迷路的人指路','约会或赴约时不守时','借了东西不归还','不为朋友保守秘密','不立即回电话','不花时间陪伴有困难的朋友'];
+add('sn1','日常行为判断（一）','以下问题询问某些行为在特定情况下是否可以接受。请根据你自己的真实看法选择“是”或“否”。',norms.map(t=>({type:'binary',text:'你认为有时可以接受以下行为吗？\n'+t,labels:['是','否'],values:[1,0]})),8);
+const statements=[
+'许多吸烟者会利用香烟中的尼古丁来缓解抑郁。',
+'压力会使人更容易形成坏习惯。',
+'把衣物和一条湿毛巾一起放进烘干机，可以去除衣物上的褶皱。',
+'和伴侣争吵后，你不应该把注意力集中在谁应承担责任上。',
+'没有办法改善记忆力。',
+'信用卡的免息期，是指你无需为未还款项支付利息的时间。',
+'红酒污渍比啤酒污渍更容易清除。',
+'人在休息时，肌肉不会消耗热量。',
+'饮酒会导致脱水。',
+'与姻亲（伴侣的亲属）的矛盾促成了 30% 以上的离婚。',
+'同性伴侣在法律上不被允许收养孩子。',
+'升职意味着你将得到一份更令人满意的工作。',
+'美国国税局（IRS）的表格可以在网上获得。',
+'在杂乱的环境中工作，拖延情况会更严重。',
+'风险投资基金通过提供启动资金来投资新创企业。',
+'即使对方聘请了律师，独自处理所有谈判也是明智的。',
+'不论吃多少碳水化合物，它都会让人发胖。',
+'年轻人在求职时很少面临刻板印象。',
+'让孩子看到父母如何解决争吵，可以对孩子有所启发。',
+'有非营利组织为人们提供债务咨询。',
+'坚定而自信的表达行为会使大脑体验到更多愉悦感。',
+'如果你能够一次性支付一笔和解款项，信用卡公司可能同意降低应付金额。',
+'感染性传播疾病，并不必然意味着你的伴侣有外遇。',
+'某些性传播疾病可能导致不孕不育。',
+'自雇人士与受雇人士缴纳的税款金额相同。',
+'购买新房时，几乎没有必要在购买之前检查房屋状况。',
+'建立固定的日常安排，是完成令人不愉快工作的一个重要步骤。',
+'一旦你经历过某件事，你对它的记忆就不会再改变。',
+'冥想会使心率减慢。',
+'如果发生交通事故，应让对方主导处理相关细节。',
+'你不可能与信用卡公司协商降低利率。',
+'肥胖会增加患 2 型糖尿病的风险。',
+'讨论性生活有助于维持亲密关系。',
+'缺乏有力证据证明针灸有助于戒烟。'
+];
+add('cal','常识判断与把握程度','每题先判断陈述通常或在多数情况下是否正确，再填写你对自己判断的把握程度。50% 表示完全猜测，100% 表示完全确定。不查资料。本部分保留原题的年代与文化背景，计分依据原始答案。',statements.map(t=>({type:'cal',text:t})),7);
+const dr=[
+['布莱恩想选评分高于“中等”的项目数量最多的 DVD 播放机。',[[5,4,2,1],[5,5,3,3],[5,2,4,4],[1,5,5,3],[4,5,1,1]],1,'C'],
+['莎莉先筛选音质评分最高的播放机；在其中再选择画质评分最高的。如果仍有多个选项，则选择编程功能评分最高的。',[[2,5,5,5],[5,4,4,5],[5,3,2,5],[3,5,2,2],[4,4,4,5]],1,'D'],
+['帕特不想看完整张表。他从上到下逐行查看，找到第一台所有项目评分均不低于“中等”的播放机，就选择它。',[[3,1,2,5],[5,5,3,2],[4,3,3,3],[5,5,5,4],[2,5,4,4]],1,'C'],
+['拉托娅只想要品牌可靠性评分为“很高”的播放机。',[[3,5,5,1],[1,2,1,2],[5,5,4,4],[5,3,4,2],[4,5,2,2]],1,'N'],
+['特里西娅从画质评分最高的播放机中，筛选低于“中等”的项目数量最少的。如果仍有多个选项，则选择品牌可靠性评分最高的。',[[5,5,5,3],[3,5,4,5],[5,2,2,4],[5,1,2,5],[4,2,4,5]],1,'A'],
+['丽莎想要各项特征平均评分最高的播放机。',[[3,1,5,2],[1,2,1,2],[5,4,3,1],[4,2,3,3],[4,4,2,4]],1,'E'],
+['安迪想选平均评分尽可能高的播放机，但必须保证音质评分最高。',[[5,3,5,5],[2,5,4,1],[4,5,2,3],[3,5,3,1],[3,5,3,4]],1,'E'],
+['肖恩不接受画质低于“中等”或音质低于“中等”的播放机，也不接受任何其他特征评分为“很低”的播放机。',[[5,4,5,3],[5,4,1,2],[3,3,5,5],[5,5,1,2],[3,5,1,3]],2,'AC'],
+['泰隆想要编程功能评分为“很高”的播放机，或者所有特征评分至少为“中等”的播放机。',[[2,1,5,2],[1,5,4,2],[5,3,1,1],[5,4,5,4],[3,3,3,3]],3,'ADE'],
+['朱莉想要品牌可靠性最高的播放机，但愿意为画质评分至少提高 2 分而牺牲 1 分品牌可靠性。她不在意其他特征。',[[2,1,5,4],[4,5,1,3],[1,3,5,5],[4,2,5,4],[5,5,1,3]],3,'CDE']
+];
+add('dr','应用决策规则','每种 DVD 播放机的价格相同（369 美元），各项特征的评分从 1（很低）到 5（很高）。根据题目中人物的决策规则选择符合要求的播放机，不是选择你自己最喜欢的。每题的播放机数据都不同。',dr.map(([text,rows,count,key])=>({type:'dr',text,rows,count,key})),2);
+const risk=['驾车时发生交通事故','补一颗有龋洞的牙齿','因任何原因死亡（犯罪、疾病、意外等）','被人偷走东西','将永久住址迁往另一个州','在恐怖袭击中死亡','有人闯入你的住所并偷走东西','永久住址仍保持在同一个州','因任何原因去看牙医','驾车时不发生交通事故'];
+const instr='请给出你对未来事件发生概率的最佳估计。0% 表示不可能，100% 表示一定会发生；按 5 个百分点的刻度作答。';
+add('rp_a','概率判断（一）',instr,risk.map(t=>({type:'prob',text:'未来 1 年内，你'+t+'的概率是多少？'})),5);
+add('rp_b','概率判断（二）',instr,risk.map(t=>({type:'prob',text:'未来 5 年内，你'+t+'的概率是多少？'})),5);
+const sunk=(text,a,b)=>r(text,['更可能'+a,'更可能'+b]);
+add('sc','生活情境选择',choose,[
+sunk('你为一个重要的人分期付款购买一枚金戒指，价值 200 美元，已支付 100 美元，还需支付 100 美元。某天你看到报纸上说，街对面新开的珠宝店正以 90 美元特价出售同款戒指，也可以分期付款。若改在新店购买，原店已付的钱无法退还，但总共能节省 10 美元。\n\n你更可能继续在旧店付款，还是去新店购买？','在旧店付款','在新店购买'),
+sunk('你喜欢打网球，但你更喜欢打保龄球。你同时加入了网球俱乐部（每年 200 美元）和保龄球俱乐部（每年 50 美元）。加入第一周你的肘部受伤，打两种球都会疼。医生告诉你疼痛将持续大约一年。\n\n未来六个月，你更可能打网球还是保龄球？','打网球','打保龄球'),
+sunk('你一直期待今年的万圣节派对，已经备好合适的斗篷、假发和帽子。整整一周你都在剪许多小星星，打算粘到斗篷和帽子上，还没来得及粘。万圣节当天，你觉得不加这些辛苦剪出来的星星反而更好看。\n\n你更可能戴上这些星星，还是不戴？','戴上星星','不戴星星'),
+sunk('在餐厅吃过一顿大餐后，你点了一份有巧克力和冰淇淋的大甜点。吃了几口发现自己已经饱了，不想再吃。\n\n你更可能继续吃还是停止？','继续吃','停止吃'),
+sunk('你在酒店住一晚，花了 6.95 美元付费观看一部电影。随后发现免费有线电视频道正在播放一部你更想看的电影。你只有时间看其中一部。\n\n你更可能看付费电影还是免费的电影？','看付费电影','看免费电影'),
+sunk('朋友请你在婚礼上致祝酒词。你花了数小时写你们一起上驾驶课的故事，尚未完成。你发现如果从头写一起上舞蹈课的故事，不仅更有趣，还能更快完成。\n\n你更可能写完驾驶课故事，还是重写舞蹈课故事？','写驾驶课','写舞蹈课'),
+sunk('你决定学习一种乐器，买了一把昂贵的大提琴后，却发现自己不再感兴趣。邻居即将搬家，免费把她的旧吉他送给你，你十分兴奋，也很想学习弹吉他。\n\n你更可能练习大提琴还是吉他？','练大提琴','练吉他'),
+sunk('你和朋友一起在电影院看电影，都对剧情感到无聊。你们不想浪费电影票的钱，但都觉得去隔壁咖啡店会更愉快。你们可以不引人注意地离开。\n\n你更可能留下还是离开？','留下','离开'),
+sunk('你和朋友开车去度假地，已经开了一半路程。两人都感到不舒服，也都觉得待在家里会度过更愉快的周末。朋友说可惜已经开了一半路，虽然两人都更想在家休息，你也同意。\n\n你更可能继续开车还是掉头回家？','继续开车','掉头回家'),
+sunk('你正用最喜欢的颜色给卧室刷出海绵纹理，过程很耗时。四面墙刷完两面后，你发现自己其实更喜欢纯色。剩下的涂料足够重新刷完整个房间，所需时间与刷完剩下两面海绵纹理墙相同。\n\n你更可能刷完海绵纹理，还是把整个房间重新刷成纯色？','刷完纹理','重刷为纯色')
+],5);
+add('rc2','情境选择（二）',choose,[
+r(pair(soldiers,'医生 A：12 名伤兵将失去一条腿。','医生 B：有 63% 的概率没有伤兵失去腿，有 37% 的概率所有伤兵都失去一条腿。','你推荐聘用哪位医生？')),
+r(pair(disease,'方案 A：将有 400 人死亡。','方案 B：有 33% 的概率无人死亡，有 67% 的概率 600 人死亡。','你推荐采用哪一种方案？')),
+r(pair(stock,'策略 A：客户将损失 4,000 美元的投资。','策略 B：有 33% 的概率没有任何损失，有 67% 的概率损失全部 6,000 美元。','你更倾向哪一种策略？')),
+r(pair(tax,'方案 A：你将损失可能退税的 1,200 美元中的 800 美元。','方案 B：有 33% 的概率不损失任何钱，有 67% 的概率损失全部 1,200 美元。','你会采用哪一种方案？')),
+r(pair(animal,'方案 A：确定会失去 600 只动物。','方案 B：有 75% 的概率失去 400 只动物，有 25% 的概率失去 1,200 只动物。','你推荐采用哪一种方案？')),
+r(pair(cancer,'手术：每 100 名接受手术的人中，10 人因手术死亡，5 年内有 66 人死亡。','放射治疗：每 100 名接受放疗的人中，无人在治疗中死亡，5 年内有 78 人死亡。','你会选择哪种治疗方式？'),surgery),
+r(pair(school,'计划 A：1,000 名学生中有 600 名会辍学。','计划 B：有 40% 的概率无人辍学，有 60% 的概率全部 1,000 名学生辍学。','你支持实施哪一种计划？'))
+]);
+add('a2','情境判断（二）',judge,[
+r(fund+'你还发现，该团队最近承担的 50 个项目中有 20 个失败。\n\n你有多大可能同意拨款？',like),
+r(park+'你认为有 80% 的概率她知道自己违规停车。\n\n你认为应当对她处以多重的罚款？',fine),
+r(survey+'65% 的受访者表示他们在大学期间曾经作弊。\n\n根据调查结果，你认为你所在大学的作弊发生率如何？',low),
+r(technique+'该技术的失败率为 50%。你的一位直系亲属正在这家医院接受这种癌症的治疗。\n\n你有多大可能鼓励他/她采用这种技术？',yes),
+r(meat+'标签显示脂肪含量为 20%。\n\n你认为这包牛肉末的质量如何？',low),
+r('假设某种安全套的失败率为 5%。即与 HIV 感染者发生性关系时，有 5% 的概率无法避免接触 HIV。\n\n政府是否应允许将这种安全套宣传为“降低艾滋病风险的有效方法”？',yes),
+r('假设一名学生期中考试答错了 10%，期末考试答错了 30%。\n\n你如何评价这名学生的表现？',grade)
+]);
+add('sn2','日常行为判断（二）','请估计在 100 名和你年龄相仿的人中，有多少人会认为这些行为有时是可以接受的。按 10 人为一个刻度选择。',norms.map(t=>({type:'norm',text:'100 名与你年龄相仿的人中，你认为有多少人会认为有时可以接受以下行为？\n'+t})),8);
+const calAnswers=['T','T','T','T','F','T','F','F','T','T','F','F','T','T','T','F','F','F','T','T','T','T','T','T','F','F','T','F','T','F','F','T','T','T'];
+const questions=groups.flatMap(g=>g.items);
+
+</script>
+<script>
+'use strict';
+// Only aggregated published-study responses are retained; no participant records or identifiers.
+const defaultNorm=[15.229885057471265, 59.66386554621849, 9.826589595375722, 43.18181818181818, 32.7683615819209, 18.73198847262248, 4.9275362318840585, 35.44668587896253, 74.93036211699165, 31.53409090909091, 39.25501432664756, 48.17927170868347, 7.246376811594203, 9.27536231884058, 77.8393351800554, 45.892351274787536];
+const referenceNorm=defaultNorm.slice();
+const KEY='admc-zh-134-v1';
+const all=questions;
+const indexById=Object.fromEntries(all.map((q,i)=>[q.id,i+1]));
+const pages=groups.flatMap(g=>Array.from({length:Math.ceil(g.items.length/g.size)},(_,i)=>({group:g,items:g.items.slice(i*g.size,(i+1)*g.size),first:i===0})));
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i+1));
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const clamp=x=>Math.min(1,Math.max(0,x));
+const pct=x=>Math.round(x*100)+'%';
+const f2=x=>Number.isFinite(x)?x.toFixed(2):'—';
+let state={answers:{},page:0,norm:null,normSource:'',finished:null,autoAdvance:true};
+let screen='landing',scrollAnimationFrame=null,rangeTimer=null,activeRange=null;
+let localOK=true;
+function checkValue(q,v,partial=false){
+ if(q.type==='cal')return v&&typeof v==='object'&&(partial?((v.tf===undefined||['T','F'].includes(v.tf))&&(v.conf===undefined||[50,60,70,80,90,100].includes(v.conf))):(['T','F'].includes(v.tf)&&[50,60,70,80,90,100].includes(v.conf)));
+ if(q.type==='dr')return q.count===1?['A','B','C','D','E','N'].includes(v):Array.isArray(v)&&v.every(x=>['A','B','C','D','E'].includes(x))&&new Set(v).size===v.length&&(partial?v.length<=q.count:v.length===q.count);
+ if(q.type==='scale')return Number.isInteger(v)&&v>=1&&v<=6;
+ if(q.type==='binary')return v===0||v===1;
+ if(q.type==='norm')return Number.isInteger(v)&&v>=0&&v<=100&&v%10===0;
+ if(q.type==='prob')return Number.isInteger(v)&&v>=0&&v<=100&&v%5===0;
+ return false;
+}
+function validate(raw){if(!raw||typeof raw!=='object'||!raw.answers||typeof raw.answers!=='object')throw new Error('这不是有效的 A-DMC 答题记录。');let answers={};for(const q of all){let v=raw.answers[q.id];if(v!==undefined&&checkValue(q,v,true))answers[q.id]=v}let norm=Array.isArray(raw.norm)&&raw.norm.length===16&&raw.norm.every(x=>Number.isFinite(x)&&x>=0&&x<=100)?raw.norm:null;return {answers,page:Number.isInteger(raw.page)?Math.max(0,Math.min(pages.length-1,raw.page)):0,norm,normSource:typeof raw.normSource==='string'?raw.normSource.slice(0,200):'',finished:typeof raw.finished==='string'?raw.finished:null,autoAdvance:raw.autoAdvance!==false}}
+try{const raw=localStorage.getItem(KEY);if(raw)state=validate(JSON.parse(raw));}catch(e){localOK=false;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));localOK=true;$('saveStatus').textContent='进度已本地保存'}catch(e){localOK=false;$('saveStatus').textContent='保存受限，请导出记录'}}
+function answered(q){return checkValue(q,state.answers[q.id]);}
+function nAnswered(){return all.filter(answered).length}
+function progress(){
+ const n=nAnswered();$('answeredNum').textContent=n+' / '+all.length;$('progressPct').textContent=Math.round(n/all.length*100)+'%';$('progressFill').style.width=n/all.length*100+'%';document.querySelector('.track').setAttribute('aria-valuenow',n);
+ $('startBtn').textContent=n===all.length?'查看测评报告':n?'继续测评':'开始测评';$('landingProgress').textContent=n?'已完成 '+n+' / '+all.length+' 题 · '+Math.round(n/all.length*100)+'%':'无需注册，答案仅存于本机';$('landingReset').hidden=!n;$('autoAdvance').checked=state.autoAdvance;
+ $('reportTop').hidden=n!==all.length;$('findMissingTop').hidden=n===all.length;$('nextBtn').textContent=n===all.length?'查看测评报告':state.page===pages.length-1?'完成并生成报告':'下一页';
+}
+function showMsg(msg=''){const m=$('message');m.textContent=msg;m.hidden=!msg}
+function setAnswer(q,v,field=null,previousTop=null){
+ const wasAnswered=answered(q);
+ if(field){const o=state.answers[q.id]||{};state.answers[q.id]={...o,[field]:v}}else state.answers[q.id]=v;
+ state.finished=null;save();const card=$(q.id);if(card){
+  card.classList.toggle('answered',answered(q));const t=card.querySelector('.done');if(t)t.textContent=answered(q)?'✓ 已完成':'';
+  if(q.type==='dr'&&q.count>1)card.querySelector('.selected-count').textContent=(state.answers[q.id]||[]).length+'/'+q.count;
+ }
+ const b=$('rev-'+q.id);if(b)b.classList.toggle('answered',answered(q));progress();showMsg();
+ if(!wasAnswered&&answered(q))scheduleAutoAdvance(q,previousTop);
+}
+function inputChoice(q,index,value,label,cls,field=null,check=false,style=''){
+ const current=field?(state.answers[q.id]||{})[field]:state.answers[q.id];
+ const selected=check?Array.isArray(current)&&current.includes(value):current===value;
+ const group=q.id+(field?'_'+field:'');
+ return '<label class="'+cls+'" '+style+'><input type="'+(check?'checkbox':'radio')+'" name="'+group+'" data-q="'+q.id+'" data-v="'+esc(value)+'"'+(field?' data-field="'+field+'"':'')+' aria-label="'+esc(label)+'" '+(selected?'checked':'')+'><span class="'+(cls==='choice'?'dot':'')+'">'+esc(label)+'</span></label>';
+}
+function rangeSpec(q,field=null){
+ if(q.type==='scale')return {min:1,max:6,step:1,ticks:[1,2,3,4,5,6],name:'选择倾向',labels:q.labels,suffix:''};
+ if(q.type==='cal'&&field==='conf')return {min:50,max:100,step:10,ticks:[50,60,70,80,90,100],name:'你有多大把握判断正确？',labels:['完全猜测','完全确定'],suffix:'%'};
+ if(q.type==='norm')return {min:0,max:100,step:10,ticks:[0,20,40,60,80,100],name:'估计认可人数',labels:['没有人','所有人'],suffix:' 人'};
+ return {min:0,max:100,step:5,ticks:[0,25,50,75,100],name:'估计发生概率',labels:['不可能','一定发生'],suffix:'%'};
+}
+function rangeControl(q,field=null){
+ const r=rangeSpec(q,field),v=field?(state.answers[q.id]||{})[field]:state.answers[q.id];
+ const empty=v===undefined||v===null,defaultValue=r.min+Math.round((r.max-r.min)/(2*r.step))*r.step;
+ const value=empty?defaultValue:v,fill=100*(value-r.min)/(r.max-r.min);
+ const suffix=r.suffix, id='range-'+q.id+(field?'-'+field:'');
+ return '<div class="range-field" data-empty="'+empty+'"><div class="range-topline"><label for="'+id+'" class="range-name">'+esc(r.name)+'</label><output class="range-value" for="'+id+'">'+(empty?'未选择':value+suffix)+'</output></div><div class="range-track"><input class="slider" id="'+id+'" type="range" min="'+r.min+'" max="'+r.max+'" step="'+r.step+'" value="'+value+'" data-q="'+q.id+'"'+(field?' data-field="'+field+'"':'')+' style="--fill:'+fill+'%" aria-label="'+esc(r.name)+'" aria-valuetext="'+(empty?'尚未作答':value+suffix)+'"></div><div class="ticks">'+r.ticks.map(n=>'<button type="button" class="tick" data-tick="'+n+'" data-active="'+(!empty&&n===value)+'" aria-label="选择 '+n+suffix+'">'+n+suffix+'</button>').join('')+'</div><div class="range-labels"><span>'+esc(r.labels[0])+'</span><span>'+esc(r.labels[1])+'</span></div></div>';
+}
+function scale(q){return rangeControl(q)}
+function table(rows){return '<div class="tablewrap"><table class="dvd"><thead><tr><th scope="col">播放机</th><th scope="col">画质</th><th scope="col">音质</th><th scope="col">编程功能</th><th scope="col">品牌可靠性</th><th scope="col">价格</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+String.fromCharCode(65+i)+'</td>'+r.map(v=>'<td>'+v+'</td>').join('')+'<td>$369</td></tr>').join('')+'</tbody></table></div>'}
+function controls(q){
+ if(q.type==='scale')return scale(q);
+ if(q.type==='binary')return '<div class="option-row center bin">'+q.labels.map((l,i)=>inputChoice(q,i,q.values[i],l,'pill')).join('')+'</div>';
+ if(q.type==='cal')return '<div class="option-row center bin">'+['T','F'].map((v,i)=>inputChoice(q,i,v,i?'错误':'正确','pill','tf')).join('')+'</div><div class="cal-label">信心等级</div>'+rangeControl(q,'conf');
+ if(q.type==='dr'){let opts=['A','B','C','D','E'];if(q.count===1)opts.push('N');return table(q.rows)+'<div class="checkhelp">'+(q.count===1?'请选择一台播放机；如果都不符合要求，请选择“无”。':'请恰好选择 '+q.count+' 台播放机（可多选）。<strong class="selected-count">'+((state.answers[q.id]||[]).length)+'/'+q.count+'</strong>')+'</div><div class="option-row">'+opts.map((v,i)=>inputChoice(q,i,v,v==='N'?'无':v,'pill',null,q.count>1)).join('')+'</div>'}
+ return rangeControl(q);
+}
+function card(q){return '<article class="question'+(answered(q)?' answered':'')+'" id="'+q.id+'"><div class="qmeta"><span>第 '+indexById[q.id]+' / '+all.length+' 题</span><span class="done">'+(answered(q)?'✓ 已完成':'')+'</span></div><p class="qtext">'+esc(q.text)+'</p>'+controls(q)+'</article>'}
+function practice(p){if(!p.first)return '';if(p.group.code==='cal')return '<details class="notebox"><summary>作答示例（不计分）</summary><p>陈述：“约旦的首都是安曼。”如果你完全不知道，可以猜“正确”并选择 50%；如果你很确定，就选择 100%。先判断，再填写把握程度。</p></details>';if(p.group.code==='dr')return '<details class="notebox"><summary>阅读示例（不计分）</summary>'+table([[2,2,5,4],[2,3,3,3]])+'<p>如果只选择编程功能评分最高的，答案是 A；如果要求音质评分高于 4，答案是无；如果只要求画质评分最高，则 A、B 都符合。</p></details>';if(p.group.code==='rp_a')return '<details class="notebox"><summary>两道练习题（可选，不计分）</summary>'+['未来一年内，你吃披萨的概率是多少？','未来一年内，你患流感的概率是多少？'].map((s,i)=>'<p>'+s+'</p><select aria-label="'+s+'"><option value="">请选择</option>'+seq(21,n=>'<option>'+((n-1)*5)+'%</option>').join('')+'</select>').join('')+'</details>';return ''}
+function cancelAutoJump(){if(scrollAnimationFrame!==null){cancelAnimationFrame(scrollAnimationFrame);scrollAnimationFrame=null}}
+function cancelRangeTimer(){if(rangeTimer!==null){clearTimeout(rangeTimer);rangeTimer=null}}
+function scrollToTopOfQuiz(){const p=$('progressbox');const y=$('questionTop').getBoundingClientRect().top+window.scrollY-(p.getBoundingClientRect().height||0)-18;window.scrollTo({top:Math.max(0,y),behavior:'instant'})}
+function setScreen(name){cancelAutoJump();cancelRangeTimer();activeRange=null;screen=name;$('landing').hidden=name!=='landing';$('quiz').hidden=name!=='quiz';$('report').hidden=name!=='report';$('progressbox').hidden=name!=='quiz';progress()}
+function showLanding(){setScreen('landing');save();window.scrollTo({top:0,behavior:'instant'})}
+function renderPage(scroll=false){cancelAutoJump();cancelRangeTimer();activeRange=null;const p=pages[state.page];$('sectionTitle').textContent=p.group.title;$('asideTitle').textContent=p.group.title;$('asidePage').innerHTML=String(state.page+1).padStart(2,'0')+'<span> / '+pages.length+'</span>';$('sectionKicker').textContent='问卷 · 第 '+indexById[p.items[0].id]+' 至 '+indexById[p.items[p.items.length-1].id]+' 题';$('pageInfo').textContent='第 '+(state.page+1)+' / '+pages.length+' 页';$('instruction').innerHTML='<strong>填写说明：</strong>'+esc(p.group.instruction);$('practice').innerHTML=practice(p);$('questionList').innerHTML=p.items.map(card).join('');$('prevBtn').disabled=state.page===0;$('pageSelect').value=state.page;renderReview();progress();showMsg();save();if(scroll&&screen==='quiz')scrollToTopOfQuiz();}
+function renderReview(){const ids=new Set(pages[state.page].items.map(q=>q.id));$('reviewList').innerHTML=all.map(q=>'<button type="button" id="rev-'+q.id+'" class="'+(answered(q)?'answered ':'')+(ids.has(q.id)?'current':'')+'" data-go="'+q.id+'" aria-label="跳转到第 '+indexById[q.id]+' 题">'+indexById[q.id]+'</button>').join('');}
+function goTo(qid){
+ const ix=pages.findIndex(p=>p.items.some(q=>q.id===qid));if(ix<0)return;
+ setScreen('quiz');state.page=ix;renderPage(false);
+ if(pages[ix].items[0].id===qid)scrollToTopOfQuiz();else requestAnimationFrame(()=>$(qid)?.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+function goFirstMissing(){const q=all.find(q=>!answered(q));if(q)goTo(q.id);else showReport()}
+function next(){if(nAnswered()===all.length){showReport();return;}const p=pages[state.page],missing=p.items.find(q=>!answered(q));if(missing){showMsg('本页还有未完成的题目，请先填写。');$(missing.id).scrollIntoView({behavior:'smooth',block:'center'});return}if(state.page<pages.length-1){state.page++;renderPage(true)}else{goFirstMissing();showMsg('还有未完成的题目，已定位到第一题未答项。')}}
+function nextUnansweredAfter(q){const index=all.indexOf(q),p=pages[state.page],start=all.indexOf(p.items[0]),end=p.items.length+start;for(let i=index+1;i<end;i++)if(!answered(all[i]))return all[i];for(let i=start;i<=index;i++)if(!answered(all[i]))return all[i];for(let i=end;i<all.length;i++)if(!answered(all[i]))return all[i];for(let i=0;i<start;i++)if(!answered(all[i]))return all[i];return null}
+function answerAnchor(q){
+ const card=$(q.id);if(!card)return null;
+ if(q.type==='cal'&&!(state.answers[q.id]||{}).tf)return card.querySelector('.option-row');
+ return card.querySelector('.range-field')||card.querySelector('.option-row');
+}
+function alignedTarget(nextTop,previousTop,cardTop,max,scroll,headerBottom){const ideal=scroll+nextTop-previousTop;const readable=scroll+cardTop-headerBottom-15;return Math.max(0,Math.min(max,ideal,Math.max(0,readable)))}
+function alignAnswerRows(q,previousTop){
+ const row=answerAnchor(q),card=$(q.id);if(!row||!card)return;
+ if(!Number.isFinite(previousTop)){card.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight),top=window.scrollY,header=$('progressbox').getBoundingClientRect().bottom;
+ const target=alignedTarget(row.getBoundingClientRect().top,previousTop,card.getBoundingClientRect().top,max,top,header);
+ cancelAutoJump();if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||Math.abs(target-top)<1){window.scrollTo({top:target,behavior:'instant'});return}
+ let start=null;const duration=180;
+ function tick(now){if(start===null)start=now;const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3);window.scrollTo({top:top+(target-top)*ease,behavior:'instant'});if(t<1)scrollAnimationFrame=requestAnimationFrame(tick);else scrollAnimationFrame=null}
+ scrollAnimationFrame=requestAnimationFrame(tick);
+}
+function scheduleAutoAdvance(q,previousTop){
+ cancelAutoJump();if(screen!=='quiz'||!state.autoAdvance||nAnswered()===all.length)return;
+ const nextQ=nextUnansweredAfter(q);if(!nextQ)return;const newPage=pages.findIndex(p=>p.items.includes(nextQ));
+ if(newPage!==state.page){state.page=newPage;renderPage(true);return}
+ alignAnswerRows(nextQ,previousTop)
+}
+function showRangePreview(input,value){
+ const field=input.closest('.range-field'),q=all[indexById[input.dataset.q]-1],spec=rangeSpec(q,input.dataset.field||null);
+ input.value=value;input.style.setProperty('--fill',100*(value-spec.min)/(spec.max-spec.min)+'%');field.dataset.empty='false';field.querySelector('.range-value').textContent=value+spec.suffix;input.setAttribute('aria-valuetext',value+spec.suffix);
+ field.querySelectorAll('.tick').forEach(t=>t.dataset.active=Number(t.dataset.tick)===Number(value));
+}
+function commitRange(input){
+ if(!input||!input.isConnected)return;cancelRangeTimer();const q=all[indexById[input.dataset.q]-1],field=input.dataset.field||null;if(!q)return;
+ const current=field?(state.answers[q.id]||{})[field]:state.answers[q.id],value=Number(input.value);
+ showRangePreview(input,value);
+ if(current===value)return;
+ const anchor=input.closest('.range-field'),previousTop=anchor.getBoundingClientRect().top;
+ cancelAutoJump();setAnswer(q,value,field,previousTop)
+}
+const questionArea=$('questionList');
+questionArea.addEventListener('pointerdown',e=>{const t=e.target;if(t.matches('.slider')){cancelRangeTimer();cancelAutoJump();activeRange=t;}});
+questionArea.addEventListener('input',e=>{const t=e.target;if(t.matches('.slider'))showRangePreview(t,Number(t.value))});
+questionArea.addEventListener('change',e=>{
+ const t=e.target;if(!t.matches('input[data-q]'))return;
+ if(t.matches('.slider')){if(activeRange===t)return;cancelRangeTimer();rangeTimer=setTimeout(()=>{rangeTimer=null;commitRange(t)},450);return}
+ const q=all[indexById[t.dataset.q]-1],anchor=t.closest('.option-row'),previousTop=anchor?.getBoundingClientRect().top??null;cancelAutoJump();let v=t.dataset.v;if(['binary'].includes(q.type))v=Number(v);
+ if(q.type==='dr'&&q.count>1){const old=state.answers[q.id]||[];if(t.checked&&old.length>=q.count){t.checked=false;showMsg('本题请恰好选择 '+q.count+' 台播放机。');return}v=t.checked?[...old,v]:old.filter(x=>x!==v)}
+ setAnswer(q,v,t.dataset.field||null,previousTop);
+});
+questionArea.addEventListener('click',e=>{const button=e.target.closest('[data-tick]');if(!button)return;const input=button.closest('.range-field').querySelector('.slider');cancelAutoJump();input.value=button.dataset.tick;commitRange(input)});
+questionArea.addEventListener('keydown',e=>{if(e.target.matches('.slider')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();commitRange(e.target)}});
+questionArea.addEventListener('focusout',e=>{if(e.target.matches('.slider')&&rangeTimer!==null){commitRange(e.target)}});
+window.addEventListener('pointerup',()=>{if(activeRange){const input=activeRange;activeRange=null;commitRange(input)}});
+window.addEventListener('pointercancel',()=>{if(activeRange){const input=activeRange;activeRange=null;const q=all[indexById[input.dataset.q]-1],v=input.dataset.field?(state.answers[q.id]||{})[input.dataset.field]:state.answers[q.id];if(v!==undefined){showRangePreview(input,v)}else{input.closest('.range-field').dataset.empty='true';input.closest('.range-field').querySelector('.range-value').textContent='未选择';input.setAttribute('aria-valuetext','尚未作答')}}});
+window.addEventListener('wheel',cancelAutoJump,{passive:true});window.addEventListener('touchstart',cancelAutoJump,{passive:true});
+$('reviewList').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goTo(b.dataset.go)});
+$('pageSelect').innerHTML=pages.map((p,i)=>'<option value="'+i+'">第 '+(i+1)+' 页 · '+p.group.title+'</option>').join('');
+$('pageSelect').addEventListener('change',e=>{state.page=Number(e.target.value);renderPage(true)});
+$('prevBtn').onclick=()=>{if(state.page>0){state.page--;renderPage(true)}};
+$('nextBtn').onclick=next;
+$('startBtn').onclick=()=>{if(nAnswered()===all.length)showReport();else goFirstMissing()};
+$('homeBtn').onclick=showLanding;$('quizHome').onclick=showLanding;$('findMissingTop').onclick=goFirstMissing;$('reportTop').onclick=showReport;
+$('autoAdvance').onchange=e=>{state.autoAdvance=e.target.checked;cancelAutoJump();save()};
+function resetAll(){if(confirm('确定清空全部 134 道题的答题记录并从头开始？此操作无法撤销。')){const autoAdvance=state.autoAdvance;state={answers:{},page:0,norm:null,normSource:'',finished:null,autoAdvance};save();setScreen('quiz');renderPage(true)}}
+$('resetBtn').onclick=resetAll;$('landingReset').onclick=resetAll;
+function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportDraft').onclick=()=>download('A-DMC-答题记录.json',{format:'A-DMC-zh-v1',...state});
+$('importDraft').onclick=()=>$('fileInput').click();$('landingImport').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=validate(JSON.parse(await f.text()));if(nAnswered()&&!confirm('导入将替换现有答题记录，确定继续吗？'))return;state=incoming;save();renderPage(false);if(nAnswered()===all.length)showReport();else goFirstMissing()}catch(err){alert('导入失败：'+err.message)}finally{e.target.value=''}};
+function ranks(v){const sorted=v.map((n,i)=>({n,i})).sort((a,b)=>a.n-b.n);let out=[];for(let i=0;i<sorted.length;){let j=i+1;while(j<sorted.length&&sorted[j].n===sorted[i].n)j++;const m=(i+1+j)/2;for(let k=i;k<j;k++)out[sorted[k].i]=m;i=j;}return out}
+function spearman(a,b){let x=ranks(a),y=ranks(b),mx=mean(x),my=mean(y),num=0,dx=0,dy=0;for(let i=0;i<x.length;i++){const a=x[i]-mx,b=y[i]-my;num+=a*b;dx+=a*a;dy+=b*b}return dx&&dy?num/Math.sqrt(dx*dy):null}
+function score(answers=state.answers,norm=state.norm||referenceNorm){const val=id=>answers[id];const rr=[5,4,7,2,6,3,1],aa=[6,5,3,1,7,2,4];const diffs=[...rr.map((b,i)=>Math.abs(val('rc1_'+(i+1))-val('rc2_'+b))),...aa.map((b,i)=>Math.abs(val('a1_'+(i+1))-val('a2_'+b)))];const frame=5-mean(diffs);
+ const guesses=seq(16,i=>val('sn2_'+i));const sn=spearman(guesses,norm);
+ const cal=seq(34,i=>val('cal_'+i));const nCorrect=cal.reduce((sum,v,i)=>sum+(v.tf===calAnswers[i]?1:0),0),acc=nCorrect/34,conf=mean(cal.map(v=>v.conf))/100;
+ const drCorrect=dr.map((r,i)=>{const a=val('dr_'+(i+1));return (Array.isArray(a)?a.slice().sort().join(''):a)===r[3]});const drCount=drCorrect.filter(Boolean).length;
+ const a=seq(10,i=>val('rp_a_'+i)),b=seq(10,i=>val('rp_b_'+i));let time=a.map((v,i)=>[7,9].includes(i)?v>=b[i]:v<=b[i]);let inclusion=[a[2]>=a[5],b[2]>=b[5],a[3]>=a[6],b[3]>=b[6],a[1]<=a[8],b[1]<=b[8]];let complement=[a[0]+a[9]===100,b[0]+b[9]===100,a[4]+a[7]===100,b[4]+b[7]===100];let pass=[...time,...inclusion,...complement].filter(Boolean).length;
+ const sc=mean(seq(10,i=>val('sc_'+i)));
+ return {scores:[frame,sn,1-Math.abs(acc-conf),drCount/10,pass/20,sc],diff:mean(diffs),snNorm:norm,guesses,nCorrect,acc,conf,calibration:conf-acc,drCount,drCorrect,time:time.filter(Boolean).length,inclusion:inclusion.filter(Boolean).length,complement:complement.filter(Boolean).length,pass,sc};
+}
+const dims=[
+ {name:'抵御框架效应',short:'框架效应',en:'Resistance to Framing',min:0,max:5,ref:3.83,sd:.63,color:'#329c82',desc:'衡量同一问题是否会因收益、损失等不同表述而改变你的判断。分数越高，意味着你对无关表述差异的反应越一致。',tip:'面对重要选择，可以把同一个方案分别用收益与损失、成功与失败的方式复述，再检查偏好是否改变。'},
+ {name:'社会规范认知',short:'社会规范',en:'Recognizing Social Norms',min:-1,max:1,ref:.43,sd:.31,color:'#8c78ad',desc:'衡量你估计同龄人认可不同行为的相对顺序，与参考群体实际认可顺序的一致程度。它不评价你个人的道德好坏。',tip:'区分“我认可什么”和“别人认可什么”；不要直接用自己的偏好推测整个群体。'},
+ {name:'自信度校准',short:'自信校准',en:'Under / Overconfidence',min:0,max:1,ref:.85,sd:.11,color:'#508fa8',desc:'衡量平均信心与实际正确率的接近程度。高分并不一定意味着知识丰富，而说明你的平均把握程度更贴近表现。',tip:'作出判断时记录信心概率，事后检查实际正确率；把自信与证据强度对应起来。'},
+ {name:'决策规则应用',short:'规则应用',en:'Applying Decision Rules',min:0,max:1,ref:.58,sd:.21,color:'#3f8d77',desc:'衡量能否理解多属性选择中的规则，并准确应用筛选、排序、阈值或权衡条件。',tip:'复杂任务可以先列出约束，再分步筛选、处理并列和例外，最后核查所有条件。'},
+ {name:'风险感知一致性',short:'风险一致',en:'Consistency in Risk Perception',min:0,max:1,ref:.66,sd:.22,color:'#b48b62',desc:'衡量概率判断能否遵循时间包含、事件包含和互补关系。它关注内部一致性，而不是要求你预测事件的真实概率。',tip:'检查更长时间内的累计事件、子事件与全集、事件与其补集是否符合基本概率关系。'},
+ {name:'抵御沉没成本',short:'沉没成本',en:'Resistance to Sunk Costs',min:1,max:6,ref:3.76,sd:.82,color:'#a56e94',desc:'衡量已经付出且无法收回的时间、金钱或努力，是否会使你继续做当前并不更有利的事。',tip:'重新评估时，暂时搁置不可回收的投入，只比较从现在起不同选项的新增收益与成本。'}
+];
+function normed(d,v){return v===null?null:clamp((v-d.min)/(d.max-d.min))}
+function zscore(d,v){return v===null?null:(v-d.ref)/d.sd}
+function display(d,v){return v===null?'—':(d.min===0&&d.max===1&&d.name!=='自信度校准'?pct(v):f2(v))}
+function bar(d,v,mark=true){const n=normed(d,v);return '<div class="meter">'+(n!==null?'<div class="fill" style="width:'+100*n+'%;background:'+d.color+'"></div>':'')+(mark?'<span class="marker" title="研究样本均值" style="left:calc('+100*normed(d,d.ref)+'% - 1px)"></span>':'')+'</div>'}
+function radar(values){const cx=180,cy=163,R=115;const point=(i,s)=>[cx+Math.sin(i*Math.PI/3)*R*s,cy-Math.cos(i*Math.PI/3)*R*s];const poly=s=>dims.map((d,i)=>point(i,s).join(',')).join(' ');const nodes=values.map((v,i)=>v===null?null:point(i,normed(dims[i],v)));const line=nodes.every(Boolean)?'<polygon points="'+nodes.map(p=>p.join(',')).join(' ')+'" fill="#4b79ef26" stroke="#2758df" stroke-width="2.8"/>':'';return '<svg viewBox="0 0 360 330" role="img" aria-label="六维能力原始分范围雷达图">'+[.2,.4,.6,.8,1].map(s=>'<polygon points="'+poly(s)+'" fill="none" stroke="#dce5f5" stroke-width="1"/>').join('')+dims.map((d,i)=>{const [x,y]=point(i,1),[lx,ly]=point(i,1.19);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#e1e9ed"/><text x="'+lx+'" y="'+(ly+4)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#50658b">'+d.short+'</text>'}).join('')+line+nodes.map((p,i)=>p?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+dims[i].color+'" stroke="white" stroke-width="2"/>':'').join('')+'</svg><small>归一化仅用于展示理论范围，不是百分位。</small>'}
+function extraDetails(s,i){switch(i){case 0:return ['平均配对差异 '+f2(s.diff)+' / 5','14 组配对'];case 1:return ['参考群体：'+(state.norm?'自定义群体':'2018 年 364 位中国大学生'), '秩相关 '+f2(s.scores[1])];case 2:return ['常识正确率 '+pct(s.acc)+'（'+s.nCorrect+'/34）','平均信心 '+pct(s.conf),'平均信心－正确率 '+(s.calibration>0?'+':'')+(s.calibration*100).toFixed(1)+' 个百分点'];case 3:return ['整题答对 '+s.drCount+' / 10'];case 4:return ['时间关系 '+s.time+' / 10','事件包含 '+s.inclusion+' / 6','互补关系 '+s.complement+' / 4'];case 5:return ['10 个生活情境的平均分'];}}
+function renderReport(){
+ const s=score();const vals=s.scores;const zs=vals.map((v,i)=>i===1&&state.norm?null:zscore(dims[i],v));
+ $('radar').innerHTML=radar(vals);$('scoreMap').innerHTML=dims.map((d,i)=>'<div class="score-row"><span class="sname">'+d.name+'</span>'+bar(d,vals[i],i!==1||!state.norm)+'<span class="snum" style="color:'+d.color+'">'+display(d,vals[i])+'</span></div>').join('');
+ const composite=zs.every(Number.isFinite)?mean(zs):null;
+ $('totalNote').innerHTML='<strong>探索性综合参照：</strong> '+(composite===null?'无法计算六维综合参考指数（缺少可比的社会规范分或自定义群体）。':'六维参考 z 分均值为 <strong>'+(composite>=0?'+':'')+f2(composite)+'</strong>。0 代表该研究样本各维平均水平。')+'<br>使用 2018 年研究发表的均值和标准差作粗略比较；非正式常模、未经同版校准，不表示百分位或智商。';
+ $('scoreCards').innerHTML=dims.map((d,i)=>{const v=vals[i],z=zs[i];return '<article class="report-card" style="--accent:'+d.color+'"><div class="card-head"><div><small>'+esc(d.en)+'</small><h4>'+d.name+'</h4></div><div class="card-val">'+display(d,v)+' <small>'+(d.max===1&&d.min<0?'−1～1':d.max===1&&d.name==='自信度校准'?'/ 1':d.max===1?'':'/ '+d.max)+'</small></div></div><p>'+d.desc+'</p>'+bar(d,v,i!==1||!state.norm)+'<div class="axis"><span>'+d.min+'</span><span>'+d.max+'</span></div><div class="statline">'+extraDetails(s,i).map(t=>'<span>'+esc(t)+'</span>').join('')+(z!==null?'<span>样本均值 '+f2(d.ref)+' · SD '+f2(d.sd)+'</span><span>参考 z '+(z>=0?'+':'')+f2(z)+'</span>':'')+'</div><p><strong>思考建议：</strong>'+d.tip+'</p>'+(i===1?normControls(v):'')+'</article>'}).join('');
+ bindNorm();$('finishedDate').textContent=new Date(state.finished||Date.now()).toLocaleDateString('zh-CN')+' 完成';
+}
+function normControls(v){return '<div class="norm-controls"><details class="notebox"><summary>社会规范计分基准与自定义参照</summary><p>内置基准根据 Liang &amp; Zou (2018) 补充数据中每项个人行为判断的有效“是/否”回答，计算认可百分比（剔除编码 0 与缺失）。这是同年龄段近似参照，非全国常模；中文题本措辞与本页原版忠实译文并非完全相同。你可以输入自己实际调查得到的 16 个认可百分比。</p><p>若你对 16 项的估计完全相同，秩相关不可定义，社会规范维度将显示“—”。</p><div class="norm-input">'+norms.map((t,i)=>'<label class="norm-item"><span>'+esc(t)+'</span><input type="number" min="0" max="100" step="any" data-norm="'+i+'" value="'+(state.norm||referenceNorm)[i].toFixed(2)+'" aria-label="'+esc(t)+' 认可比例百分数"></label>').join('')+'</div><div class="nav-side"><button class="btn" id="applyNorm">应用自定义基准</button><button class="btn" id="restoreNorm">恢复研究样本基准</button></div></details></div>'}
+function bindNorm(){const el=$('applyNorm');if(!el)return;el.onclick=()=>{const a=[...document.querySelectorAll('[data-norm]')].map(q=>q.value.trim()===''?NaN:Number(q.value));if(a.length!==16||!a.every(x=>Number.isFinite(x)&&x>=0&&x<=100)){alert('请填写 16 个 0–100 的有效认可百分比。');return}state.norm=a;state.normSource='用户自定义';save();renderReport();};$('restoreNorm').onclick=()=>{state.norm=null;state.normSource='';save();renderReport()}}
+function showReport(){if(nAnswered()!==all.length){goFirstMissing();return}if(!state.finished)state.finished=new Date().toISOString();save();renderReport();setScreen('report');window.scrollTo({top:0,behavior:'instant'})}
+$('backBtn').onclick=()=>{setScreen('quiz');renderPage(true)};
+$('printBtn').onclick=()=>window.print();
+$('exportReport').onclick=()=>{const s=score();const z=s.scores.map((v,i)=>i===1&&state.norm?null:zscore(dims[i],v));download('A-DMC-完整结果.json',{format:'A-DMC-zh-v1',...state,score:s,rawScores:Object.fromEntries(dims.map((d,i)=>[d.name,s.scores[i]])),referenceZ:z,referenceComposite:z.every(Number.isFinite)?mean(z):null,reference:'Liang & Zou (2018); exploratory comparison, not population norm'})};
+renderPage(false);
+setScreen('landing');
+if(nAnswered()===all.length&&state.finished)showReport();
+
+</script>
+</body></html>
